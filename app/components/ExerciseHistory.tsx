@@ -58,6 +58,31 @@ const ExerciseHistory = ({ removeList,  upDateList, exercise_id, rep, weight, da
               </Box>
             {openEdit ? (
               <>
+                              <TextField
+                  id='editWeight'
+                  onChange={(e) => setNewWeight(e.target.value)}
+                  placeholder='0'
+                  slotProps={{
+                      htmlInput:{
+                          type:'number',
+                          step: "any",
+                          defaultValue: newWeight,
+                          min: 0
+                      }
+                  }}
+                  sx={{
+                    width:{
+                      xs: '55px',
+                      md: '200px'
+                    },
+                    '& input': {
+                    padding: '6px',
+                    textAlign: 'center', 
+                    },
+                    ...muiTextArea
+                  }}
+                />
+                
                 <TextField
                   id='editRep'
                   onChange={(e) => setNewRep(e.target.value)}
@@ -82,35 +107,11 @@ const ExerciseHistory = ({ removeList,  upDateList, exercise_id, rep, weight, da
                     ...muiTextArea
                   }}
                 />
-                <TextField
-                  id='editWeight'
-                  onChange={(e) => setNewWeight(e.target.value)}
-                  placeholder='0'
-                  slotProps={{
-                      htmlInput:{
-                          type:'number',
-                          step: "any",
-                          defaultValue: newWeight,
-                          min: 0
-                      }
-                  }}
-                  sx={{
-                    width:{
-                      xs: '55px',
-                      md: '200px'
-                    },
-                    '& input': {
-                    padding: '6px',
-                    textAlign: 'center', 
-                    },
-                    ...muiTextArea
-                  }}
-                />
               </>
             ):(
               <>
-              <h1>{rep} Reps</h1>
               <h1>{weight} kg</h1>
+              <h1>{rep} Reps</h1>
               </>
             )}
           </Box>

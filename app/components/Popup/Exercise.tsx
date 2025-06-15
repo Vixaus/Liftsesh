@@ -146,7 +146,7 @@ export default function Exercise({routine_id, vis, onClose}: check) {
         <motion.div
           layout
           onClick={(e) => {e.stopPropagation()}}
-          className="md:h-[80%] relative bg-gray-800 rounded-xl w-[90%] h-[50%] flex flex-col shadow-md shadow-gray-700"
+          className="md:h-[80%] relative bg-gray-800 rounded-xl w-[90%] h-[80%] flex flex-col shadow-md shadow-gray-700"
           key='exercise'
           initial={{ y: 100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}

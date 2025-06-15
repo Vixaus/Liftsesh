@@ -26,13 +26,13 @@ interface check {
 }
 
 interface checkExercise {
-    id: number
-    exercise_log: {
+
         id: number
+        exercise_id: number
         created_at: any
         rep: number
         weight: number
-    }[]
+    
 }
 
 interface checkRecordList {
@@ -60,18 +60,16 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
 
     const fetchData = async () => {
         const { error, data } = await supabase
-          .from("exercise")
+          .from("exercise_log")
           .select(`
-            id,
-            exercise_log (
                 id,
+                exercise_id,
                 created_at,
                 rep,
                 weight
-            )
             `)
-          .eq("id", exercise_id)
-          .order("id", {ascending: true})
+          .eq("exercise_id", exercise_id)
+          .order("id", {ascending: false})
     
         if (error) {
           console.error(error.message)
@@ -79,8 +77,7 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
         }
         else {
           const rawData = data as checkExercise[]
-          const newLogs = rawData.flatMap(raw => raw.exercise_log)
-          const finalLog = newLogs.map(raw => ({...raw, time:"0:00"}))
+          const finalLog = rawData.map(raw => ({...raw, time:"0:00"}))
           setRecordList(convertTime(finalLog))
         }
     }
@@ -144,7 +141,7 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
                 if(payload.eventType === "INSERT"){
                     const newLogs = [payload.new as checkRecordList]
                     const converted = convertTime(newLogs)
-                    setRecordList((e) => [...e, ...converted])
+                    setRecordList((e) => [...converted, ...e])
                 }
                 else if(payload.eventType === "DELETE"){
                     const oldKey = payload.old.id
@@ -180,7 +177,7 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
             <motion.div
                 layout
                 onClick={(e) => {e.stopPropagation()}}
-                className="md:h-[80%] relative bg-gray-800 rounded-xl w-[90%] h-[60%] flex flex-col shadow-md shadow-gray-700"
+                className="md:h-[80%] relative bg-gray-800 rounded-xl w-[90%] h-[80%] flex flex-col shadow-md shadow-gray-700"
                 key='manage'
                 initial={{ y: 0, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
@@ -218,7 +215,7 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
                         />
                     </Box>
                     <Box className='flex flex-col gap-1'>
-                        <Box component='label' htmlFor='weight' className='ml-1 text-lg'>Enter Weight</Box>
+                        <Box component='label' htmlFor='weight' className='ml-1 text-lg'>Enter Weight (kg)</Box>
                         <TextField
                             onChange={(e) => {setEnterWeight(Number(e.target.value))}}
                             id='weight'

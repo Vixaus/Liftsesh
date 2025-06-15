@@ -89,7 +89,7 @@ const Page = () => {
                       <h1 className={`${hoverText}`}>Contact</h1>
                     </Box>
                     <Box  onClick={(e) => {handleGetStart(e)}} className='p-3 border-b-[1px] border-white/20'>
-                      <h1 className={`${hoverText}`}>Login</h1>
+                      <h1 className={`${hoverText}`}>Get Started</h1>
                     </Box>
                   </Box>
                 </motion.div>
