@@ -1,6 +1,9 @@
 'use client'
 // React
 import { useState } from 'react';
+// Next
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 // Framer Motion
 import { motion, AnimatePresence } from 'framer-motion'
 // Mui
@@ -10,8 +13,12 @@ import MenuIcon from '@mui/icons-material/Menu';
 import { hoverScaleMui } from '../lib/hoverScaleMui';
 import { hoverScale } from '../lib/hoverScale';
 
+
+const hoverText = ' hover:text-white/80 active:text-white/50'
+
 const Page = () => {
 
+  const router = useRouter()
   const [menu, setMenu] = useState<boolean>(false)
 
   const handleMenu = (e: any) => {
@@ -19,35 +26,54 @@ const Page = () => {
     setMenu(!menu)
   }
 
+  const handleHome = (e: any) => {
+    e.preventDefault()
+    router.push('/')
+  }
+
+  const handleGetStart = (e: any) => {
+    e.preventDefault()
+    router.push('/login')
+  }
+
   return (
     <>
     <Box className='md:flex hidden'>
-      <Box className='bg-gray-900 w-screen h-[70px] flex text-white place-items-center shadow-md shadow-gray-800'>
-        <Box className='w-full ml-[40px] flex place-items-center gap-5'>
+      <Box className='bg-gray-900 w-screen h-[70px] flex text-white place-items-center'>
+        <Box className='w-full ml-[50px] flex place-items-center gap-5'>
             <Box className='flex-1'>
-              <button className='text-2xl font-bold cursor-pointer hover:text-white/80'>The System</button>
+              <button onClick={(e) => {handleHome(e)}} className='text-2xl font-bold cursor-pointer hover:text-white/80'>
+                <Image width={175} height={70} src="/images/logo.png" alt="logo image" />
+              </button>
             </Box>
 
-          <Box className='flex-1 flex flex-row-reverse gap-10 mr-[40px]'>
-            <button className={`text-lg cursor-pointer hover:font-bold ${hoverScale}`}> Login </button>
-            <button className={`text-lg cursor-pointer hover:font-bold ${hoverScale}`}> Contact </button>
-            <button className={`text-lg cursor-pointer hover:font-bold ${hoverScale}`}> Home </button>
+          <Box className='flex-1 flex flex-row-reverse gap-10 mr-[50px]'>
+            <button onClick={(e) => {handleGetStart(e)}} className={`bg-sky-400 py-[6px] px-[15px] rounded-md ${hoverScale}`}>
+              <h1 className='text-black font-bold'>Get Started</h1>
+            </button>
+            <button className={`text-lg font-semibold cursor-pointer ${hoverText}`}> Contact </button>
+            <button className={`text-lg font-semibold cursor-pointer  ${hoverText}`}> Pricing </button>
+            <button onClick={(e) => {handleHome(e)}} className={`text-lg font-semibold cursor-pointer ${hoverText}`}> Home </button>
           </Box>
         </Box>
       </Box>
     </Box>
     <Box className='max-md:flex hidden'>
-      <Box className='relative bg-gray-900 w-screen h-[65px] flex text-white place-items-center shadow-md shadow-gray-800'>
-          <Box className='ml-[20px] flex place-items-center gap-5'>
-            <button onClick={(e) => handleMenu(e)}>
-              <MenuIcon sx={{...hoverScaleMui(1.1)}}/>
+      <Box className='relative bg-gray-900 w-screen h-[65px] flex text-white place-items-center'>
+          <Box className='ml-[20px] w-full flex place-items-center gap-5'>
+            <button onClick={(e) => {handleHome(e)}} className='flex flex-1 text-xl font-bold'>
+              <Image width={150} height={65} src="/images/logo.png" alt="logo image" />
             </button>
-            <button className='text-xl font-bold'> The System </button>
+            <button onClick={(e) => handleMenu(e)} className='flex flex-1 flex-row-reverse w-full mr-[30px]'>
+              <MenuIcon sx={{
+                fontSize: 28,
+              ...hoverScaleMui(1.1)}}/>
+            </button>
           </Box>
             <AnimatePresence>
               {menu && (
                 <motion.div 
-                  className='absolute w-screen top-[65px] bg-gray-800'
+                  className='absolute w-screen top-[65px] bg-gray-900'
                   layout
                   key='navbar'
                   initial={{ y: 0, opacity: 0 }}
@@ -56,14 +82,14 @@ const Page = () => {
                   transition={{ duration: 0.25 }}
                 >
                   <Box className='flex flex-col'>
-                    <Box className='p-3 border-t-[1px] border-b-[1px] border-white/20'>
-                      <h1 className=''>Home</h1>
+                    <Box  onClick={(e) => {handleHome(e)}} className='p-3 border-t-[1px] border-b-[1px] border-white/20'>
+                      <h1 className={`${hoverText}`}>Home</h1>
                     </Box>
                     <Box className='p-3 border-b-[1px] border-white/20'>
-                      <h1 className=''>Contact</h1>
+                      <h1 className={`${hoverText}`}>Contact</h1>
                     </Box>
-                    <Box className='p-3 border-b-[1px] border-white/20'>
-                      <h1 className=''>Login</h1>
+                    <Box  onClick={(e) => {handleGetStart(e)}} className='p-3 border-b-[1px] border-white/20'>
+                      <h1 className={`${hoverText}`}>Login</h1>
                     </Box>
                   </Box>
                 </motion.div>

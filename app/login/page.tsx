@@ -99,7 +99,7 @@ const Page = () => {
 
   if(loading){
     return(
-    <Box className='grid place-items-center min-h-screen bg-gray-800'>
+    <Box className='grid place-items-center min-h-screen bg-gray-900'>
       <Box className="flex flex-col">
           <h1 className=' text-white text-[40px] opacity-50'>Loading...</h1>
       </Box>

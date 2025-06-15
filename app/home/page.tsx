@@ -61,17 +61,17 @@ const Page = () => {
 
           <Box className='h-[calc(100vh-250px)] text-white grid grid-cols-2 grid-rows-10 px-5 gap-5
                           md:h-[100vh-100px] md:px-[50px]'>
-            <Box className='md:mb-10 relative bg-gray-700 col-span-2 row-span-5 rounded-xl mb-5 flex place-items-center'>
+            <Box className='md:mb-10 relative bg-gray-800 col-span-2 row-span-5 rounded-xl mb-5 flex place-items-center'>
               <h1 className={`${title}`}>Routine Preview</h1>
               <Box className='flex flex-wrap size-[85%] rounded-xl mx-auto overflow-auto scrollbar-hide'>
               
               </Box>
 
             </Box>
-            <Box className='relative bg-gray-700 col-span-1 row-span-4 rounded-xl'>
+            <Box className='relative bg-gray-800 col-span-1 row-span-4 rounded-xl'>
               <h1 className={`${title}`}>Streak</h1>
             </Box>
-            <Box className='relative bg-gray-700 col-span-1 row-span-4 rounded-xl'>
+            <Box className='relative bg-gray-800 col-span-1 row-span-4 rounded-xl'>
                 <h1 className={`${title}`}>Rank</h1>
             </Box>
           </Box>
