@@ -159,7 +159,7 @@ export default function Exercise({routine_id, vis, onClose}: check) {
               </button>
               <h1 className='text-[2rem] mb-2 font-bold mt-2'>Exercise</h1>
           </Box>
-          <Box className='bg-transparent rounded-xl w-full h-full flex flex-col overflow-scroll scrollbar-hide pb-28 px-2'>
+          <Box className='bg-transparent rounded-xl w-full h-full flex flex-col overflow-auto scrollbar-hide pb-28 px-2'>
              <AnimatePresence>
               {exerciseList.map((list) => (
                 <motion.div
