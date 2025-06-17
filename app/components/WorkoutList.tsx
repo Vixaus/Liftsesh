@@ -65,7 +65,7 @@ const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0
     }
 
     const handleEditExercise = async (name: string) => {
-                const { error } = await supabase
+        const { error } = await supabase
             .from("exercise")
             .update({exercise_name: name})
             .eq("id" , remove_key)
