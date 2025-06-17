@@ -1,6 +1,6 @@
 'use client'
 // React
-import { useEffect, useState, useRef } from 'react'
+import { useEffect, useState } from 'react'
 // Framer Motion
 import { motion, AnimatePresence } from 'framer-motion'
 // Mui
