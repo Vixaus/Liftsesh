@@ -50,6 +50,11 @@ const NavBar = () => {
       router.push('/rank')
     }
 
+    const handleSetting = (e: any) => {
+      e.preventDefault()
+      router.push('/setting')
+    }
+
     const signOut = async (e: any) => {
       e.preventDefault()
         await supabase.auth.signOut()
@@ -74,7 +79,9 @@ const NavBar = () => {
             <NavBarIcon Icon={MilitaryTechIcon} TextIcon='Rank'/>
           </button>
           <Box className='h-[100%] flex flex-col-reverse pb-[100px] gap-5 mb-10'>
-            <NavBarIcon Icon={SettingsIcon} TextIcon='Setting'/>
+            <button onClick={(e) => handleSetting(e)}>
+              <NavBarIcon Icon={SettingsIcon} TextIcon='Setting'/>
+            </button>
             <button onClick={(e) => {signOut(e)}}>
               <NavBarIcon Icon={ExitToAppIcon} TextIcon='Logout'/>
             </button>
@@ -112,7 +119,7 @@ const NavBar = () => {
               <button onClick={(e) => {handleRank(e)}} className='p-3 border-b-[1px] border-white/20'>
                 <h1 className='text-left'>Rank</h1>
               </button>
-              <button className='p-3 border-b-[1px] border-white/20'>
+              <button onClick={(e) => {handleSetting(e)}} className='p-3 border-b-[1px] border-white/20'>
                 <h1 className='text-left'>Setting</h1>
               </button>
               <button onClick={(e) => {signOut(e)}} className='p-3 border-b-[1px] border-white/20'>
