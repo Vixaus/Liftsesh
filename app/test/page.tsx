@@ -40,7 +40,6 @@ const muiSelectSetting = {
 
 const Page = () => {
 
-  const [menu, setMenu] = useState<boolean>(false)
   const [MeasureDD, setMeasureDD] = useState<boolean>(false)
   const [unitWeight, setUnitWeight] = useState<string>("Kilograms")
   const [unitDistance, setUnitDistance] = useState<string>("Kilograms")
