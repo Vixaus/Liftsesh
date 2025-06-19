@@ -14,7 +14,6 @@ import NavBar from '../components/NavBar'
 import WorkoutList from '../components/WorkoutList'
 import { AddNewButton } from '../components/AddNewButton'
 import AddNew from '../components/Popup/AddNew'
-import CheckSession from '../components/CheckSession'
 
 interface checkRoutine{
   id: number

@@ -45,11 +45,6 @@ const Page = () => {
   const [unitWeight, setUnitWeight] = useState<string>("Kilograms")
   const [unitDistance, setUnitDistance] = useState<string>("Kilograms")
 
-  const handleMenu = (e: any) => {
-    e.preventDefault()
-    setMenu(!menu)
-  }
-
   return (
     <>
       <NavBar/>
