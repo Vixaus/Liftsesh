@@ -20,6 +20,8 @@ import HomeIcon from '@mui/icons-material/Home';
 // Component
 import NavBarIcon from './NavBarIcon';
 
+const hoverText = ' hover:text-white/80 active:text-white/50'
+
 const NavBar = () => {
 
     const router = useRouter()
@@ -106,24 +108,24 @@ const NavBar = () => {
             transition={{ duration: 0.25 }}
           >
 
-            <Box className='flex flex-col'>
+            <Box className={`flex flex-col`}>
               <button onClick={(e) => {handleHome(e)}} className='p-3 border-t-[1px] border-b-[1px] border-white/20'>
-                <h1 className='text-left'>Home</h1>
+                <h1 className={`text-left ${hoverText}`}>Home</h1>
               </button>
               <button onClick={(e) => {handleRoutine(e)}} className='p-3 border-b-[1px] border-white/20'>
-                <h1 className='text-left'>Routine</h1>
+                <h1 className={`text-left ${hoverText}`}>Routine</h1>
               </button>
               <button onClick={(e) => {handleStreak(e)}} className='p-3 border-b-[1px] border-white/20'>
-                <h1 className='text-left'>Streak</h1>
+                <h1 className={`text-left ${hoverText}`}>Streak</h1>
               </button>
               <button onClick={(e) => {handleRank(e)}} className='p-3 border-b-[1px] border-white/20'>
-                <h1 className='text-left'>Rank</h1>
+                <h1 className={`text-left ${hoverText}`}>Rank</h1>
               </button>
               <button onClick={(e) => {handleSetting(e)}} className='p-3 border-b-[1px] border-white/20'>
-                <h1 className='text-left'>Setting</h1>
+                <h1 className={`text-left ${hoverText}`}>Setting</h1>
               </button>
               <button onClick={(e) => {signOut(e)}} className='p-3 border-b-[1px] border-white/20'>
-                <h1 className='text-left'>Sign Out</h1>
+                <h1 className={`text-left ${hoverText}`}>Sign Out</h1>
               </button>
             </Box>
 

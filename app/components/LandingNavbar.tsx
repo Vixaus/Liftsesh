@@ -13,7 +13,6 @@ import MenuIcon from '@mui/icons-material/Menu';
 import { hoverScaleMui } from '../lib/hoverScaleMui';
 import { hoverScale } from '../lib/hoverScale';
 
-
 const hoverText = ' hover:text-white/80 active:text-white/50'
 
 const Page = () => {
