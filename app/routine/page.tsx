@@ -138,7 +138,7 @@ const Page = () => {
 
         <h1 className='text-[2rem] font-bold mb-2'>Routine</h1>
 
-        <Box className='h-full min-h-0 bg-gray-800 rounded-xl'>
+        <Box className='relative h-full min-h-0 bg-gray-800 rounded-xl'>
           <Box className='md:p-4 h-full flex flex-col gap-2 overflow-auto scrollbar-hide pb-36 p-2'>
             <AnimatePresence>
               {routineList.map((list) => (
@@ -157,7 +157,7 @@ const Page = () => {
             </AnimatePresence>
 
           </Box>
-          <button onClick={(e) => {handleOpenNewRoutine(e)}} className='md:w-[70%] absolute bottom-0 left-1/2 -translate-x-1/2 py-5 '>
+          <button onClick={(e) => {handleOpenNewRoutine(e)}} className='md:w-[70%] md:bottom-[2rem] bottom-[1rem] absolute left-1/2 -translate-x-1/2 py-5 '>
             <AddNewButton title='New Routine'/>
           </button>
         </Box>
