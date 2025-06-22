@@ -2,7 +2,7 @@
 // React
 import { useEffect, useState } from 'react';
 // Supabase
-import { supabase } from '@/supabase-client';
+import { supabase } from '@/supabase/client';
 // Mui
 import { Box } from '@mui/material'
 import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';

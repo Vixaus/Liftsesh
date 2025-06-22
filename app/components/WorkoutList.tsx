@@ -3,7 +3,7 @@
 // React
 import { useState } from 'react';
 // supabase
-import { supabase } from '@/supabase-client';
+import { supabase } from '@/supabase/client';
 // Mui
 import { Box } from '@mui/material'
 import EditIcon from '@mui/icons-material/Edit';

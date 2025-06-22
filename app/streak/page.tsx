@@ -5,7 +5,7 @@
 // // Next
 // import { useRouter } from 'next/navigation'
 // // Supabase
-// import { supabase } from '@/supabase-client'
+// import { supabase } from '@/supabase/client'
 // Framer Motion
 import { motion, AnimatePresence } from 'framer-motion'
 // Mui

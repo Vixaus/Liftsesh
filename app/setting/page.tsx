@@ -2,7 +2,7 @@
 // React
 import { useEffect, useState } from 'react';
 // Supabase
-import { supabase } from '@/supabase-client';
+import { supabase } from '@/supabase/client';
 // Framer Motion
 import { AnimatePresence, motion } from 'framer-motion'
 // Mui
@@ -47,8 +47,8 @@ const Page = () => {
   const [unitWeight, setUnitWeight] = useState<string>("Kilograms")
   const [unitDistance, setUnitDistance] = useState<string>("Kilograms")
   const [userId, setUserId] = useState<any>()
+  const [userEmail, setUserEmail] = useState<string>()
   const [imageUrl, setImageUrl] = useState<string>("https://cdn.pixabay.com/animation/2022/07/29/03/42/03-42-11-849_512.gif")
-
 
   const handleUploadPfp = async(file: File) => {
    
@@ -75,7 +75,10 @@ const Page = () => {
 
      const { error: errorTable } = await supabase
       .from('user_profile')
-      .upsert([{user_id: userId, image_url: data.publicUrl}])
+      .upsert(
+        [{email: userEmail, user_id: userId, image_url: data.publicUrl}],
+        { onConflict: 'email' }
+      )
     
     if(errorTable){
       console.log(errorTable, 'failed to update table')
@@ -110,23 +113,8 @@ const Page = () => {
         .from('the-system-storage')
         .getPublicUrl(`profile/${userId}`)
 
-      const { data: listData } = await supabase.storage
-          .from('the-system-storage')
-          .list('profile')
-
-      const fileExists = listData?.some(file => file.name === `${userId}`)
-
-      console.log(fileExists)
-
-      if(fileExists){
-        setTimeout(() => {
-          setImageUrl(`${data.publicUrl}?t=${Date.now()}`)
-        }, 1000)
-      }
-      else{
-        setTimeout(() => {
-          setImageUrl('https://static.vecteezy.com/system/resources/thumbnails/035/857/753/small_2x/people-face-avatar-icon-cartoon-character-png.png')
-        }, 1000)
+      if(data){
+        setImageUrl(`${data.publicUrl}?t=${Date.now()}`)
       }
     }
   }
@@ -137,7 +125,7 @@ const Page = () => {
 
   return (
     <>
-    <CheckSession setId={true} setIdState={setUserId}>
+    <CheckSession setId={true} setIdState={setUserId} setEmail={true} setEmailState={setUserEmail}>
       <NavBar/>
       <AnimatePresence>
         <motion.div

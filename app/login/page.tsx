@@ -4,7 +4,7 @@ import React, { FormEvent, useEffect, useState } from 'react'
 // Next
 import { useRouter } from 'next/navigation'
 // Supabase
-import { supabase } from '../../supabase-client';
+import { supabase } from '@/supabase/client';
 // Mui
 import Button from '@mui/material/Button'
 import Box from '@mui/material/Box'
@@ -22,7 +22,6 @@ import LandingNavBar from '../components/LandingNavbar'
 // Lib
 import { muiTextArea } from '../lib/muiTextArea';
 import { hoverScaleMui } from '../lib/hoverScaleMui'
-
 const Page = () => {
 
   const [AuthCheck, setAuthCheck] = useState<boolean>(true)
@@ -56,30 +55,30 @@ const Page = () => {
     setLoadPopup(true)
   
     if (AuthCheck){
-      const { error:signUpError  } = await supabase.auth.signUp({email, password})
+      const { error: signUpError  } = await supabase.auth.signUp({email, password})
 
       if (signUpError ){
         console.log(signUpError.message)
         setPopupType('x')
-        setMsg("error gng")
+        setMsg("Failed to sign up")
 
       }else{
         setPopupType('check')
-        setMsg("success fully signed up please sign in to use the web")
+        setMsg("Successfully signed up")
 
       }
     }
     else{
-      const { error:signInError  } = await supabase.auth.signInWithPassword({email, password})
+      const { error: signInError  } = await supabase.auth.signInWithPassword({email, password})
 
       if (signInError ){
         console.log(signInError.message)
         setPopupType('x')
-        setMsg("error gng")
+        setMsg("Incorrect username or password")
 
       }else{
         setPopupType('check')
-        setMsg("gg vro")
+        setMsg("Logged in")
         setTimeout(() => {
           router.push('/home')
         }, 2000)
