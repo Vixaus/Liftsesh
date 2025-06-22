@@ -1,10 +1,4 @@
 'use client'
-// // React
-// import { useEffect } from 'react'
-// // Next
-// import { useRouter } from 'next/navigation'
-// // Supabase
-// import { supabase } from '@/supabase/client'
 // Framer Motion
 import { AnimatePresence, motion } from 'framer-motion'
 // Mui
