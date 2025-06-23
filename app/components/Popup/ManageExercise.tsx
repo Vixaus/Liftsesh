@@ -118,6 +118,12 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
     }
 
     const handleUpdate = async (id: number, rep: number, weight: number) => {
+
+        const checkRep = recordList.some((e) => e.rep == rep)
+        const checkWeight = recordList.some((e) => e.weight == weight)
+
+        if(checkRep && checkWeight) return
+
         const { error } = await supabase
             .from("exercise_log")
             .update({rep: rep, weight: weight})
