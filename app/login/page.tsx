@@ -63,9 +63,12 @@ const Page = () => {
         setMsg("Failed to sign up")
 
       }else{
+        addUserProfile()
         setPopupType('check')
         setMsg("Successfully signed up")
-
+        setTimeout(() => {
+          router.push('/home')
+        }, 2000)
       }
     }
     else{
@@ -85,6 +88,21 @@ const Page = () => {
       }
     }
   }
+
+  const addUserProfile = async () => {
+    const { error } = await supabase
+    .from('user_profile')
+    .upsert(
+      [{email: email, username: `user_${Date.now()}`}],
+      {onConflict: 'email'}
+    )
+
+    if(error) {
+      console.log(error)
+      return
+    }
+  }
+
 
   const handleAuth = () => {
     setAuthCheck(!AuthCheck)

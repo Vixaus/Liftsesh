@@ -19,38 +19,41 @@ const Setting = ({toggle, toggleVar, icon, title, children} : check) => {
   const Component = icon
 
   return (
-    <Box className='md:h-[70px] relative bg-gray-900 w-full h-[60px] mt-5 rounded-xl flex place-items-center px-3'>
-        <Box className='md:text-lg flex place-items-center z-10 ml-3'>
+    <>
+    <Box className={`d:h-[70px] bg-gray-900 w-full h-[60px] mt-5 flex place-items-center px-3 ${toggleVar? "rounded-t-xl" : "rounded-xl"}`}>
+        <Box className='md:text-lg md:ml-8 flex place-items-center z-10 ml-3'>
             <Component/>
             <h1 className='ml-2 font-semibold'>{title}</h1>
         </Box>
         <button onClick={() => {toggle(!toggleVar)}} className='flex flex-1 flex-row-reverse'>
         <AnimatePresence>
             <motion.div
-            className='mr-5 z-20'
-            animate={{ rotate: toggleVar ? -180 : 0 }}
-            transition={{ duration: 0.15 }}
+                className='mr-5 z-20'
+                animate={{ rotate: toggleVar ? -180 : 0 }}
+                transition={{ duration: 0.15 }}
             >
-            <KeyboardArrowDownIcon />
+                <KeyboardArrowDownIcon />
             </motion.div>
         </AnimatePresence>
         
         </button>
-        <AnimatePresence>
-            {toggleVar && (
-                <motion.div
-                    className='md:top-[3.4rem] absolute bg-gray-900 left-0 right-0 top-[2.7rem] w-full rounded-xl p-3'
-                    key='settingDropDown'
-                    initial={{ y: -20, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: -20, opacity: 0 }}
-                    transition={{ duration: 0.15 }}
-                >
-                    {children}
-                </motion.div>
-            )}
-        </AnimatePresence>
     </Box>
+
+    <AnimatePresence>
+        {toggleVar && (
+            <motion.div
+                className={`bg-gray-900 w-full rounded-b-xl p-3`}
+                key='settingDropDown'
+                initial={{ y: -20, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ y: -20, opacity: 0 }}
+                transition={{ duration: 0.15 }}
+            >
+                {children}
+            </motion.div>
+        )}
+    </AnimatePresence>
+    </>
   )
 }
 

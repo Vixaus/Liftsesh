@@ -1,4 +1,6 @@
 'use client'
+// React
+import { useState } from 'react'
 // Framer Motion
 import { AnimatePresence, motion } from 'framer-motion'
 // Mui
@@ -6,16 +8,23 @@ import { Box} from '@mui/material'
 // Components
 import NavBar from '../components/NavBar'
 import CheckSession from '../components/CheckSession'
-
+// Lib
+import { useUserData } from '../lib/useUserData'
 
 
 const title = 'md:text-[2rem] md:-top-5 md:-translate-y-5 absolute -top-4 -translate-y-4 ml-1 text-xl font-bold'
 
 const Page = () => {
+const [userId, setUserId] = useState<any>()
+const [username, setUsername] = useState<string>()
+const [imageUrl, setImageUrl] = useState<string>("https://cdn.pixabay.com/animation/2022/07/29/03/42/03-42-11-849_512.gif")
+const [userEmail, setUserEmail] = useState<string>()
+
+useUserData({userId, email: userEmail, setUsername, setImageUrl})
 
   return (
     <>
-    <CheckSession>
+    <CheckSession setIdState={setUserId} setEmailState={setUserEmail}>
       <NavBar/>
         <AnimatePresence>
           <motion.div  
@@ -29,11 +38,16 @@ const Page = () => {
 
             <Box className='flex place-items-center gap-5 pt-10 px-5 pb-[75px]
                             md:pt-[50px] md:px-[50px] md:pb-[75px] md:gap-10'>
-                <Box className='md:size-[120px] size-[70px] rounded-[50%] bg-white'></Box>
-                <h1 className='md:text-[2.5rem] text-white text-2xl font-bold'>Welcome Back ???</h1>
+                <Box className='md:size-[150px] size-[100px] rounded-[50%] bg-transparent border-2 border-white'>
+                  <img className='z-10 size-full object-cover rounded-full' src={`${imageUrl}`} alt="pfp" />
+                </Box>
+                <Box className='md:flex-row md:gap-3 md:text-[2.5rem] text-white text-2xl flex flex-col gap-1'>
+                  <h1 className='font-semibold'>Welcome Back</h1>
+                  <h1 className='font-bold'>{username}</h1>
+                </Box>
             </Box>
 
-            <Box className='h-[calc(100vh-250px)] text-white grid grid-cols-2 grid-rows-10 px-5 gap-5
+            <Box className='h-[calc(100vh-280px)] text-white grid grid-cols-2 grid-rows-10 px-5 gap-5
                             md:h-[100vh-100px] md:px-[50px]'>
               <Box className='md:mb-10 relative bg-gray-800 col-span-2 row-span-5 rounded-xl mb-5 flex place-items-center'>
                 <h1 className={`${title}`}>Routine Preview</h1>

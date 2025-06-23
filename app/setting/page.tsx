@@ -7,16 +7,18 @@ import { supabase } from '@/supabase/client';
 import { AnimatePresence, motion } from 'framer-motion'
 // Mui
 import { Box } from '@mui/material'
-import EditDocumentIcon from '@mui/icons-material/EditDocument'
 import EditIcon from '@mui/icons-material/Edit';
 import MonitorWeightIcon from '@mui/icons-material/MonitorWeight';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import { Select } from '@mui/material';
 import { MenuItem } from '@mui/material';
 // Lib
-import NavBar from '../components/NavBar';
+import { useUserData }  from '../lib/useUserData'
 // Component
 import Setting from '../components/Setting'
 import CheckSession from '../components/CheckSession'
+import NavBar from '../components/NavBar';
+import ProfileDetail from '../components/ProfileDetail';
 
 const muiSelectSetting = {
   color: 'white',
@@ -46,9 +48,14 @@ const Page = () => {
   const [MeasureDD, setMeasureDD] = useState<boolean>(false)
   const [unitWeight, setUnitWeight] = useState<string>("Kilograms")
   const [unitDistance, setUnitDistance] = useState<string>("Kilograms")
+  const [editUsername, setEditUsername] = useState<boolean>(false)
+  const [oldUsername, setOldUsername] = useState<string>("")
+  const [newUsername, setNewUsername] = useState<string>("")
+  const [userEmail, setUserEmail] = useState<string>("")
+  const [joinDate, setJoinDate] = useState<string>("")
   const [userId, setUserId] = useState<any>()
-  const [userEmail, setUserEmail] = useState<string>()
   const [imageUrl, setImageUrl] = useState<string>("https://cdn.pixabay.com/animation/2022/07/29/03/42/03-42-11-849_512.gif")
+  const [moreDetail, setMoreDetail] = useState<boolean>(false)
 
   const handleUploadPfp = async(file: File) => {
    
@@ -87,6 +94,25 @@ const Page = () => {
 
   }
 
+  const handleEditUser = async () => {
+
+    if (oldUsername == newUsername) {setEditUsername(false); return}
+    console.log("running")
+
+    const { error } = await supabase
+      .from('user_profile')
+      .update({username: newUsername})
+      .eq('user_id', userId)
+    
+    if(error){
+      console.log(error)
+      return
+    }
+
+    setOldUsername(newUsername)
+    setEditUsername(false)
+  }
+  
   useEffect(()=>{
     const channel = supabase.channel(`user-profile-channel`)
     channel
@@ -104,28 +130,14 @@ const Page = () => {
     return () => {
       channel.unsubscribe();
     };
+
   },[])
 
-
-  const FetchPublicUrl = async () => {
-    if (userId) {
-      const { data } = await supabase.storage
-        .from('the-system-storage')
-        .getPublicUrl(`profile/${userId}`)
-
-      if(data){
-        setImageUrl(`${data.publicUrl}?t=${Date.now()}`)
-      }
-    }
-  }
- 
-  useEffect(() => {
-    FetchPublicUrl()
-  },[userId])
+  useUserData({userId, setUsername: setOldUsername, setUsername2: setNewUsername, setImageUrl, setJoinDate})
 
   return (
     <>
-    <CheckSession setId={true} setIdState={setUserId} setEmail={true} setEmailState={setUserEmail}>
+    <CheckSession setIdState={setUserId} setEmailState={setUserEmail}>
       <NavBar/>
       <AnimatePresence>
         <motion.div
@@ -138,9 +150,9 @@ const Page = () => {
           transition={{ duration: 0.5 }}
         >
           <h1 className='text-[2rem] font-bold mb-2'>Setting</h1>
-          <Box className='h-full bg-gray-800 rounded-xl p-3'>
-            <Box className='md:h-[200px] flex place-items-center justify-center size-full bg-gray-900 h-[150px] w-full rounded-xl'>
-                <Box className='md:size-[140px] relative size-[90px] rounded-[50%] bg-transparent border-2'>
+          <Box className='h-full w-full bg-gray-800 rounded-xl p-3'>
+            <Box className={`md:h-[200px] md:justify-start flex place-items-center justify-center bg-gray-900 h-[150px] w-full ${moreDetail? "rounded-t-xl" : "rounded-xl"}`}>
+                <Box className='md:size-[140px] md:ml-[50px] relative size-[90px] rounded-[50%] bg-transparent border-2'>
                   <img className='z-10 size-full object-cover rounded-full' src={`${imageUrl}`} alt="pfp" />
                   <Box component='label' htmlFor='uploadPfp' className='md:right-2 absolute bottom-0 right-0 bg-yellow-500 rounded-[50%] p-[2px] z-20 cursor-pointer'>
                     <EditIcon/>
@@ -157,39 +169,44 @@ const Page = () => {
                       className="hidden"
                   />
                 </Box>
-                <Box className='md:mx-10 md:text-2xl flex flex-col ml-7'>
-                  <Box className='md:flex-row flex flex-col font-semibold mb-3'>
-                    <h1 className='md:mr-2'>Username:</h1>
-                    <Box className='flex gap-1'>
-                      <h1>tuff_guy</h1>
-                      <button>
-                      <EditDocumentIcon sx={{
-                        fontSize:{
-                          xs: 22,
-                          md: 32
-                        }
-                      }}/>
+                <Box className='md:ml-10 md:gap-3 flex flex-col ml-7 gap-2'>
+                  <h1 className='md:text-3xl text-2xl font-bold'>{oldUsername}</h1>
+                    <button onClick={() => setMoreDetail(!moreDetail)} className='flex gap-1'>
+                      <h1 className='md:text-lg text-md text-white/50'>See more detail</h1>
+                      <motion.div
+                          className='z-20'
+                          animate={{ rotate: moreDetail ? 0 : -90 }}
+                          transition={{ duration: 0.15 }}
+                      >
+                        <Box className='text-white/70'>
+                          <KeyboardArrowDownIcon/>
+                        </Box>
+                      </motion.div>
                     </button>
-                    </Box>
-                  </Box>
-                  <Box className='md:flex-row flex flex-col font-semibold'>
-                    <h1 className='md:mr-2'>Password:</h1>
-                     <Box className='flex gap-1'>
-                      <h1>********</h1>
-                      <button>
-                      <EditDocumentIcon sx={{
-                        fontSize:{
-                          xs: 22,
-                          md: 32
-                        }
-                      }}/>
-                    </button>
-                    </Box>
-                  </Box>
                 </Box>
             </Box>
+            
+            <AnimatePresence>
+              {moreDetail && (
+                <motion.div
+                    className={`bg-gray-900 w-full rounded-b-xl p-3 flex flex-col gap-3`}
+                    key='detailDropDown'
+                    initial={{ y: -20, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    exit={{ y: -20, opacity: 0 }}
+                    transition={{ duration: 0.15 }}
+                >
+
+                <ProfileDetail editUsername={editUsername} oldUsername={oldUsername} userEmail={userEmail} joinDate={joinDate}
+                setNewUsername={setNewUsername} handleEditUser={handleEditUser} setEditUsername={setEditUsername}
+                />
+                  
+                </motion.div>
+              )}
+            </AnimatePresence>
+           
             <Setting toggle={setMeasureDD} toggleVar={MeasureDD} icon={MonitorWeightIcon} title='Units'>
-              <Box className='flex flex-col gap-5 ml-3'>
+              <Box className='flex flex-col gap-5 ml-8'>
                   <Box className='md:text-lg flex gap-10 place-items-center'>
                     <h1>Weight Units</h1>
                     <Select
@@ -216,6 +233,7 @@ const Page = () => {
                 </Box>
               </Box>
             </Setting>
+            
           </Box>
         </motion.div>
       </AnimatePresence>

@@ -58,17 +58,17 @@ const ExerciseHistory = ({ removeList,  upDateList, exercise_id, rep, weight, da
               </Box>
             {openEdit ? (
               <>
-                              <TextField
+                <TextField
                   id='editWeight'
                   onChange={(e) => setNewWeight(e.target.value)}
                   placeholder='0'
                   slotProps={{
-                      htmlInput:{
-                          type:'number',
-                          step: "any",
-                          defaultValue: newWeight,
-                          min: 0
-                      }
+                    htmlInput:{
+                      type:'number',
+                      step: "any",
+                      defaultValue: newWeight,
+                      min: 0
+                    }
                   }}
                   sx={{
                     width:{
@@ -88,12 +88,12 @@ const ExerciseHistory = ({ removeList,  upDateList, exercise_id, rep, weight, da
                   onChange={(e) => setNewRep(e.target.value)}
                   placeholder='0'
                   slotProps={{
-                      htmlInput:{
-                          type:'number',
-                          step: "any",
-                          defaultValue: newRep,
-                          min: 0
-                      }
+                    htmlInput:{
+                      type:'number',
+                      step: "any",
+                      defaultValue: newRep,
+                      min: 0
+                    }
                   }}
                   sx={{
                     width:{
