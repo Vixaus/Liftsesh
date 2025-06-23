@@ -189,7 +189,7 @@ const Page = () => {
             <AnimatePresence>
               {moreDetail && (
                 <motion.div
-                    className={`bg-gray-900 w-full rounded-b-xl p-3 flex flex-col gap-3`}
+                    className={`bg-gray-900 w-full rounded-b-xl px-3 flex flex-col gap-3`}
                     key='detailDropDown'
                     initial={{ y: -20, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
