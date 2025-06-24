@@ -12,9 +12,5 @@ module.exports = {
       },
     },
   },
-  safelist: [
-    'scrollbar-hide',
-    { pattern: /scrollbar-.*/ },
-  ],
-  plugins: [require('tailwind-scrollbar-hide')],
+  plugins: [],
 }
