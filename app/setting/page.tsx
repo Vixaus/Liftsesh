@@ -150,7 +150,7 @@ const Page = () => {
           transition={{ duration: 0.5 }}
         >
           <h1 className='md:text-[2rem] text-[1.6rem] font-bold mb-2'>Setting</h1>
-          <Box className='h-full w-full bg-gray-800 rounded-xl p-3'>
+          <Box className='h-full w-full bg-gray-800 rounded-xl p-3 overflow-auto scrollbar-hide'>
             <Box className={`md:h-[200px] md:justify-start flex place-items-center justify-center bg-gray-900 h-[150px] w-full ${moreDetail? "rounded-t-xl" : "rounded-xl"}`}>
                 <Box className='md:size-[140px] md:ml-[50px] relative size-[90px] rounded-[50%] bg-transparent border-2'>
                   <img className='z-10 size-full object-cover rounded-full' src={`${imageUrl}`} alt="pfp" />
