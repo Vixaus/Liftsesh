@@ -127,7 +127,7 @@ const Page = () => {
     <AnimatePresence>
         <motion.div
           layout
-          className='md:ml-[75px] h-[calc(100vh-150px)] px-8 py-2 text-white
+          className='md:ml-[75px] h-[calc(100vh-130px)] px-7 py-2 text-white
                       md:h-[calc(100vh-100px)]'
           key='page'
           initial={{ x: 0, opacity: 0 }}
@@ -136,7 +136,7 @@ const Page = () => {
           transition={{ duration: 0.5 }}
         >
 
-        <h1 className='text-[2rem] font-bold mb-2'>Routine</h1>
+        <h1 className='md:text-[2rem] text-[1.6rem]  font-bold mb-2'>Routine</h1>
 
         <Box className='relative h-full min-h-0 bg-gray-800 rounded-xl'>
           <Box className='md:p-4 h-full flex flex-col gap-2 overflow-auto scrollbar-hide pb-36 p-2'>

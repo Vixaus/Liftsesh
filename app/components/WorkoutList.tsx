@@ -23,11 +23,12 @@ interface workout{
     title?: string
     edit?: string
     page?: number
+    time?: string
 }
 
 const IconBg = "size-[30px] rounded-lg flex place-items-center justify-center"
 
-const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0, title='Leg day', edit='Manage', page=1}: workout) => {
+const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0, title='Leg day', edit='Manage', page=1, time}: workout) => {
 
     const [visPage1, setPage1] = useState<boolean>(false)
     const [visPage2, setPage2] = useState<boolean>(false)
@@ -87,21 +88,29 @@ const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0
             <Box className='md:gap-4 w-full flex gap-2 place-items-center ml-7 mr-7 bg-black/10 p-5 rounded-lg'>
                     <h1 className='text-lg whitespace-nowrap'>{title}</h1>
                 <Box className='md:gap-3 w-full flex flex-row-reverse place-items-center gap-2'>
-                    <button onClick={() => {handleRemove(remove_key)}} 
+                    {page !== 0? (
+                        <>
+                         <button onClick={() => {handleRemove(remove_key)}} 
                             className={`bg-red-600 ${IconBg} ${hoverScale}`}>
-                        <CloseIcon sx={{color:'white'}}/>
-                    </button>
+                            <CloseIcon sx={{color:'white'}}/>
+                        </button>
 
-                    <button onClick={handleEdit} className={`bg-yellow-500 ${IconBg} ${hoverScale}`}>
+                        <button onClick={handleEdit} className={`bg-yellow-500 ${IconBg} ${hoverScale}`}>
                             <EditIcon sx={{color: 'white'}}/>
-                    </button>
+                        </button>
 
-                    <button onClick={handleManage} 
+                        <button onClick={handleManage} 
                             className={`md:py-1 md:px-2 p-1 flex place-items-center justify-center bg-green-600 rounded-lg 
-                                ${hoverScale}`}> 
-                        <EditDocumentIcon sx={{color:'white'}}/>
-                        <h1 className='md:text-base text-sm mx-1 font-bold'>{edit}</h1>
-                    </button>
+                                        ${hoverScale}`}> 
+                            <EditDocumentIcon sx={{color:'white'}}/>
+                            <h1 className='md:text-base text-sm mx-1 font-bold'>{edit}</h1>
+                        </button>
+                        </>
+                    ):(
+                        <Box className='flex gap-2 text-white/70'>
+                            <h1 className='font-normal'>{time}</h1>
+                        </Box>
+                    )}
                 </Box>
             </Box>
         </Box>

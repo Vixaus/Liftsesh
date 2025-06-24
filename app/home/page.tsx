@@ -1,26 +1,80 @@
 'use client'
 // React
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+// Supabase
+import { supabase } from '@/supabase/client'
 // Framer Motion
 import { AnimatePresence, motion } from 'framer-motion'
+// Date-fns
+import { formatDistanceToNow } from 'date-fns';
 // Mui
 import { Box} from '@mui/material'
 // Components
 import NavBar from '../components/NavBar'
 import CheckSession from '../components/CheckSession'
+import WorkoutList from '../components/WorkoutList'
 // Lib
 import { useUserData } from '../lib/useUserData'
 
 
 const title = 'md:text-[2rem] md:-top-5 md:-translate-y-5 absolute -top-4 -translate-y-4 ml-1 text-xl font-bold'
 
+interface checkRoutine{
+  id: number
+  routine_name: string
+  lastChanges: string
+  exercise: {
+    routine_id: number
+    exercise_log: {
+      created_at: any
+    }[]
+  }[]
+}
+
 const Page = () => {
+
 const [userId, setUserId] = useState<any>()
 const [username, setUsername] = useState<string>()
 const [imageUrl, setImageUrl] = useState<string>("https://cdn.pixabay.com/animation/2022/07/29/03/42/03-42-11-849_512.gif")
 const [userEmail, setUserEmail] = useState<string>()
+const [routineList, setRoutineList] = useState<checkRoutine[]>([])
+
+const fetchData = async () => {
+  const { error, data } = await supabase
+    .from("routine")
+    .select(`
+      id,
+      routine_name,
+        exercise (
+          routine_id,
+          exercise_log (
+            created_at
+          )
+        )
+      `)
+    .order("id", {ascending: true})
+
+  if (error) {
+    console.error(error.message)
+    return
+  }
+  else {
+    const rawData = data as checkRoutine[]
+    const finalLog = rawData.map(raw => ({
+      ...raw,
+      lastChanges: raw.exercise[0]?.exercise_log[0]?.created_at
+        ? formatDistanceToNow(new Date(raw.exercise[0].exercise_log[0].created_at), { addSuffix: true })
+        : 'No activity'
+    }))
+    setRoutineList(finalLog)
+  }
+}
 
 useUserData({userId, email: userEmail, setUsername, setImageUrl})
+
+useEffect(() => {
+  fetchData()
+}, [])
 
   return (
     <>
@@ -51,8 +105,24 @@ useUserData({userId, email: userEmail, setUsername, setImageUrl})
                             md:h-[100vh-100px] md:px-[50px]'>
               <Box className='md:mb-10 relative bg-gray-800 col-span-2 row-span-5 rounded-xl mb-5 flex place-items-center'>
                 <h1 className={`${title}`}>Routine Preview</h1>
-                <Box className='flex flex-wrap size-[85%] rounded-xl mx-auto overflow-auto scrollbar-hide'>
-                
+                <Box className='md:size-[95%] size-[90%] rounded-xl mx-auto overflow-auto scrollbar-hide'>
+                  <AnimatePresence>
+                    {routineList.map((list) => (
+                        <motion.div
+                          layout
+                          key={list.id}
+                          initial={{ opacity: 0, y: -10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: 10 }}
+                          transition={{ duration: 0.25 }}
+                          className='md:mb-4 w-full mb-2'
+                        >
+                          <WorkoutList key={list.id} remove_key={list.id} title={list.routine_name} page={0} time={list.lastChanges}
+                          />
+                        </motion.div>
+                        ))}
+                      </AnimatePresence>
+
                 </Box>
 
               </Box>

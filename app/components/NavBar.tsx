@@ -4,6 +4,7 @@ import React from 'react'
 import { useState } from 'react'
 // Next
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 // Supabase
 import { supabase } from '@/supabase/client';
 // Framer Motion
@@ -92,8 +93,11 @@ const NavBar = () => {
       </Box>
     </Box>
 
-    <Box className='max-md:flex hidden relative z-50 min-w-full bg-gray-800 justify-start h-[65px]'>
-      <button onClick={handleMenu} className='ml-5'>
+    <Box className='max-md:flex hidden relative z-50 min-w-full bg-gray-800 justify-start h-[65px] gap-3'>
+      <button className='ml-5 my-auto' onClick={(e) => handleHome(e)}>
+        <Image width={140} height={70} src="/images/logo.png" alt="logo image" />
+      </button>
+      <button onClick={handleMenu} className='flex flex-1 flex-row-reverse place-items-center mr-10'>
         <NavBarIcon Icon={MenuIcon}/>
       </button>
       <AnimatePresence>

@@ -26,13 +26,11 @@ interface check {
 }
 
 interface checkExercise {
-
-        id: number
-        exercise_id: number
-        created_at: any
-        rep: number
-        weight: number
-    
+    id: number
+    exercise_id: number
+    created_at: any
+    rep: number
+    weight: number
 }
 
 interface checkRecordList {
@@ -198,7 +196,7 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
                 </Box>
                 <Box component='form' onSubmit={(e) => {handleNewLogs(e)}} className='md:justify-center flex gap-5 px-5'>
                     <Box className='flex flex-col gap-1'>
-                        <Box component='label' htmlFor='rep' className='ml-1 text-lg'>Enter Rep</Box>
+                        <Box component='label' htmlFor='rep' className='md:text-xl ml-1 text-md'>Enter Rep</Box>
                         <TextField
                             onChange={(e) => {setEnterRep(Number(e.target.value))}}
                             id='rep'
@@ -221,7 +219,7 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
                         />
                     </Box>
                     <Box className='flex flex-col gap-1'>
-                        <Box component='label' htmlFor='weight' className='ml-1 text-lg'>Enter Weight (kg)</Box>
+                        <Box component='label' htmlFor='weight' className='md:text-xl ml-1 text-md'>Enter Weight (kg)</Box>
                         <TextField
                             onChange={(e) => {setEnterWeight(Number(e.target.value))}}
                             id='weight'

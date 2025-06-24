@@ -141,7 +141,7 @@ const Page = () => {
       <NavBar/>
       <AnimatePresence>
         <motion.div
-          className='md:ml-[75px] h-[calc(100vh-150px)] px-8 py-2 text-white
+          className='md:ml-[75px] h-[calc(100vh-130px)] px-7 py-2 text-white
                       md:h-[calc(100vh-100px)]'
           key='page'
           initial={{ x: 0, opacity: 0 }}
@@ -149,7 +149,7 @@ const Page = () => {
           exit={{ x: 0, opacity: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <h1 className='text-[2rem] font-bold mb-2'>Setting</h1>
+          <h1 className='md:text-[2rem] text-[1.6rem] font-bold mb-2'>Setting</h1>
           <Box className='h-full w-full bg-gray-800 rounded-xl p-3'>
             <Box className={`md:h-[200px] md:justify-start flex place-items-center justify-center bg-gray-900 h-[150px] w-full ${moreDetail? "rounded-t-xl" : "rounded-xl"}`}>
                 <Box className='md:size-[140px] md:ml-[50px] relative size-[90px] rounded-[50%] bg-transparent border-2'>
