@@ -1,6 +1,5 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  safelist: ['scrollbar-hide'],
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
@@ -19,4 +18,5 @@ module.exports = {
   plugins: [
     require('tailwind-scrollbar-hide'),
   ],
+  safelist: ['scrollbar-hide'],
 }

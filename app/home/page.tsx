@@ -103,29 +103,34 @@ useEffect(() => {
 
             <Box className='h-[calc(100vh-280px)] text-white grid grid-cols-2 grid-rows-10 px-5 gap-5
                             md:h-[100vh-100px] md:px-[50px]'>
-              <Box className='md:mb-10 relative bg-gray-800 col-span-2 row-span-5 rounded-xl mb-5 flex place-items-center'>
+              <Box className='md:mb-10 relative bg-gray-800 col-span-2 row-span-5 rounded-xl mb-5 flex flex-col'>
                 <h1 className={`${title}`}>Routine Preview</h1>
-                <Box className='md:size-[95%] size-[90%] rounded-xl mx-auto overflow-auto scrollbar-hide'>
+
+                <Box className='w-[100%] h-[500px] mx-auto overflow-y-auto scrollbar-hide p-4 mb-5'>
                   <AnimatePresence>
                     {routineList.map((list) => (
-                        <motion.div
-                          layout
+                      <motion.div
+                        layout
+                        key={list.id}
+                        initial={{ opacity: 0, y: -10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 10 }}
+                        transition={{ duration: 0.25 }}
+                        className='mb-2 w-full'
+                      >
+                        <WorkoutList
                           key={list.id}
-                          initial={{ opacity: 0, y: -10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: 10 }}
-                          transition={{ duration: 0.25 }}
-                          className='md:mb-4 w-full mb-2'
-                        >
-                          <WorkoutList key={list.id} remove_key={list.id} title={list.routine_name} page={0} time={list.lastChanges}
-                          />
-                        </motion.div>
-                        ))}
-                      </AnimatePresence>
-
+                          remove_key={list.id}
+                          title={list.routine_name}
+                          page={0}
+                          time={list.lastChanges}
+                        />
+                      </motion.div>
+                    ))}
+                  </AnimatePresence>
                 </Box>
-
               </Box>
+
               <Box className='relative bg-gray-800 col-span-1 row-span-4 rounded-xl'>
                 <h1 className={`${title}`}>Streak</h1>
               </Box>
