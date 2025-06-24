@@ -105,7 +105,7 @@ useEffect(() => {
                             md:h-[100vh-100px] md:px-[50px]'>
               <Box className='md:mb-10 relative bg-gray-800 col-span-2 row-span-5 rounded-xl mb-5 flex place-items-center'>
                 <h1 className={`${title}`}>Routine Preview</h1>
-                <Box className='md:w-[95%] md:h-[95%] w-[90%] h-[90%] rounded-xl mx-auto overflow-auto scrollbar-hide'>
+                <Box className='md:size-[95%] size-[90%] rounded-xl mx-auto overflow-auto scrollbar-hide'>
                   <AnimatePresence>
                     {routineList.map((list) => (
                         <motion.div

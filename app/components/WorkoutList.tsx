@@ -85,7 +85,7 @@ const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0
   return (
     <>
         <Box className='flex flex-col gap-10 border-b-2 border-white/25 py-2 place-items-center'>
-            <Box className='md:gap-4 w-full flex gap-2 place-items-center ml-7 mr-7 bg-black/10 p-5 rounded-lg'>
+            <Box className='md:gap-4 w-full h-[70px] flex gap-2 place-items-center ml-7 mr-7 bg-black/10 p-5 rounded-lg'>
                     <h1 className='text-lg whitespace-nowrap'>{title}</h1>
                 <Box className='md:gap-3 w-full flex flex-row-reverse place-items-center gap-2'>
                     {page !== 0? (
