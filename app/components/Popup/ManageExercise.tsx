@@ -10,27 +10,20 @@ import TextField from '@mui/material/TextField';
 // Framer Motion
 import { motion, AnimatePresence } from 'framer-motion'
 // Date-fns
-import { formatDistanceToNow, format } from 'date-fns';
+import { format } from 'date-fns';
 // Component
 import { AddNewButton } from '../AddNewButton'
 import ExerciseHistory from '../ExerciseHistory'
 // Lib
 import { hoverScaleMui } from '../../lib/hoverScaleMui'
 import { muiTextArea } from '../../lib/muiTextArea'
+import { Timestamp } from 'next/dist/server/lib/cache-handlers/types';
 
 interface check {
     exerciseName: string
     exercise_id: number
     vis: boolean
     onClose: () => void
-}
-
-interface checkExercise {
-    id: number
-    exercise_id: number
-    created_at: any
-    rep: number
-    weight: number
 }
 
 interface checkRecordList {
@@ -74,18 +67,28 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
           return
         }
         else {
-          const rawData = data as checkExercise[]
-          const finalLog = rawData.map(raw => ({...raw, time:"0:00"}))
-          setRecordList(convertTime(finalLog))
+          const converted = data.map(raw => ({...raw, created_at: convertDate(raw.created_at), time: convertTimeFormat(raw.created_at)}))
+          const seen = new Set()
+          const finalLog = converted.map(raw => {
+            if (seen.has(raw.created_at)) {
+                return { ...raw, created_at: "" };
+            }else {
+                seen.add(raw.created_at)
+                return raw
+            }
+            }
+          )
+          setRecordList(finalLog)
         }
     }
 
-    const convertTime = (table: checkRecordList[]) => {
-        const converted = table.map(raw => ({
-        ...raw,
-        time: format(raw.created_at, "HH:mm"),
-        created_at: formatDistanceToNow(new Date(raw.created_at), {addSuffix: true})
-        }))
+    const convertTimeFormat = (time: Timestamp) => {
+        const converted =  format(time, "HH:mm")
+        return(converted)
+    }
+
+    const convertDate = (time: Timestamp) => {
+        const converted =  format(time, 'd MMMM yyyy')
         return(converted)
     }
 
@@ -135,17 +138,35 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
 
     }
 
-    useEffect(()=>{
+    useEffect(() => {
         const channel = supabase.channel(`exercise_log-channel-${exercise_id}`)
         channel
             .on(
             "postgres_changes", 
             {event: "*", schema: "public", table: "exercise_log"}, 
             (payload) => {
-                if(payload.eventType === "INSERT"){
-                    const newLogs = [payload.new as checkRecordList]
-                    const converted = convertTime(newLogs)
-                    setRecordList((e) => [...converted, ...e])
+            if(payload.eventType === "INSERT"){
+
+                const newLog = {
+                    ...payload.new as checkRecordList,
+                    created_at: convertDate(payload.new.created_at),
+                    time: convertTimeFormat(payload.new.created_at)
+                };
+                
+                setRecordList((prevRecordList) => {
+                    const list = [...prevRecordList, newLog];
+                    const seen = new Set();
+                    const finalLog = list.map(raw => {
+                        if (seen.has(raw.created_at)) {
+                            return { ...raw, created_at: "" };
+                        }else {
+                            seen.add(raw.created_at);
+                            return raw;
+                        }
+                    });
+                    return finalLog;
+                });
+
                 }
                 else if(payload.eventType === "DELETE"){
                     const oldKey = payload.old.id
@@ -156,9 +177,9 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
                     const updatedRep= payload.new.rep
                     const updatedWeight = payload.new.weight
                     setRecordList((prev) => prev.map( exercise => 
-                       exercise.id === updatedId ? 
-                       { ...exercise, rep: updatedRep, weight: updatedWeight }
-                       : exercise
+                    exercise.id === updatedId ? 
+                    { ...exercise, rep: updatedRep, weight: updatedWeight }
+                    : exercise
                     ))
                 }
             })
@@ -167,12 +188,12 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
         return () => {
             channel.unsubscribe();
         };
-  },[])
+    },[exercise_id]);
 
     useEffect(() => {
-        fetchSession()
-        fetchData()
-    },[])
+        fetchSession();
+        fetchData();
+    }, []);
 
   return (
     <AnimatePresence onExitComplete={onClose}>

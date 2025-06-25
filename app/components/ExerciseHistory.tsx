@@ -34,8 +34,10 @@ const ExerciseHistory = ({ removeList,  upDateList, exercise_id, rep, weight, da
 
   return (
     <>
-      <h1 className='ml-1'>{date}</h1>
-      <Box className='md:text-xl md:px-10 md:py-3 flex place-items-center bg-gray-700/50 rounded-lg py-2 px-5 border-b-2 border-white/20 mt-1'>
+      {date? (
+        <h1 className='md:text-xl ml-1 mb-2'>{date}</h1>
+      ) : null}
+      <Box className='md:text-xl md:px-10 md:py-3 flex place-items-center bg-gray-700/50 rounded-lg py-2 px-5 border-b-2 border-white/20'>
           <h1>{time}</h1>
           <Box className='md:gap-10 flex flex-row-reverse place-items-center gap-4 w-full font-bold'>
               <Box className='flex gap-2'>
@@ -76,7 +78,7 @@ const ExerciseHistory = ({ removeList,  upDateList, exercise_id, rep, weight, da
                       md: '200px'
                     },
                     '& input': {
-                    padding: '6px',
+                    padding: '4px',
                     textAlign: 'center', 
                     },
                     ...muiTextArea
@@ -101,7 +103,7 @@ const ExerciseHistory = ({ removeList,  upDateList, exercise_id, rep, weight, da
                       md: '200px'
                     },
                     '& input': {
-                    padding: '6px',
+                    padding: '4px',
                     textAlign: 'center', 
                     },
                     ...muiTextArea
