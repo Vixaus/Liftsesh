@@ -154,7 +154,7 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
                 };
                 
                 setRecordList((prevRecordList) => {
-                    const list = [...prevRecordList, newLog];
+                    const list = [newLog, ...prevRecordList];
                     const seen = new Set();
                     const finalLog = list.map(raw => {
                         if (seen.has(raw.created_at)) {
@@ -169,8 +169,15 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
 
                 }
                 else if(payload.eventType === "DELETE"){
-                    const oldKey = payload.old.id
-                    setRecordList((prev) => prev.filter( exercise => exercise.id !== oldKey))
+                    const oldList = payload.old
+                    setRecordList((prev) => {
+                        const filteredList = prev.filter(exercise => exercise.id !== oldList.id);
+                        const old = prev.filter(exercise => exercise.id === oldList.id);
+                        const updatedFirstItem = {...filteredList[0], created_at: convertDate(old[0].created_at)}
+                        const finalLog = [updatedFirstItem, ...filteredList.slice(1)]
+
+                        return finalLog;
+                    });
                 }
                 else if(payload.eventType === "UPDATE"){
                     const updatedId = payload.new.id
@@ -274,7 +281,7 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
                                 <motion.div
                                     layout
                                     key={list.id}
-                                    initial={{ opacity: 0, y: -10 }}
+                                    initial={{ opacity: 0, y: 10 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     exit={{ opacity: 0, y: 10 }}
                                     transition={{ duration: 0.25 }}
