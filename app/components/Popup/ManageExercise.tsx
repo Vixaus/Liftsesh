@@ -82,13 +82,12 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
         }
     }
 
-    const convertTimeFormat = (time: any) => {
+    const convertTimeFormat = (time: Timestamp) => {
         const converted =  format(time, "HH:mm")
         return(converted)
     }
 
-    const convertDate = (time: any) => {
-        if(!time) return
+    const convertDate = (time: Timestamp) => {
         const converted =  format(time, 'd MMMM yyyy')
         return(converted)
     }
@@ -175,7 +174,7 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
                         const filteredList = prev.filter(exercise => exercise.id !== oldList.id);
                         const old = prev.filter(exercise => exercise.id === oldList.id);
                         if(old[0].created_at){
-                            const updatedFirstItem = {...filteredList[0], created_at: convertDate(old[0]?.created_at || "")} 
+                            const updatedFirstItem = {...filteredList[0], created_at: convertDate(old[0]?.created_at)} 
                             const finalLog = [updatedFirstItem, ...filteredList.slice(1)]
                             return finalLog;
                         }else{
