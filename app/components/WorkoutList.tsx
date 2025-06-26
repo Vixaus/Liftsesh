@@ -98,20 +98,21 @@ const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0
                                         xs: 26,
                                         md: 30
                                     }
-                                }}/>
+                                }}
+                            />
                         </Box>
 
                         <button onClick={(e) => {
-                                handleRemove(remove_key),
-                                e.stopPropagation()
+                                handleRemove(remove_key);
+                                e.stopPropagation();
                             }}
                             className={`bg-red-600 ${IconBg} ${hoverScale}`}>
                             <CloseIcon sx={{color:'white'}}/>
                         </button>
 
                        <button onClick={(e) => {
-                                handleEdit(),
-                                e.stopPropagation()
+                                handleEdit();
+                                e.stopPropagation();
                             }} 
                             className={`bg-yellow-500 ${IconBg} ${hoverScale}`}>
 
