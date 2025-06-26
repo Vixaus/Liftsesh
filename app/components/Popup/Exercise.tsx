@@ -170,7 +170,7 @@ export default function Exercise({routine_id, vis, onClose}: check) {
                   exit={{ opacity: 0, y: 10 }}
                   transition={{ duration: 0.25 }}
                 >
-                  <WorkoutList handleRemove={handleRemove} exercise_id={list.id} remove_key={list.id} key={list.id} title={list.exercise_name} edit='Record' page={2} />
+                  <WorkoutList handleRemove={handleRemove} exercise_id={list.id} remove_key={list.id} key={list.id} title={list.exercise_name} page={2} />
                 </motion.div>
               ))}
             </AnimatePresence>

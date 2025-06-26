@@ -21,14 +21,13 @@ interface workout{
     exercise_id?: number
     remove_key?: number
     title?: string
-    edit?: string
     page?: number
     time?: string
 }
 
 const IconBg = "size-[30px] rounded-lg flex place-items-center justify-center"
 
-const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0, title='Leg day', edit='Manage', page=1, time}: workout) => {
+const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0, title='Leg day', page=1, time}: workout) => {
 
     const [visPage1, setPage1] = useState<boolean>(false)
     const [visPage2, setPage2] = useState<boolean>(false)
