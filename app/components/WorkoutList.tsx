@@ -8,7 +8,7 @@ import { supabase } from '@/supabase/client';
 import { Box } from '@mui/material'
 import EditIcon from '@mui/icons-material/Edit';
 import CloseIcon from '@mui/icons-material/Close';
-import EditDocumentIcon from '@mui/icons-material/EditDocument';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 // Lib
 import { hoverScale } from '../lib/hoverScale';
 // Components
@@ -84,27 +84,41 @@ const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0
 
   return (
     <>
-        <Box className='flex flex-col gap-10 border-b-2 border-white/25 py-2 place-items-center'>
+        <Box onClick={handleManage} className='flex flex-col gap-10 border-b-2 border-white/25 py-2 place-items-center cursor-pointer'>
             <Box className='md:gap-4 w-full h-[70px] flex gap-2 place-items-center ml-7 mr-7 bg-black/10 p-5 rounded-lg'>
-                    <h1 className='text-lg whitespace-nowrap'>{title}</h1>
-                <Box className='md:gap-3 w-full flex flex-row-reverse place-items-center gap-2'>
+                    <h1 className='text-lg truncate max-w-full overflow-hidden whitespace-nowrap'>{title}</h1>
+                <Box className='md:gap-3 w-full flex flex-1 flex-row-reverse place-items-center gap-2'>
                     {page !== 0? (
                         <>
-                         <button onClick={() => {handleRemove(remove_key)}} 
+                        <Box className='-rotate-90'>
+                            <KeyboardArrowDownIcon 
+                                sx={{
+                                    color:'white', 
+                                    opacity: 0.8,
+                                    fontSize: {
+                                        xs: 26,
+                                        md: 30
+                                    }
+                                }}/>
+                        </Box>
+
+                        <button onClick={(e) => {
+                                handleRemove(remove_key),
+                                e.stopPropagation()
+                            }}
                             className={`bg-red-600 ${IconBg} ${hoverScale}`}>
                             <CloseIcon sx={{color:'white'}}/>
                         </button>
 
-                        <button onClick={handleEdit} className={`bg-yellow-500 ${IconBg} ${hoverScale}`}>
+                       <button onClick={(e) => {
+                                handleEdit(),
+                                e.stopPropagation()
+                            }} 
+                            className={`bg-yellow-500 ${IconBg} ${hoverScale}`}>
+
                             <EditIcon sx={{color: 'white'}}/>
                         </button>
 
-                        <button onClick={handleManage} 
-                            className={`md:py-1 md:px-2 p-1 flex place-items-center justify-center bg-green-600 rounded-lg 
-                                        ${hoverScale}`}> 
-                            <EditDocumentIcon sx={{color:'white'}}/>
-                            <h1 className='md:text-base text-sm mx-1 font-bold'>{edit}</h1>
-                        </button>
                         </>
                     ):(
                         <Box className='flex gap-2 text-white/70'>

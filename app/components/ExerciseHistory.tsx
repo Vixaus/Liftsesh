@@ -27,7 +27,8 @@ const ExerciseHistory = ({ removeList,  upDateList, exercise_id, rep, weight, da
   const [newRep, setNewRep] = useState<any>(rep)
   const [newWeight, setNewWeight] = useState<any>(weight)
 
-  const handleEdit = () => {
+  const handleEdit = (e: React.FormEvent) => {
+    e.preventDefault()
     setOpenEdit(false)
     upDateList(exercise_id, newRep, newWeight)
   }
@@ -37,29 +38,30 @@ const ExerciseHistory = ({ removeList,  upDateList, exercise_id, rep, weight, da
       {date? (
         <h1 className='md:text-xl ml-1 mb-2'>{date}</h1>
       ) : null}
-      <Box className='md:text-xl md:px-10 md:py-3 flex place-items-center bg-gray-700/50 rounded-lg py-2 px-5 border-b-2 border-white/20'>
+      <Box className='md:text-xl md:px-10 md:py-3 flex place-items-center bg-gray-700/50 rounded-lg py-2 px-3 border-b-2 border-white/20'>
           <h1>{time}</h1>
-          <Box className='md:gap-10 flex flex-row-reverse place-items-center gap-4 w-full font-bold'>
+          <Box component='form' onSubmit={(e) => handleEdit(e)} className='md:gap-10 flex flex-1 flex-row-reverse place-items-center font-bold'>
               <Box className='flex gap-2'>
                 {openEdit? (
-                  <button onClick={handleEdit} className={`bg-green-500 size-[30px] rounded-lg flex place-items-center justify-center ${hoverScale}
+                  <button type='submit' className={`bg-green-500 size-[30px] rounded-lg flex place-items-center justify-center ${hoverScale}
                       hover:scale-110`}>
                   <CheckIcon sx={{color:'white'}}/>
                 </button>
                 ):(
-                  <button onClick={() => {setOpenEdit(true)}} className={`bg-yellow-500 size-[30px] rounded-lg flex place-items-center justify-center ${hoverScale}
+                  <Box onClick={() => {setOpenEdit(true)}} className={`bg-yellow-500 size-[30px] rounded-lg flex place-items-center justify-center cursor-pointer ${hoverScale}
                       hover:scale-110`}>
                   <EditIcon sx={{color:'white'}}/>
-                </button>
+                </Box>
                 )  
                 }
-                <button onClick={() => removeList(exercise_id)} className={`bg-red-600 size-[30px] rounded-lg flex place-items-center justify-center ${hoverScale}
+                <Box onClick={() => removeList(exercise_id)} className={`bg-red-600 size-[30px] rounded-lg flex place-items-center justify-center cursor-pointer ${hoverScale}
                         hover:scale-110`}>
                   <CloseIcon sx={{color:'white'}}/>
-                </button>
+                </Box>
               </Box>
             {openEdit ? (
               <>
+
                 <TextField
                   id='editWeight'
                   onChange={(e) => setNewWeight(e.target.value)}
@@ -69,7 +71,8 @@ const ExerciseHistory = ({ removeList,  upDateList, exercise_id, rep, weight, da
                       type:'number',
                       step: "any",
                       defaultValue: newWeight,
-                      min: 0
+                      min: 0,
+                      max: 9999
                     }
                   }}
                   sx={{
@@ -94,7 +97,8 @@ const ExerciseHistory = ({ removeList,  upDateList, exercise_id, rep, weight, da
                       type:'number',
                       step: "any",
                       defaultValue: newRep,
-                      min: 0
+                      min: 0,
+                      max: 9999
                     }
                   }}
                   sx={{
@@ -112,8 +116,14 @@ const ExerciseHistory = ({ removeList,  upDateList, exercise_id, rep, weight, da
               </>
             ):(
               <>
-              <h1>{weight} kg</h1>
-              <h1>{rep} Reps</h1>
+              <Box className='flex gap-1'>
+                <h1>{weight}</h1>
+                <h1 className='mr-3'>kg</h1>
+              </Box>
+              <Box className='flex gap-1'>
+                <h1>{rep}</h1>
+                <h1 className='mr-2'>rep</h1>
+              </Box>
               </>
             )}
           </Box>

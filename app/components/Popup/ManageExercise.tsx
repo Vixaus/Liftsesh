@@ -29,6 +29,7 @@ interface check {
 interface checkRecordList {
     id: number
     created_at: any
+    date: string
     rep: number
     weight: number
     time: string
@@ -71,10 +72,10 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
           const seen = new Set()
           const finalLog = converted.map(raw => {
             if (seen.has(raw.created_at)) {
-                return { ...raw, created_at: "" };
+                return { ...raw, date: "" };
             }else {
                 seen.add(raw.created_at)
-                return raw
+                return {...raw, date: raw.created_at}
             }
             }
           )
@@ -158,10 +159,10 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
                     const seen = new Set();
                     const finalLog = list.map(raw => {
                         if (seen.has(raw.created_at)) {
-                            return { ...raw, created_at: "" };
+                            return { ...raw, date: "" };
                         }else {
                             seen.add(raw.created_at);
-                            return raw;
+                            return { ...raw, date: raw.created_at };
                         }
                     });
                     return finalLog;
@@ -172,14 +173,16 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
                     const oldList = payload.old
                     setRecordList((prev) => {
                         const filteredList = prev.filter(exercise => exercise.id !== oldList.id);
-                        const old = prev.filter(exercise => exercise.id === oldList.id);
-                        if(old[0].created_at){
-                            const updatedFirstItem = {...filteredList[0], created_at: convertDate(old[0]?.created_at)} 
-                            const finalLog = [updatedFirstItem, ...filteredList.slice(1)]
-                            return finalLog;
-                        }else{
-                            return filteredList;
+                        const seen = new Set();
+                        const finalLog = filteredList.map(raw => {
+                        if (seen.has(raw.created_at)) {
+                            return { ...raw, date: "" };
+                        }else {
+                            seen.add(raw.created_at);
+                            return { ...raw, date: raw.created_at };
                         }
+                    });
+                    return finalLog;
                         
                     });
                 }
@@ -228,7 +231,7 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
                 </Box>
                 <Box component='form' onSubmit={(e) => {handleNewLogs(e)}} className='md:justify-center flex gap-5 px-5'>
                     <Box className='flex flex-col gap-1'>
-                        <Box component='label' htmlFor='rep' className='md:text-xl ml-1 text-md'>Enter Rep</Box>
+                    <Box component='label' htmlFor='rep' className='md:text-xl ml-1 text-md'>Enter Rep</Box>
                         <TextField
                             onChange={(e) => {setEnterRep(Number(e.target.value))}}
                             id='rep'
@@ -236,7 +239,9 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
                             slotProps={{
                                 htmlInput:{
                                     type:'number',
-                                    min: 0
+                                    step: "any",
+                                    min: 0,
+                                    max: 9999
                                 }
                             }}
                             sx={{
@@ -251,7 +256,7 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
                         />
                     </Box>
                     <Box className='flex flex-col gap-1'>
-                        <Box component='label' htmlFor='weight' className='md:text-xl ml-1 text-md'>Enter Weight (kg)</Box>
+                    <Box component='label' htmlFor='weight' className='md:text-xl ml-1 text-md'>Enter Weight (kg)</Box>
                         <TextField
                             onChange={(e) => {setEnterWeight(Number(e.target.value))}}
                             id='weight'
@@ -260,10 +265,11 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
                                 htmlInput:{
                                     type:'number',
                                     step: "any",
-                                    min: 0
+                                    min: 0,
+                                    max: 9999
                                 }
                             }}
-                             sx={{
+                            sx={{
                                 '& input': {
                                     padding: {
                                         xs: "8px",
@@ -291,7 +297,7 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
                                     transition={{ duration: 0.25 }}
                                 >
                                     <ExerciseHistory removeList={handleRemove} upDateList={handleUpdate} key={list.id} exercise_id={list.id} rep={list.rep} weight={list.weight} 
-                                                    date={list.created_at} time={list.time}/>
+                                                    date={list.date} time={list.time}/>
                                 </motion.div>
                             ))}
                         </AnimatePresence>

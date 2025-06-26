@@ -20,24 +20,24 @@ const Setting = ({toggle, toggleVar, icon, title, children} : check) => {
 
   return (
     <>
-    <Box className={`d:h-[70px] bg-gray-900 w-full h-[60px] mt-5 flex place-items-center px-3 ${toggleVar? "rounded-t-xl" : "rounded-xl"}`}>
+    <button onClick={() => {toggle(!toggleVar)}} className={`d:h-[70px] bg-gray-900 w-full h-[60px] mt-5 flex place-items-center px-3 ${toggleVar? "rounded-t-xl" : "rounded-xl"}`}>
         <Box className='md:text-lg md:ml-8 flex place-items-center z-10 ml-3'>
             <Component/>
             <h1 className='ml-2 font-semibold'>{title}</h1>
         </Box>
-        <button onClick={() => {toggle(!toggleVar)}} className='flex flex-1 flex-row-reverse'>
+        <Box className='flex flex-1 flex-row-reverse'>
         <AnimatePresence>
             <motion.div
                 className='mr-5 z-20'
-                animate={{ rotate: toggleVar ? -180 : 0 }}
+                animate={{ rotate: toggleVar ? 0 : -90 }}
                 transition={{ duration: 0.15 }}
             >
                 <KeyboardArrowDownIcon />
             </motion.div>
         </AnimatePresence>
         
-        </button>
-    </Box>
+        </Box>
+    </button>
 
     <AnimatePresence>
         {toggleVar && (
