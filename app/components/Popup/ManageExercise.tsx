@@ -6,7 +6,6 @@ import { supabase } from '@/supabase/client';
 // Mui
 import { Box } from '@mui/material'
 import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
-import TextField from '@mui/material/TextField';
 // Framer Motion
 import { motion, AnimatePresence } from 'framer-motion'
 // Date-fns
@@ -14,9 +13,9 @@ import { format } from 'date-fns';
 // Component
 import { AddNewButton } from '../AddNewButton'
 import ExerciseHistory from '../ExerciseHistory'
+import AddNew from './AddNew';
 // Lib
 import { hoverScaleMui } from '../../lib/hoverScaleMui'
-import { muiTextArea } from '../../lib/muiTextArea'
 import { Timestamp } from 'next/dist/server/lib/cache-handlers/types';
 
 interface check {
@@ -32,15 +31,15 @@ interface checkRecordList {
     date: string
     rep: number
     weight: number
+    note: string
     time: string
 }
 
 export default function ManageExercise({exerciseName, exercise_id, vis, onClose}: check) {
 
+    const [visAddNew, setVisAddNew] = useState<boolean>(false)
     const [visible, setVisible] = useState<boolean>(vis)
     const [recordList, setRecordList] = useState<checkRecordList[]>([])
-    const [enterRep, setEnterRep] = useState<number>(0)
-    const [enterWeight, setEnterWeight] = useState<number>(0)
     const [userId, setUserId] = useState<string>()
 
     const fetchSession =  async () => {
@@ -58,7 +57,9 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
                 exercise_id,
                 created_at,
                 rep,
-                weight
+                weight,
+                note
+
             `)
           .eq("exercise_id", exercise_id)
           .order("id", {ascending: false})
@@ -93,14 +94,13 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
         return(converted)
     }
 
-    const handleNewLogs = async (e: any) => {
-        e.preventDefault()
+    const handleNewLogs = async (rep: number, weight: number, note: string) => {
 
-        if (!enterRep && !enterWeight) return
+        if (!rep && !weight) return
 
         const { error } = await supabase
             .from("exercise_log")
-            .insert({exercise_id: exercise_id, user_id: userId, rep: enterRep, weight: enterWeight})
+            .insert({exercise_id: exercise_id, user_id: userId, rep, weight, note})
 
         if (error) {
             console.log(error)
@@ -119,16 +119,16 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
         }
     }
 
-    const handleUpdate = async (id: number, rep: number, weight: number) => {
+    const handleUpdate = async (id: number, rep: number, weight: number, note: string) => {
 
         const checkRep = recordList.some((e) => e.rep == rep)
         const checkWeight = recordList.some((e) => e.weight == weight)
-
-        if(checkRep && checkWeight) return
-
+        const checkNote = recordList.some((e) => e.note == note)
+      
+        if(checkRep && checkWeight && checkNote) return
         const { error } = await supabase
             .from("exercise_log")
-            .update({rep: rep, weight: weight})
+            .update({rep, weight, note})
             .eq("id" , id)
             .single()
 
@@ -190,9 +190,10 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
                     const updatedId = payload.new.id
                     const updatedRep= payload.new.rep
                     const updatedWeight = payload.new.weight
+                    const upadtedNote = payload.new.note
                     setRecordList((prev) => prev.map( exercise => 
                     exercise.id === updatedId ? 
-                    { ...exercise, rep: updatedRep, weight: updatedWeight }
+                    { ...exercise, rep: updatedRep, weight: updatedWeight, note: upadtedNote }
                     : exercise
                     ))
                 }
@@ -210,6 +211,7 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
     }, []);
 
   return (
+    <>
     <AnimatePresence onExitComplete={onClose}>
     {visible && (
         <Box onClick={() => {setVisible(false)}} className='fixed inset-0 z-50 h-screen flex place-items-center justify-center text-white bg-transparent'>
@@ -223,68 +225,19 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
                 exit={{ y: 0, opacity: 0 }}
                 transition={{ duration: 0.2 }}
             >
-                <Box className='flex gap-3 m-5 place-items-center'>
+                <Box className='flex gap-3 mt-9 m-5 place-items-center'>
                     <button onClick={() => {setVisible(false)}}>
-                    <ArrowBackIosIcon sx={{fontSize:28, ...hoverScaleMui(1.2)}}/>
+                        <ArrowBackIosIcon sx={{fontSize:28, ...hoverScaleMui(1.2)}}/>
                     </button>
-                    <h1 className='text-[1.5rem] mb-2 font-bold mt-2'>{exerciseName}</h1>
+                    <h1 className='text-[1.5rem] font-bold'>{exerciseName}</h1>
                 </Box>
-                <Box component='form' onSubmit={(e) => {handleNewLogs(e)}} className='md:justify-center flex gap-5 px-5'>
-                    <Box className='flex flex-col gap-1'>
-                    <Box component='label' htmlFor='rep' className='md:text-xl ml-1 text-md'>Enter Rep</Box>
-                        <TextField
-                            onChange={(e) => {setEnterRep(Number(e.target.value))}}
-                            id='rep'
-                            placeholder='0'
-                            slotProps={{
-                                htmlInput:{
-                                    type:'number',
-                                    step: "any",
-                                    min: 0,
-                                    max: 9999
-                                }
-                            }}
-                            sx={{
-                                '& input': {
-                                    padding: {
-                                        xs: "8px",
-                                        md: "16px"
-                                    }
-                                },
-                                ...muiTextArea
-                            }}
-                        />
-                    </Box>
-                    <Box className='flex flex-col gap-1'>
-                    <Box component='label' htmlFor='weight' className='md:text-xl ml-1 text-md'>Enter Weight (kg)</Box>
-                        <TextField
-                            onChange={(e) => {setEnterWeight(Number(e.target.value))}}
-                            id='weight'
-                            placeholder='0'
-                            slotProps={{
-                                htmlInput:{
-                                    type:'number',
-                                    step: "any",
-                                    min: 0,
-                                    max: 9999
-                                }
-                            }}
-                            sx={{
-                                '& input': {
-                                    padding: {
-                                        xs: "8px",
-                                        md: "16px"
-                                    }
-                                },
-                                ...muiTextArea
-                            }}
-                        />
-                    </Box>
-                    <button className='md:w-[50%] absolute bottom-0 left-1/2 -translate-x-1/2 py-5' type='submit'>
+                <Box className='md:justify-center flex gap-5 px-5'>
+                    
+                    <button className='md:w-[50%] absolute bottom-0 left-1/2 -translate-x-1/2 py-5' onClick={() => setVisAddNew(true)}>
                         <AddNewButton title='Record New Exercise'/>
                     </button>
                 </Box>               
-                <Box className='bg-transparent rounded-xl w-full h-full flex flex-col overflow-auto scrollbar-hide pb-24 px-6 py-5'>
+                <Box className='bg-transparent rounded-xl w-full h-full flex flex-col overflow-auto scrollbar-hide pb-24 px-6 py-2'>
                     <Box className='flex flex-col h-full w-full overflow-auto scrollbar-hide gap-3'>
                         <AnimatePresence>
                             {recordList.map((list) => (
@@ -297,7 +250,7 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
                                     transition={{ duration: 0.25 }}
                                 >
                                     <ExerciseHistory removeList={handleRemove} upDateList={handleUpdate} key={list.id} exercise_id={list.id} rep={list.rep} weight={list.weight} 
-                                                    date={list.date} time={list.time}/>
+                                                    date={list.date} time={list.time} note={list.note}/>
                                 </motion.div>
                             ))}
                         </AnimatePresence>
@@ -307,5 +260,11 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
         </Box>
     )}
    </AnimatePresence>
+
+    {visAddNew && (
+        <AddNew vis={visAddNew} title="Set New Record" onClose={() => setVisAddNew(false)} handleNewRecord={handleNewLogs}
+        />
+    )}
+    </>
   )
 }

@@ -13,24 +13,26 @@ import { muiTextArea } from '../lib/muiTextArea';
 
 interface check{
   removeList: (id: number) => void
-  upDateList: (id: number, rep: number, weight: number) => void
+  upDateList: (id: number, rep: number, weight: number, note: string) => void
   exercise_id: number
   rep: number
   weight: number
   date: string
   time: string
+  note: string
 }
 
-const ExerciseHistory = ({ removeList,  upDateList, exercise_id, rep, weight, date, time}: check) => {
+const ExerciseHistory = ({ removeList,  upDateList, exercise_id, rep, weight, date, time, note}: check) => {
 
   const [openEdit, setOpenEdit] = useState<boolean>(false)
   const [newRep, setNewRep] = useState<any>(rep)
   const [newWeight, setNewWeight] = useState<any>(weight)
+  const [newNote, setNewNote] = useState<any>("")
 
   const handleEdit = (e: React.FormEvent) => {
     e.preventDefault()
     setOpenEdit(false)
-    upDateList(exercise_id, newRep, newWeight)
+    upDateList(exercise_id, newRep, newWeight, newNote)
   }
 
   return (
@@ -38,7 +40,7 @@ const ExerciseHistory = ({ removeList,  upDateList, exercise_id, rep, weight, da
       {date? (
         <h1 className='md:text-xl ml-1 mb-2'>{date}</h1>
       ) : null}
-      <Box className='md:text-xl md:px-10 md:py-3 flex place-items-center bg-gray-700/50 rounded-lg py-2 px-3 border-b-2 border-white/20'>
+      <Box className={`md:text-xl md:px-5 md:py-3 flex place-items-center bg-gray-700/50 rounded-t-lg py-2 px-3`}>
           <h1>{time}</h1>
           <Box component='form' onSubmit={(e) => handleEdit(e)} className='md:gap-10 flex flex-1 flex-row-reverse place-items-center font-bold'>
               <Box className='flex gap-2'>
@@ -60,7 +62,7 @@ const ExerciseHistory = ({ removeList,  upDateList, exercise_id, rep, weight, da
                 </Box>
               </Box>
             {openEdit ? (
-              <>
+              <Box className='flex gap-2 mr-2'>
 
                 <TextField
                   id='editWeight'
@@ -77,7 +79,7 @@ const ExerciseHistory = ({ removeList,  upDateList, exercise_id, rep, weight, da
                   }}
                   sx={{
                     width:{
-                      xs: '55px',
+                      xs: '60px',
                       md: '200px'
                     },
                     '& input': {
@@ -103,7 +105,7 @@ const ExerciseHistory = ({ removeList,  upDateList, exercise_id, rep, weight, da
                   }}
                   sx={{
                     width:{
-                      xs: '55px',
+                      xs: '60px',
                       md: '200px'
                     },
                     '& input': {
@@ -113,7 +115,7 @@ const ExerciseHistory = ({ removeList,  upDateList, exercise_id, rep, weight, da
                     ...muiTextArea
                   }}
                 />
-              </>
+              </Box>
             ):(
               <>
               <Box className='flex gap-1'>
@@ -127,6 +129,41 @@ const ExerciseHistory = ({ removeList,  upDateList, exercise_id, rep, weight, da
               </>
             )}
           </Box>
+      </Box>
+      <Box className={`bg-gray-700/50 rounded-b-lg flex flex-row-reverse border-b-2 border-white/20`}>
+      {openEdit? (
+        <TextField
+          id='editWeight'
+          onChange={(e) => setNewNote(e.target.value)}
+          placeholder='Edit note'
+          slotProps={{
+            htmlInput:{
+              type:'string',
+              defaultValue: note,
+              min: 0,
+              max: 9999
+            }
+          }}
+          sx={{
+            marginRight: {
+              xs:'14px',
+              md: '20px'
+            },
+            marginBottom: '10px',
+            width:{
+              xs: '205px',
+              md: '525px'
+            },
+            '& input': {
+            padding: '4px',
+            textAlign: 'center', 
+            },
+            ...muiTextArea
+          }}
+        />
+        ):(
+          <p className='md:mr-5 mr-3 text-white/70'>{note ? `${note}` : "-" }</p>
+        )}
       </Box>
     </>
   )
