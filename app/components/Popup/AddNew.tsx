@@ -164,7 +164,7 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
                                             )}
                                             />
                                         </>
-                                ): title == 'Configure Routine'? (
+                                ): title == 'Configure Routine' || title === "Edit Routine Name" ? (
                                     <>
                                         <Box component='label' htmlFor='exerciseName' className='md:text-[1.5rem] md:mb-1 ml-1 text-xl'>{section}</Box>
                                         <TextField
