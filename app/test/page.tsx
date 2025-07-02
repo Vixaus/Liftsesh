@@ -12,7 +12,7 @@ const page = async () => {
 
   
   return (
-    <div>page</div>
+    <div>page1</div>
   )
 }
 

@@ -59,11 +59,11 @@ const Page = ({ uId, uEmail, oldUser, newUser, joinD, image }: check) => {
   const [editUsername, setEditUsername] = useState<boolean>(false)
   const [oldUsername, setOldUsername] = useState<string>(oldUser)
   const [newUsername, setNewUsername] = useState<string>(newUser)
-  const [joinDate, setJoinDate] = useState<string>(joinD)
   const [imageUrl, setImageUrl] = useState<string>(image)
   const [moreDetail, setMoreDetail] = useState<boolean>(false)
   const userId = uId
   const userEmail = uEmail
+  const joinDate = joinD
 
   const handleUploadPfp = async(file: File) => {
    
