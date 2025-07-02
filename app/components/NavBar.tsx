@@ -21,7 +21,7 @@ import HomeIcon from '@mui/icons-material/Home';
 // Component
 import NavBarIcon from './NavBarIcon';
 
-const hoverText = ' hover:text-white/80 active:text-white/50'
+const hoverText = ' hover:text-white/80 active:text-white/50' 
 
 const NavBar = () => {
 

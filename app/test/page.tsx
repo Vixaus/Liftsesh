@@ -1,132 +1,19 @@
-'use client'
-// React
-import { useState } from 'react';
-// Framer Motion
-import { AnimatePresence, motion } from 'framer-motion'
-// Mui
-import { Box } from '@mui/material'
-import EditDocumentIcon from '@mui/icons-material/EditDocument'
-import EditIcon from '@mui/icons-material/Edit';
-import MonitorWeightIcon from '@mui/icons-material/MonitorWeight';
-import { Select } from '@mui/material';
-import { MenuItem } from '@mui/material';
-// Lib
-import NavBar from '../components/NavBar';
-// Component
-import Setting from '../components/Setting'
+'use server'
+import React from 'react'
+import { createClient } from '@/supabase/server'
 
-const muiSelectSetting = {
-  color: 'white',
-  width: 150,
-  '& .MuiSelect-select': {
-    padding: {
-        xs: "8px",
-        md: "10px"
-    }
-  },
-  '& .MuiOutlinedInput-notchedOutline': {
-    borderColor: 'white',
-  },
-  '&:hover .MuiOutlinedInput-notchedOutline': {
-    borderColor: 'white', 
-  },
-  '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-    borderColor: 'white', 
-  },
-  '& .MuiSvgIcon-root': {
-    color: 'white',
-  },
-}
+const page = async () => {
 
-const Page = () => {
+  const supabase = createClient()
 
-  const [MeasureDD, setMeasureDD] = useState<boolean>(false)
-  const [unitWeight, setUnitWeight] = useState<string>("Kilograms")
-  const [unitDistance, setUnitDistance] = useState<string>("Kilograms")
+  const { data } = await (await supabase).from('routine').select('*')
 
+  console.log(data)
+
+  
   return (
-    <>
-      <NavBar/>
-      <AnimatePresence>
-        <motion.div
-          className='md:ml-[75px] h-[calc(100vh-150px)] px-8 py-2 text-white
-                      md:h-[calc(100vh-100px)]'
-          key='page'
-          initial={{ x: 0, opacity: 0 }}
-          animate={{ x: 0, opacity: 1 }}
-          exit={{ x: 0, opacity: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <h1 className='text-[2rem] font-bold mb-2'>Setting</h1>
-          <Box className='h-full min-h-0 bg-gray-800 rounded-xl p-3'>
-            <Box className='md:h-[200px] bg-gray-900 w-full h-[150px] rounded-xl'>
-              <Box className='md:px-10 flex place-items-center size-full px-5'>
-                  <Box className='md:size-[120px] relative size-[85px] rounded-[50%] bg-green-300'>
-                    <button className='absolute bottom-0 right-0 bg-yellow-500 rounded-[50%] p-[3px]'>
-                      <EditIcon/>
-                    </button>
-                  </Box>
-                  <Box className='md:mx-10 md:text-2xl flex flex-col mx-5 gap-3'>
-                    <Box className='flex font-semibold gap-3'>
-                      <h1 className='md:mr-2'>Username:</h1>
-                      <h1>Idk too</h1>
-                      <button>
-                        <EditDocumentIcon sx={{
-                          fontSize:{
-                            xs: 22,
-                            md: 32
-                          }
-                        }}/>
-                      </button>
-                    </Box>
-                    <Box className='flex font-semibold gap-2'>
-                      <h1 className='md:mr-2'>Password:</h1>
-                      <h1>********</h1>
-                      <button>
-                        <EditDocumentIcon  sx={{
-                          fontSize:{
-                            xs: 22,
-                            md: 32
-                          }
-                        }}/>
-                      </button>
-                    </Box>
-                  </Box>
-              </Box>
-            </Box>
-            <Setting toggle={setMeasureDD} toggleVar={MeasureDD} icon={MonitorWeightIcon} title='Units'>
-              <Box className='flex flex-col gap-5 ml-3'>
-                  <Box className='md:text-lg flex gap-10 place-items-center'>
-                    <h1>Weight Units</h1>
-                    <Select
-                      value={unitWeight}
-                      onChange={(e) => {setUnitWeight(e.target.value)}}
-                      variant="outlined"
-                      sx={{...muiSelectSetting}}
-                    >
-                      <MenuItem value="Kilograms">Kilograms</MenuItem>
-                      <MenuItem value="Pounds">Pounds</MenuItem>
-                    </Select>
-                  </Box>
-                <Box className='md:text-lg flex gap-7 place-items-center'>
-                    <h1>Distance Units</h1>
-                    <Select
-                      value={unitDistance}
-                      onChange={(e) => {setUnitDistance(e.target.value)}}
-                      variant="outlined"
-                      sx={{...muiSelectSetting}}
-                    >
-                      <MenuItem value="Kilograms">Meters</MenuItem>
-                      <MenuItem value="Pounds">Miles</MenuItem>
-                  </Select>
-                </Box>
-              </Box>
-            </Setting>
-          </Box>
-        </motion.div>
-      </AnimatePresence>
-    </>
+    <div>page</div>
   )
 }
 
-export default Page
+export default page
