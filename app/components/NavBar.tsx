@@ -48,11 +48,6 @@ const NavBar = () => {
       router.push('/streak')
     }
 
-    const handleRank = (e: any) => {
-      e.preventDefault()
-      router.push('/rank')
-    }
-
     const handleSetting = (e: any) => {
       e.preventDefault()
       router.push('/setting')
@@ -77,9 +72,6 @@ const NavBar = () => {
           </button>   
           <button onClick={(e) => {handleStreak(e)}}>
             <NavBarIcon Icon={WhatshotIcon} TextIcon='Streak'/>
-          </button>
-          <button onClick={(e) => {handleRank(e)}}>
-            <NavBarIcon Icon={MilitaryTechIcon} TextIcon='Rank'/>
           </button>
           <Box className='h-[100%] flex flex-col-reverse pb-[100px] gap-5 mb-10'>
             <button onClick={(e) => handleSetting(e)}>
@@ -121,9 +113,6 @@ const NavBar = () => {
               </button>
               <button onClick={(e) => {handleStreak(e)}} className='p-3 border-b-[1px] border-white/20'>
                 <h1 className={`text-left ${hoverText}`}>Streak</h1>
-              </button>
-              <button onClick={(e) => {handleRank(e)}} className='p-3 border-b-[1px] border-white/20'>
-                <h1 className={`text-left ${hoverText}`}>Rank</h1>
               </button>
               <button onClick={(e) => {handleSetting(e)}} className='p-3 border-b-[1px] border-white/20'>
                 <h1 className={`text-left ${hoverText}`}>Setting</h1>

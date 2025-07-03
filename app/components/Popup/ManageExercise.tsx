@@ -50,38 +50,23 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
     }
 
     const fetchData = async () => {
-        const { error, data } = await supabase
-          .from("exercise_log")
-          .select(`
-                id,
-                exercise_id,
-                created_at,
-                rep,
-                weight,
-                note
 
-            `)
-          .eq("exercise_id", exercise_id)
-          .order("id", {ascending: false})
-    
-        if (error) {
-          console.error(error.message)
-          return
-        }
-        else {
-          const converted = data.map(raw => ({...raw, created_at: convertDate(raw.created_at), time: convertTimeFormat(raw.created_at)}))
-          const seen = new Set()
-          const finalLog = converted.map(raw => {
+        const res = await fetch(`/api/exerciseRecord/${exercise_id}`)
+        const { data } : { data: checkRecordList[] } = await res.json()
+
+        const converted = data.map(raw => ({...raw, created_at: convertDate(raw.created_at), time: convertTimeFormat(raw.created_at)}))
+        const seen = new Set()
+        const finalLog = converted.map(raw => {
             if (seen.has(raw.created_at)) {
                 return { ...raw, date: "" };
-            }else {
+            }
+            else{
                 seen.add(raw.created_at)
                 return {...raw, date: raw.created_at}
             }
-            }
-          )
-          setRecordList(finalLog)
-        }
+        })
+
+        setRecordList(finalLog)
     }
 
     const convertTimeFormat = (time: Timestamp) => {

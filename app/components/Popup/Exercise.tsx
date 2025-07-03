@@ -50,27 +50,12 @@ export default function Exercise({routine_id, vis, onClose}: check) {
   }
   
   const fetchData = async () => {
-    const { error, data } = await supabase
-      .from("routine")
-      .select(`
-          id,
-          exercise (
-            id,
-            exercise_name
-          )
-        `)
-      .eq("id", routine_id)
-      .order("id", {ascending: true})
 
-    if (error) {
-      console.error(error.message)
-      return
-    }
-    else {
-      const rawData = data as checkRoutine[]
-      const newExercise = rawData.flatMap(raw => raw.exercise)
-      setExerciseList(newExercise)
-    }
+    const res = await fetch(`api/exercise/${routine_id}`)
+    const { data } : { data : checkRoutine[] } = await res.json()
+
+    const newExercise = data.flatMap(raw => raw.exercise)
+    setExerciseList(newExercise)
   }
 
   const handleOpenNewExercise = (e: any) => {
