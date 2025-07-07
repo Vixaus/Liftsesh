@@ -18,6 +18,10 @@ import NavBar from '../components/NavBar';
 import ProfileDetail from '../components/ProfileDetail';
 // Hooks
 import useAuthListener from '../lib/hooks/useAuthListener';
+// Api
+import upload from '../api/action/upload'
+import upsert from '../api/action/upsert'
+import update from '../api/action/update'
 
 const muiSelectSetting = {
   color: 'white',
@@ -65,83 +69,64 @@ const Page = ({ uId, uEmail, oldUser, newUser, joinD, image }: check) => {
   const userEmail = uEmail
   const joinDate = joinD
 
-  const handleUploadPfp = async(file: File) => {
+  const handleUploadPfp = async (file: File) => {
    
-    if (!userId) {
+   if (!userId) {
       console.error("user_id is undefined")
       return
-    }
+   }
 
-    const { error: errorStorage } = await supabase.storage
-      .from('the-system-storage')
-      .upload(`profile/${userId}`, file, {
-        cacheControl: '3600',
-        upsert: true
-      })
-
-    if(errorStorage){
-      console.log(errorStorage, 'Failed to upload file')
+   const { error, data } = await upload('the-system-storage', `profile/${userId}`, file)
+   if(error){
+      console.log(error)
       return
-    }
+   }
 
-    const { data } = await supabase.storage
-      .from('the-system-storage')
-      .getPublicUrl(`profile/${userId}`)
+   if(data){
+      const errorUpsert = await upsert('user_profile', {email: userEmail, user_id: userId, image_url: imageUrl}, 'email')
+      if(errorUpsert){
+         console.log(errorUpsert)
+         return
+      }
+   }
+}
 
-     const { error: errorTable } = await supabase
-      .from('user_profile')
-      .upsert(
-        [{email: userEmail, user_id: userId, image_url: data.publicUrl}],
-        { onConflict: 'email' }
-      )
-    
-    if(errorTable){
-      console.log(errorTable, 'failed to update table')
-      return
-    }
+const handleEditUser = async () => {
 
-  }
+   if (oldUsername == newUsername) {setEditUsername(false); return}
+   console.log("running")
 
-  const handleEditUser = async () => {
-
-    if (oldUsername == newUsername) {setEditUsername(false); return}
-    console.log("running")
-
-    const { error } = await supabase
-      .from('user_profile')
-      .update({username: newUsername})
-      .eq('user_id', userId)
-    
+   const error = await update('user_profile', {username: newUsername}, 'user_id', userId)
     if(error){
       console.log(error)
       return
-    }
+   }
 
-    setOldUsername(newUsername)
-    setEditUsername(false)
-  }
-  
-  useEffect(()=>{
-    const channel = supabase.channel(`user-profile-channel`)
-    channel
-      .on(
-        "postgres_changes", 
-        {event: "*", schema: "public", table: "user_profile"}, 
-        (payload) => {
-          if (payload.eventType !== 'DELETE' && payload.new?.image_url) {
-            setImageUrl(`${payload.new.image_url}?t=${Date.now()}`)
-          }
-        }
-      )
-      .subscribe()
+   setOldUsername(newUsername)
+   setEditUsername(false)
+}
 
-    return () => {
+useEffect(()=>{
+   const channel = supabase.channel(`user-profile-channel`)
+   channel
+   .on(
+      "postgres_changes", 
+      {event: "*", schema: "public", table: "user_profile"}, 
+      (payload) => {
+         if (payload.eventType !== 'DELETE' && payload.new?.image_url) {
+         setImageUrl(`${payload.new.image_url}?t=${Date.now()}`)
+         }
+      }
+   )
+   .subscribe()
+
+   return () => {
       channel.unsubscribe();
-    };
+   };
 
-  },[])
+   },[])
 
-  useAuthListener()
+   useAuthListener()
 
   return (
     <>

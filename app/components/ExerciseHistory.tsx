@@ -65,6 +65,32 @@ const ExerciseHistory = ({ removeList,  upDateList, exercise_id, rep, weight, da
               <Box className='flex gap-2 mr-2'>
 
                 <TextField
+                  id='editRep'
+                  onChange={(e) => setNewRep(e.target.value)}
+                  placeholder='0'
+                  slotProps={{
+                    htmlInput:{
+                      type:'number',
+                      step: "any",
+                      defaultValue: newRep,
+                      min: 0,
+                      max: 9999
+                    }
+                  }}
+                  sx={{
+                    width:{
+                      xs: '60px',
+                      md: '200px'
+                    },
+                    '& input': {
+                    padding: '4px',
+                    textAlign: 'center', 
+                    },
+                    ...muiTextArea
+                  }}
+                />
+                
+                <TextField
                   id='editWeight'
                   onChange={(e) => setNewWeight(e.target.value)}
                   placeholder='0'
@@ -90,31 +116,6 @@ const ExerciseHistory = ({ removeList,  upDateList, exercise_id, rep, weight, da
                   }}
                 />
                 
-                <TextField
-                  id='editRep'
-                  onChange={(e) => setNewRep(e.target.value)}
-                  placeholder='0'
-                  slotProps={{
-                    htmlInput:{
-                      type:'number',
-                      step: "any",
-                      defaultValue: newRep,
-                      min: 0,
-                      max: 9999
-                    }
-                  }}
-                  sx={{
-                    width:{
-                      xs: '60px',
-                      md: '200px'
-                    },
-                    '& input': {
-                    padding: '4px',
-                    textAlign: 'center', 
-                    },
-                    ...muiTextArea
-                  }}
-                />
               </Box>
             ):(
               <>

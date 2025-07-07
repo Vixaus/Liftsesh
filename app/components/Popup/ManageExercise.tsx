@@ -17,6 +17,11 @@ import AddNew from './AddNew';
 // Lib
 import { hoverScaleMui } from '../../lib/hoverScaleMui'
 import { Timestamp } from 'next/dist/server/lib/cache-handlers/types';
+// API
+import insert from '@/app/api/action/insert';
+import remove from '@/app/api/action/remove'
+// Context 
+import { useUIDContext } from '@/app/routine/RoutineClient';
 
 interface check {
     exerciseName: string
@@ -40,160 +45,142 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
     const [visAddNew, setVisAddNew] = useState<boolean>(false)
     const [visible, setVisible] = useState<boolean>(vis)
     const [recordList, setRecordList] = useState<checkRecordList[]>([])
-    const [userId, setUserId] = useState<string>()
+    const user_id = useUIDContext()
 
-    const fetchSession =  async () => {
-        const CurrentSession = await supabase.auth.getSession()
-        const userSession = CurrentSession.data.session
+   const fetchData = async () => {
 
-        setUserId(userSession?.user.id)
-    }
+      const res = await fetch(`/api/exerciseRecord/${exercise_id}`)
+      const { data } : { data: checkRecordList[] } = await res.json()
 
-    const fetchData = async () => {
+      const converted = data.map(raw => ({...raw, created_at: convertDate(raw.created_at), time: convertTimeFormat(raw.created_at)}))
+      const seen = new Set()
+      const finalLog = converted.map(raw => {
+         if (seen.has(raw.created_at)) {
+               return { ...raw, date: "" };
+         }
+         else{
+               seen.add(raw.created_at)
+               return {...raw, date: raw.created_at}
+         }
+      })
 
-        const res = await fetch(`/api/exerciseRecord/${exercise_id}`)
-        const { data } : { data: checkRecordList[] } = await res.json()
+      setRecordList(finalLog)
+   }
 
-        const converted = data.map(raw => ({...raw, created_at: convertDate(raw.created_at), time: convertTimeFormat(raw.created_at)}))
-        const seen = new Set()
-        const finalLog = converted.map(raw => {
-            if (seen.has(raw.created_at)) {
-                return { ...raw, date: "" };
-            }
-            else{
-                seen.add(raw.created_at)
-                return {...raw, date: raw.created_at}
-            }
-        })
+   const convertTimeFormat = (time: Timestamp) => {
+      const converted =  format(time, "HH:mm")
+      return(converted)
+   }
 
-        setRecordList(finalLog)
-    }
+   const convertDate = (time: Timestamp) => {
+      const converted =  format(time, 'd MMMM yyyy')
+      return(converted)
+   }
 
-    const convertTimeFormat = (time: Timestamp) => {
-        const converted =  format(time, "HH:mm")
-        return(converted)
-    }
+   const handleNewLogs = async (rep: number, weight: number, note: string) => {
 
-    const convertDate = (time: Timestamp) => {
-        const converted =  format(time, 'd MMMM yyyy')
-        return(converted)
-    }
+      if (!rep && !weight) return
 
-    const handleNewLogs = async (rep: number, weight: number, note: string) => {
+      const error = await insert("exercise_log", {exercise_id, user_id, rep, weight, note})
+      if(!error) return
+      console.log(error)
+   }
 
-        if (!rep && !weight) return
+   const handleRemove = async (id: number) => {
+      const error = await remove("exercise_log", 'id', id)
+      if(!error) return
+      console.log(error)
+   }
 
-        const { error } = await supabase
-            .from("exercise_log")
-            .insert({exercise_id: exercise_id, user_id: userId, rep, weight, note})
+   const handleUpdate = async (id: number, rep: number, weight: number, note: string) => {
 
-        if (error) {
-            console.log(error)
-        }
-    }
+      const checkRep = recordList.some((e) => e.rep == rep)
+      const checkWeight = recordList.some((e) => e.weight == weight)
+      const checkNote = recordList.some((e) => e.note == note)
+   
+      if(checkRep && checkWeight && checkNote) return
+      const { error } = await supabase
+         .from("exercise_log")
+         .update({rep, weight, note})
+         .eq("id" , id)
+         .single()
 
-    const handleRemove = async (id: number) => {
-        const { error } = await supabase
-            .from("exercise_log")
-            .delete()
-            .eq("id", id)
+      if (error){
+         console.log(error)
+         return
+      }
 
-        if (error) {
-            console.error(error.message)
-            return
-        }
-    }
+   }
 
-    const handleUpdate = async (id: number, rep: number, weight: number, note: string) => {
+   useEffect(() => {
+      const channel = supabase.channel(`exercise_log-channel-${exercise_id}`)
+      channel
+         .on(
+         "postgres_changes", 
+         {event: "*", schema: "public", table: "exercise_log"}, 
+         (payload) => {
+         if(payload.eventType === "INSERT"){
 
-        const checkRep = recordList.some((e) => e.rep == rep)
-        const checkWeight = recordList.some((e) => e.weight == weight)
-        const checkNote = recordList.some((e) => e.note == note)
-      
-        if(checkRep && checkWeight && checkNote) return
-        const { error } = await supabase
-            .from("exercise_log")
-            .update({rep, weight, note})
-            .eq("id" , id)
-            .single()
+               const newLog = {
+                  ...payload.new as checkRecordList,
+                  created_at: convertDate(payload.new.created_at),
+                  time: convertTimeFormat(payload.new.created_at)
+               };
+               
+               setRecordList((prevRecordList) => {
+                  const list = [newLog, ...prevRecordList];
+                  const seen = new Set();
+                  const finalLog = list.map(raw => {
+                     if (seen.has(raw.created_at)) {
+                           return { ...raw, date: "" };
+                     }else {
+                           seen.add(raw.created_at);
+                           return { ...raw, date: raw.created_at };
+                     }
+                  });
+                  return finalLog;
+               });
 
-        if (error){
-            console.log(error)
-            return
-        }
+               }
+               else if(payload.eventType === "DELETE"){
+                  const oldList = payload.old
+                  setRecordList((prev) => {
+                     const filteredList = prev.filter(exercise => exercise.id !== oldList.id);
+                     const seen = new Set();
+                     const finalLog = filteredList.map(raw => {
+                     if (seen.has(raw.created_at)) {
+                           return { ...raw, date: "" };
+                     }else {
+                           seen.add(raw.created_at);
+                           return { ...raw, date: raw.created_at };
+                     }
+                  });
+                  return finalLog;
+                     
+                  });
+               }
+               else if(payload.eventType === "UPDATE"){
+                  const updatedId = payload.new.id
+                  const updatedRep= payload.new.rep
+                  const updatedWeight = payload.new.weight
+                  const upadtedNote = payload.new.note
+                  setRecordList((prev) => prev.map( exercise => 
+                  exercise.id === updatedId ? 
+                  { ...exercise, rep: updatedRep, weight: updatedWeight, note: upadtedNote }
+                  : exercise
+                  ))
+               }
+         })
+         .subscribe()
 
-    }
+      return () => {
+         channel.unsubscribe();
+      };
+   },[exercise_id]);
 
-    useEffect(() => {
-        const channel = supabase.channel(`exercise_log-channel-${exercise_id}`)
-        channel
-            .on(
-            "postgres_changes", 
-            {event: "*", schema: "public", table: "exercise_log"}, 
-            (payload) => {
-            if(payload.eventType === "INSERT"){
-
-                const newLog = {
-                    ...payload.new as checkRecordList,
-                    created_at: convertDate(payload.new.created_at),
-                    time: convertTimeFormat(payload.new.created_at)
-                };
-                
-                setRecordList((prevRecordList) => {
-                    const list = [newLog, ...prevRecordList];
-                    const seen = new Set();
-                    const finalLog = list.map(raw => {
-                        if (seen.has(raw.created_at)) {
-                            return { ...raw, date: "" };
-                        }else {
-                            seen.add(raw.created_at);
-                            return { ...raw, date: raw.created_at };
-                        }
-                    });
-                    return finalLog;
-                });
-
-                }
-                else if(payload.eventType === "DELETE"){
-                    const oldList = payload.old
-                    setRecordList((prev) => {
-                        const filteredList = prev.filter(exercise => exercise.id !== oldList.id);
-                        const seen = new Set();
-                        const finalLog = filteredList.map(raw => {
-                        if (seen.has(raw.created_at)) {
-                            return { ...raw, date: "" };
-                        }else {
-                            seen.add(raw.created_at);
-                            return { ...raw, date: raw.created_at };
-                        }
-                    });
-                    return finalLog;
-                        
-                    });
-                }
-                else if(payload.eventType === "UPDATE"){
-                    const updatedId = payload.new.id
-                    const updatedRep= payload.new.rep
-                    const updatedWeight = payload.new.weight
-                    const upadtedNote = payload.new.note
-                    setRecordList((prev) => prev.map( exercise => 
-                    exercise.id === updatedId ? 
-                    { ...exercise, rep: updatedRep, weight: updatedWeight, note: upadtedNote }
-                    : exercise
-                    ))
-                }
-            })
-            .subscribe()
-
-        return () => {
-            channel.unsubscribe();
-        };
-    },[exercise_id]);
-
-    useEffect(() => {
-        fetchSession();
-        fetchData();
-    }, []);
+   useEffect(() => {
+      fetchData();
+   }, []);
 
   return (
     <>

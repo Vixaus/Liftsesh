@@ -1,8 +1,6 @@
 'use client'
 // React
 import { useEffect, useState } from 'react'
-// Supabase
-import { supabase } from '@/supabase/client'
 // Framer Motion
 import { AnimatePresence, motion } from 'framer-motion'
 // Date-fns
@@ -14,7 +12,6 @@ import NavBar from '../components/NavBar'
 import WorkoutList from '../components/WorkoutList'
 // Hooks
 import useAuthListener from '../lib/hooks/useAuthListener';
-
 
 const title = 'md:text-[2rem] md:-top-5 md:-translate-y-5 absolute -top-4 -translate-y-4 ml-1 text-xl font-bold'
 
@@ -33,35 +30,22 @@ interface checkRoutine{
 interface check{
   newUser: any
   image: any
+  fetchedData: any
 }
 
-const Page = ({ newUser, image}: check) => {
+const Page = ({ newUser, image, fetchedData}: check) => {
 
   const username = newUser
   const imageUrl = image
   const [routineList, setRoutineList] = useState<checkRoutine[]>([])
 
   const fetchData = async () => {
-    const { error, data } = await supabase
-      .from("routine")
-      .select(`
-        id,
-        routine_name,
-          exercise (
-            routine_id,
-            exercise_log (
-              created_at
-            )
-          )
-        `)
-      .order("id", {ascending: true})
 
-    if (error) {
-      console.error(error.message)
-      return
+    if (!fetchedData) {
+      console.log('No routine found')
     }
     else {
-      const rawData = data as checkRoutine[]
+      const rawData = fetchedData as checkRoutine[]
       const finalLog = rawData.map(raw => ({
         ...raw,
         lastChanges: raw.exercise[0]?.exercise_log[0]?.created_at

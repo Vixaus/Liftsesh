@@ -1,36 +1,37 @@
-// Supabase
-import { createClient } from '@/supabase/server'
+// React
+import React from 'react'
 // Next.js
 import { redirect } from 'next/navigation'
+// Supabase
+import { createClient } from '@/supabase/server'
 // Component
 import RoutineClient from './RoutineClient'
 
-const page = async () => {
+export default async function ProtectedRoute() {
 
-  const supabase = createClient()
+   const supabase = await createClient()
+   const { data: { session }} = await supabase.auth.getSession()
+      
+   if(!session){
+      redirect('/login')
+   }
 
-  const { data: { session }} = await (await supabase).auth.getSession()
-    
-  if(!session){
-    redirect('/login')
-  }
+   const { data: { user }} = await supabase.auth.getUser()
+   const userEmail = user?.email || ''
+   const userId = user?.id || ''
 
-  const userId = session.user?.id || ''
-  const userEmail = session.user?.email || ''
 
-  const { error, data } = await (await supabase)
-      .from('routine')
-      .select('*')
-      .order("id", {ascending: true})
+   const { error, data } = await supabase
+         .from('routine')
+         .select('*')
+         .order("id", {ascending: true})
 
-  if(error){
-    console.log(error)
-    return
-  }
+   if(error){
+      console.log(error)
+      return
+   }
 
-  return (
-    <RoutineClient FetchedList={data} uid={userId} email={userEmail}/>
-  )
+   return (
+      <RoutineClient FetchedList={data} user_id={userId} email={userEmail}/>
+   )
 }
-
-export default page

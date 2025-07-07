@@ -29,57 +29,57 @@ const IconBg = "size-[30px] rounded-lg flex place-items-center justify-center"
 
 const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0, title='Leg day', page=1, time}: workout) => {
 
-    const [visPage1, setPage1] = useState<boolean>(false)
-    const [visPage2, setPage2] = useState<boolean>(false)
-    const [visAddNew1, setvisAddNew1] = useState<boolean>(false)
-    const [visAddNew2, setvisAddNew2] = useState<boolean>(false)
+   const [visPage1, setPage1] = useState<boolean>(false)
+   const [visPage2, setPage2] = useState<boolean>(false)
+   const [visAddNew1, setvisAddNew1] = useState<boolean>(false)
+   const [visAddNew2, setvisAddNew2] = useState<boolean>(false)
 
-    const handleManage = () => {
-    if (page === 1) {
-        setPage1(true);
-    } else {
-        setPage2(true);
-    }
-    }
+   const handleManage = () => {
+   if (page === 1) {
+      setPage1(true);
+   } else {
+      setPage2(true);
+      }
+   }
 
 
-    const handleEdit = () => {
-    if (page === 1) {
-        setvisAddNew1(true);
-    } else {
-        setvisAddNew2(true);
-    }
-    }
+   const handleEdit = () => {
+   if (page === 1) {
+      setvisAddNew1(true);
+   } else {
+      setvisAddNew2(true);
+   }
+   }
 
-    const handleEditRoutine = async (name: string) => {
-        if(title === name) return
+   const handleEditRoutine = async (name: string) => {
+      if(title === name) return
 
-        const { error } = await supabase
-            .from("routine")
-            .update({routine_name: name})
-            .eq("id" , remove_key)
-            .single()
+      const { error } = await supabase
+         .from("routine")
+         .update({routine_name: name})
+         .eq("id" , remove_key)
+         .single()
 
-        if (error){
-            console.log(error)
-            return
-        }
-    }
+      if (error){
+         console.log(error)
+         return
+      }
+   }
 
-    const handleEditExercise = async (name: string) => {
-        if(title === name) return
+   const handleEditExercise = async (name: string) => {
+      if(title === name) return
 
-        const { error } = await supabase
-            .from("exercise")
-            .update({exercise_name: name})
-            .eq("id" , remove_key)
-            .single()
+      const { error } = await supabase
+         .from("exercise")
+         .update({exercise_name: name})
+         .eq("id" , remove_key)
+         .single()
 
-        if (error){
-            console.log(error)
-            return
-        }
-    }
+      if (error){
+         console.log(error)
+         return
+      }
+   }
 
   return (
     <>

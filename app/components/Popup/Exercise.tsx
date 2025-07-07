@@ -14,6 +14,11 @@ import { AddNewButton } from '../AddNewButton'
 import AddNew from './AddNew';
 //Lib
 import { hoverScaleMui } from '../../lib/hoverScaleMui'
+// Api
+import insert from '@/app/api/action/insert';
+import remove from '@/app/api/action/remove'
+// Context
+import { useUIDContext } from '@/app/routine/RoutineClient';
 
 interface check{
     routine_id: number
@@ -40,17 +45,9 @@ export default function Exercise({routine_id, vis, onClose}: check) {
   const [visible, setVisible] = useState<boolean>(vis)
   const [openAddNew, setOpenAddNew] = useState<boolean>(false)
   const [exerciseList, setExerciseList] = useState<checkExercise[]>([])
-  const [userId, setUserId] = useState<any>()
-
-  const fetchSession =  async () => {
-    const CurrentSession = await supabase.auth.getSession()
-    const userSession = CurrentSession.data.session
-
-    setUserId(userSession?.user.id)
-  }
+  const user_id = useUIDContext()
   
   const fetchData = async () => {
-
     const res = await fetch(`api/exercise/${routine_id}`)
     const { data } : { data : checkRoutine[] } = await res.json()
 
@@ -64,27 +61,15 @@ export default function Exercise({routine_id, vis, onClose}: check) {
   }
 
   const handleNewExercise = async (exercise_name: string) => {
-    const { error } = await supabase
-      .from("exercise")
-      .insert({routine_id: routine_id, user_id: userId, exercise_name: exercise_name})
-
-    if (error) {
-      console.error(error.message)
-      return
-    }
+      const error = await insert("exercise", {routine_id, user_id, exercise_name})
+      if(!error) return
+      console.log(error)
   }
 
-    const handleRemove = async (id: number) => {
-      console.log(id)
-      const { error } = await supabase
-        .from("exercise")
-        .delete()
-        .eq("id", id)
-
-      if (error) {
-        console.error(error.message)
-        return
-      }
+   const handleRemove = async (id: number) => {
+      const error = await remove("exercise", 'id', id)
+      if(!error) return
+      console.log(error)
     }
 
   useEffect(()=>{
@@ -120,7 +105,6 @@ export default function Exercise({routine_id, vis, onClose}: check) {
 
   useEffect(()=>{
     fetchData()
-    fetchSession()
   },[])
 
   return (

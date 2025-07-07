@@ -10,20 +10,40 @@ import { userData } from '../lib/userData'
 
 export default async function ProtectedRoute() {
 
-  const supabase = await createClient()
-  const { data: { session }} = await supabase.auth.getSession()
+   const supabase = await createClient()
+   const { data: { session }} = await supabase.auth.getSession()
   
-  if(!session){
-    redirect('/login')
-  }
+   if(!session){
+      redirect('/login')
+   }
 
-  const userId = session.user?.id || ''
-  const userEmail = session.user?.email || ''
+   const { data: { user }} = await supabase.auth.getUser()
+   const userEmail = user?.email || ''
+   const userId = user?.id || ''
 
-  const userInfo = await userData({userId, userEmail})
+   const userInfo = await userData({userId, userEmail})
 
-  return (
-    <ClientHome  newUser={userInfo?.newUsername} image={userInfo?.imageUrl}
-    />
-  )
+   const { error, data } = await supabase
+      .from("routine")
+      .select(`
+         id,
+         routine_name,
+            exercise (
+            routine_id,
+            exercise_log (
+               created_at
+            )
+            )
+         `)
+      .order("id", {ascending: true})
+   
+   if(error){
+      console.log(error)
+      return
+   }
+
+   return (
+      <ClientHome newUser={userInfo?.newUsername} image={userInfo?.imageUrl} fetchedData={data}
+      />
+   )
 }
