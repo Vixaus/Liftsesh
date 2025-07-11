@@ -31,11 +31,12 @@ interface check{
   newUser: any
   image: any
   fetchedData: any
+  uEmail: string
 }
 
-const Page = ({ newUser, image, fetchedData}: check) => {
+const Page = ({ newUser, image, fetchedData, uEmail}: check) => {
 
-  const username = newUser
+  const username = newUser || uEmail.split("@")[0]
   const imageUrl = image
   const [routineList, setRoutineList] = useState<checkRoutine[]>([])
 

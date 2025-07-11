@@ -25,7 +25,6 @@ import { muiTextArea } from '../lib/muiTextArea';
 import { hoverScaleMui } from '../lib/hoverMui'
 // API
 import { googleLogin, signIn, signUp }  from '../api/action/Auth'
-import upsert from '../api/action/upsert'
 
 const Page = () => {
 
@@ -66,7 +65,6 @@ const Page = () => {
         setMsg("Failed to sign up")
 
       }else{
-        addUserProfile()
         setPopupType('check')
         setMsg("Successfully signed up")
         setTimeout(() => {
@@ -91,17 +89,6 @@ const Page = () => {
       }
     }
   }
-
-  const addUserProfile = async () => {
-
-    const error = await upsert('user_profile', {email: email, username: `user_${Date.now()}`}, 'email')
-
-    if(error) {
-      console.log(error)
-      return
-    }
-  }
-
 
   const handleAuth = () => {
     setAuthCheck(!AuthCheck)

@@ -43,7 +43,7 @@ export default async function ProtectedRoute() {
    }
 
    return (
-      <ClientHome newUser={userInfo?.newUsername} image={userInfo?.imageUrl} fetchedData={data}
+      <ClientHome newUser={userInfo?.newUsername} image={userInfo?.imageUrl} fetchedData={data} uEmail={userEmail}
       />
    )
 }

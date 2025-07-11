@@ -61,8 +61,8 @@ const Page = ({ uId, uEmail, oldUser, newUser, joinD, image }: check) => {
   const [unitWeight, setUnitWeight] = useState<string>("Kilograms")
   const [unitDistance, setUnitDistance] = useState<string>("Kilograms")
   const [editUsername, setEditUsername] = useState<boolean>(false)
-  const [oldUsername, setOldUsername] = useState<string>(oldUser)
-  const [newUsername, setNewUsername] = useState<string>(newUser)
+  const [oldUsername, setOldUsername] = useState<string>(oldUser || uEmail.split("@")[0])
+  const [newUsername, setNewUsername] = useState<string>(newUser || uEmail.split("@")[0])
   const [imageUrl, setImageUrl] = useState<string>(image)
   const [moreDetail, setMoreDetail] = useState<boolean>(false)
   const userId = uId
@@ -96,11 +96,11 @@ const handleEditUser = async () => {
    if (oldUsername == newUsername) {setEditUsername(false); return}
    console.log("running")
 
-   const error = await update('user_profile', {username: newUsername}, 'user_id', userId)
-    if(error){
-      console.log(error)
-      return
-   }
+    const errorUpsert = await upsert('user_profile', {username: newUsername, email: userEmail, user_id: userId, image_url: imageUrl}, 'email')
+      if(errorUpsert){
+         console.log(errorUpsert)
+         return
+      }
 
    setOldUsername(newUsername)
    setEditUsername(false)
