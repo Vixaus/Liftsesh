@@ -22,7 +22,7 @@ export const googleLogin = async () => {
    const { data, error } = await supabase.auth.signInWithOAuth({
    provider: 'google',
    options: {
-      redirectTo: `${getBaseUrl}/login`,
+      redirectTo: `${getBaseUrl()}/login`,
    }
    })
 
