@@ -1,7 +1,8 @@
 'use server'
+
 import { createClient } from "@/supabase/server"
 
-export default async function insert(table: string, data: object, baseOn: string) {
+export default async function upsert(table: string, data: object, baseOn: string) {
 
    const supabase = await createClient()
 

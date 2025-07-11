@@ -10,8 +10,6 @@ import TextField from '@mui/material/TextField';
 import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
 // Component
 import { AddNewButton } from '../../components/AddNewButton';
-//Lib
-import { hoverScaleMui } from '../../lib/hoverScaleMui'
 
 interface check{
    onClose: () => void
@@ -114,7 +112,7 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
                   >
                      <Box className='md:my-7 md:gap-3 text-xl mb-7 mt-3 flex gap-1 place-items-center justify-center'>
                            <button onClick={() => {setVisible(false)}}>
-                              <ArrowBackIosIcon sx={{fontSize:28, ...hoverScaleMui(1.2)}}/>
+                              <ArrowBackIosIcon sx={{fontSize:28}}/>
                            </button>
                            <h1 className='md:text-[2rem] text-2xl font-bold '>{title}</h1>
                      </Box>

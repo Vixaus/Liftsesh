@@ -9,9 +9,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 // Mui
 import { Box } from '@mui/material'
 import MenuIcon from '@mui/icons-material/Menu';
-// Lib
-import { hoverScaleMui } from '../lib/hoverScaleMui';
-import { hoverScale } from '../lib/hoverScale';
+import { grey } from '@mui/material/colors';
 
 const hoverText = ' hover:text-white/80 active:text-white/50'
 
@@ -47,7 +45,7 @@ const Page = () => {
             </Box>
 
           <Box className='flex-1 flex flex-row-reverse gap-10 mr-[50px]'>
-            <button onClick={(e) => {handleGetStart(e)}} className={`bg-sky-400 py-[6px] px-[15px] rounded-md ${hoverScale}`}>
+            <button onClick={(e) => {handleGetStart(e)}} className={`bg-sky-400 py-[6px] px-[15px] rounded-md hover:bg-sky-400/80 active:bg-sky-400/70 transition duration-100 ease-in-out`}>
               <h1 className='text-black font-bold'>Get Started</h1>
             </button>
             <button className={`text-lg font-semibold cursor-pointer ${hoverText}`}> Contact </button>
@@ -65,8 +63,14 @@ const Page = () => {
             </button>
             <button onClick={(e) => handleMenu(e)} className='flex flex-1 flex-row-reverse w-full mr-[30px]'>
               <MenuIcon sx={{
-                fontSize: 28,
-              ...hoverScaleMui(1.1)}}/>
+                  fontSize: 28,
+                  '&:hover, .group:hover &, &:focus, .group:focus': {
+                     color: grey[300],
+                  },
+                  '&:active, .group:active &, &:focus': {
+                     color: grey[500]
+                  },
+               }}/>
             </button>
           </Box>
             <AnimatePresence>

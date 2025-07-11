@@ -15,7 +15,6 @@ import { AddNewButton } from '../AddNewButton'
 import ExerciseHistory from '../ExerciseHistory'
 import AddNew from './AddNew';
 // Lib
-import { hoverScaleMui } from '../../lib/hoverScaleMui'
 import { Timestamp } from 'next/dist/server/lib/cache-handlers/types';
 // API
 import insert from '@/app/api/action/insert';
@@ -199,7 +198,7 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
             >
                 <Box className='flex gap-3 mt-9 m-5 place-items-center'>
                     <button onClick={() => {setVisible(false)}}>
-                        <ArrowBackIosIcon sx={{fontSize:28, ...hoverScaleMui(1.2)}}/>
+                        <ArrowBackIosIcon sx={{fontSize:28}}/>
                     </button>
                     <h1 className='text-[1.5rem] font-bold'>{exerciseName}</h1>
                 </Box>

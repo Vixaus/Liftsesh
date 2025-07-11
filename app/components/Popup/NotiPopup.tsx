@@ -8,9 +8,6 @@ import CloseIcon from '@mui/icons-material/Close';
 import Button from '@mui/material/Button'
 import { grey } from '@mui/material/colors';
 import { createTheme, ThemeProvider } from '@mui/material/styles';
-// Lib 
-import { hoverScaleMui } from '../../lib/hoverScaleMui';
-
 
 const theme = createTheme({
   breakpoints: {
@@ -108,7 +105,6 @@ export default function NotiPopup({vis=false, message="progressing", type = "pro
                   },
                   borderRadius: '0.5rem',
                   mt: '1rem',
-                  ...hoverScaleMui(1.1)
                   }}
                 >
                   Okay !

@@ -12,8 +12,6 @@ import { motion, AnimatePresence } from 'framer-motion'
 import WorkoutList from '../WorkoutList'
 import { AddNewButton } from '../AddNewButton'
 import AddNew from './AddNew';
-//Lib
-import { hoverScaleMui } from '../../lib/hoverScaleMui'
 // Api
 import insert from '@/app/api/action/insert';
 import remove from '@/app/api/action/remove'
@@ -124,7 +122,7 @@ export default function Exercise({routine_id, vis, onClose}: check) {
         >
           <Box className='flex gap-3 m-5 place-items-center'>
               <button onClick={() => {setVisible(false)}}>
-                <ArrowBackIosIcon sx={{fontSize:28, ...hoverScaleMui(1.2)}}/>
+                <ArrowBackIosIcon sx={{fontSize:28}}/>
               </button>
               <h1 className='text-[2rem] mb-2 font-bold mt-2'>Exercise</h1>
           </Box>
