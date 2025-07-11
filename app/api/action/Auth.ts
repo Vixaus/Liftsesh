@@ -6,13 +6,11 @@ import { redirect } from 'next/navigation'
 export const googleLogin = async () => {
 
    const getBaseUrl = () => {
-      if (process.env.VERCEL_URL) {
-         console.log('vercel')
-         return `https://${process.env.VERCEL_URL}`
+      if (process.env.VERCEL_ENV === 'production' && process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+         return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       }
       
       if (process.env.NEXT_PUBLIC_SITE_URL) {
-         console.log('local')
          return process.env.NEXT_PUBLIC_SITE_URL
       }
       
@@ -33,7 +31,6 @@ export const googleLogin = async () => {
    if(error) return('Failed to login with google')
 
    if (data.url) {
-      console.log('Redirecting to:', data.url)
       redirect(data.url)
    }
 }
