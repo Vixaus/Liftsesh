@@ -5,12 +5,24 @@ import { redirect } from 'next/navigation'
 
 export const googleLogin = async () => {
 
+   const getBaseUrl = () => {
+      if (process.env.VERCEL_URL) {
+         return `https://${process.env.VERCEL_URL}`
+      }
+      
+      if (process.env.NEXT_PUBLIC_SITE_URL) {
+         return process.env.NEXT_PUBLIC_SITE_URL
+      }
+      
+      return 'http://localhost:3000'
+   }
+
    const supabase = await createClient()
 
    const { data, error } = await supabase.auth.signInWithOAuth({
    provider: 'google',
    options: {
-      redirectTo: `${process.env.NEXT_PUBLIC_SITE_URL}/login`,
+      redirectTo: `${getBaseUrl}/login`,
    }
    })
 
