@@ -21,7 +21,6 @@ import useAuthListener from '../lib/hooks/useAuthListener';
 // Api
 import upload from '../api/action/upload'
 import upsert from '../api/action/upsert'
-import update from '../api/action/update'
 
 const muiSelectSetting = {
   color: 'white',
