@@ -113,8 +113,8 @@ const Page = ( { session }: any) => {
    <>
       <LandingNavBar/>
       <Box className="md:h-[calc(100vh-70px)] grid place-items-center h-[calc(100vh-65px)] bg-gray-900">
-         <Box className='md:w-[600px] md:px-10 md:py-0 md:backdrop-blur-xl md:bg-gray-800 md:shadow-xl md:shadow-gray-800 md:border-2 md:border-gray-600 
-                        p-10 w-screen flex flex-col rounded-2xl overflow-hidden text-white'>
+         <Box className='md:w-[600px] md:px-10 md:py-0 md:backdrop-blur-xl md:bg-gray-800/70 md:shadow-xl md:shadow-gray-800 md:border-2 md:border-gray-600
+                        p-10 w-screen flex flex-col rounded-xl overflow-hidden text-white'>
             <Box className="my-10">
                <h1 className='md:mb-2 text-[2rem] md:text-[40px] font-semibold bg-customBlue'>{AuthCheck? "Sign Up":"Login"}</h1>
                <Box className="flex flex-row gap-3">
