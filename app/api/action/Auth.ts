@@ -1,6 +1,7 @@
 'use server'
-
+// Supabase
 import { createClient } from "@/supabase/server"
+// Next
 import { redirect } from 'next/navigation'
 
 export const googleLogin = async () => {
@@ -24,7 +25,7 @@ export const googleLogin = async () => {
    const { data, error } = await supabase.auth.signInWithOAuth({
    provider: 'google',
    options: {
-      redirectTo: `${baseUrl}/login`,
+      redirectTo: `${baseUrl}/auth/callback`,
    }
    })
 
