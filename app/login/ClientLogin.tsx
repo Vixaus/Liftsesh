@@ -19,8 +19,9 @@ import LandingNavBar from '../components/LandingNavbar'
 // Lib
 import { muiTextArea } from '../lib/muiTextArea';
 import { hoverScaleMui } from '../lib/hoverMui'
+import AddNew from '../components/Popup/AddNew'
 // API
-import { googleLogin, signIn, signUp }  from '../api/action/Auth'
+import { googleLogin, resetPassword, signIn, signUp }  from '../api/action/Auth'
 
 const Page = ( { session }: any) => {
 
@@ -33,19 +34,27 @@ const Page = ( { session }: any) => {
   const [fetchSes, setFetchSes] = useState<boolean>(true)
   const [isLoading, setIsLoading] = useState<boolean>(true)
   const [showPassword, setShowPassword] = useState<boolean>(true)
+  const [forgotPassword, setForgotPassword] = useState<boolean>(false)
+  const [validatedEmail, setValidatedEmail] = useState<boolean>(true)
+  const [validatedPass, setValidatedpass] = useState<boolean>(true)
   const router = useRouter()
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
 
-    setPopupType(null)
-    setMsg(null)
-    setLoadPopup(true)
+    if(validatedPass && password && email && validatedEmail){
+      setPopupType(null)
+      setMsg(null)
+      setLoadPopup(true)
+    }
+    else{
+      return
+    }
   
     if (AuthCheck){
       const signUpError = await signUp(email, password)
 
-      if (signUpError ){
+      if (signUpError){
         console.log(signUpError)
         setPopupType('x')
         setMsg("Failed to sign up")
@@ -73,10 +82,54 @@ const Page = ( { session }: any) => {
 
   }
 
-  const handleAuth = () => {
-    setAuthCheck(!AuthCheck)
-    setEmail("")
-    setPassword("")
+   const validatePassword = (password: string): boolean => {
+      const minLength = 8
+      
+      return password.length >= minLength
+   }
+
+   const handlePasswordOnChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      setPassword(e.target.value)
+
+      if(!validatePassword(e.target.value)){
+         setValidatedpass(false)
+      }
+      else{
+         setValidatedpass(true)
+      }
+
+   }
+
+   const handleEmailOnChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      const newEmail = e.target.value
+      setEmail(newEmail)
+
+      if(!newEmail.includes('@')){
+         setValidatedEmail(false)
+      }
+      else{
+         setValidatedEmail(true)
+      }
+
+   }
+
+   const handleForgotPassword = async (email: string) => {
+         resetPassword(email)
+   }
+
+   const handleAuth = () => {
+      setAuthCheck(!AuthCheck)
+      setEmail("")
+      setPassword("")
+   }
+
+  const handleGoogleLogin = async  (e: React.MouseEvent<HTMLButtonElement>) => {
+      e.preventDefault()
+
+      const error = await googleLogin()
+      if (error){
+         console.log(error)
+      }
   }
 
    useEffect(() => {
@@ -91,15 +144,6 @@ const Page = ( { session }: any) => {
       fetchSession()
       setFetchSes(false)
    }, [fetchSes])
-
-  const handleGoogleLogin = async  (e: React.MouseEvent<HTMLButtonElement>) => {
-      e.preventDefault()
-
-      const error = await googleLogin()
-      if (error){
-         console.log(error)
-      }
-  }
   
   if(isLoading){
    return (
@@ -129,25 +173,29 @@ const Page = ( { session }: any) => {
 
             <Box component='form' className="md:gap-8 flex flex-col gap-5" onSubmit={handleSubmit}>
                <Box className="flex flex-col">
-               <label htmlFor="email" className="md:text-[23px] mb-[0.5rem]"><AccountCircle sx={{fontSize:{md:'30px'}, marginBottom:'5px'}}></AccountCircle> Email</label>
-               <TextField
-                  id="email"
-                  placeholder='Enter Your Email'
-                  size='small'
-                  onChange={(e) => setEmail(e.target.value)}
-                  value={email}
-                  sx={{...muiTextArea}}
-               />
-            </Box>
+                  <label htmlFor="email" className="md:text-[23px] mb-[0.5rem]"><AccountCircle sx={{fontSize:{md:'30px'}, marginBottom:'5px'}}></AccountCircle> Email</label>
+                  <TextField
+                     error={!validatedEmail}
+                     helperText={validatedEmail? null : "Please enter a valid email address"}
+                     id="email"
+                     placeholder='Enter Your Email'
+                     size='small'
+                     onChange={(e) => handleEmailOnChange(e)}
+                     value={email}
+                     sx={{...muiTextArea}}
+                  />
+               </Box>
 
-            <Box className="flex flex-col">
+               <Box className="flex flex-col">
                <label htmlFor="password" className="md:text-[23px] mb-[0.5rem]"><LockIcon sx={{ marginBottom:'5px'}}></LockIcon> Password</label>
                <TextField
+                  error={!validatedPass}
+                  helperText={validatedPass? null : "The password length need to be more than 8"}
                   id="password"
                   type= {showPassword ? 'password' : 'text'}
                   placeholder='Enter Your Password'
                   size='small'
-                  onChange={(e) => setPassword(e.target.value)}
+                  onChange={(e) => handlePasswordOnChange(e)}
                   value={password}
                   sx={{...muiTextArea}}
                   InputProps={{
@@ -167,9 +215,10 @@ const Page = ( { session }: any) => {
             </Box>
 
             <Box className='w-full flex flex-row-reverse'>
-               <a href="" className='font-semibold underline transition duration-100 ease-in-out hover:text-white/80 active:text-white/70 inline-block md:text-[18px]'>
+               <Box onClick={() => {setForgotPassword(true)}}
+                  className='font-semibold underline transition duration-100 ease-in-out hover:text-white/80 active:text-white/70 inline-block md:text-[18px] cursor-pointer'>
                   Forgot password?
-               </a>
+               </Box>
             </Box>
                <Button 
                   variant="contained"
@@ -192,7 +241,7 @@ const Page = ( { session }: any) => {
                
             </Box>
 
-            <h1 className='md:text-[1.2rem] mx-auto m-3 text-white/80'>or</h1>
+            <h1 className='md:text-[1.2rem] mx-auto m-2 text-white/80'>or</h1>
             <button onClick={(e) => handleGoogleLogin(e)} className={` hover:bg-blue-700 active:bg-blue-800 flex w-full p-[0.6rem] bg-blue-600 rounded-lg mb-10 gap-3 
                                  place-items-center justify-center transition duration-100 ease-in-out `}>
                <GoogleIcon sx={{
@@ -206,7 +255,13 @@ const Page = ( { session }: any) => {
 
          </Box>
       </Box>
-      <NotiPopup vis={loadPopup} message={msg}  type={popupType} onClose={() => {setLoadPopup(false)}}/>
+      {loadPopup &&
+         <NotiPopup vis={loadPopup} message={msg}  type={popupType} onClose={() => {setLoadPopup(false)}}/>
+      }
+      {forgotPassword &&
+         <AddNew onClose={() => setForgotPassword(false)} vis={forgotPassword} handleAddNew={handleForgotPassword} 
+         section='Enter an email ' title='Reset Password' placeholder='send request to this email'/>
+      }
    </>
    )
    }

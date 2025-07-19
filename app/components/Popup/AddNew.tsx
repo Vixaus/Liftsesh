@@ -29,7 +29,8 @@ interface fetchAPI {
 export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecord = () => {}, vis, title, section, placeholder}:check){
 
 
-   const [routineName, setRoutineName] = useState<any>("")
+   const [routineName, setRoutineName] = useState<string>("")
+   const [resetPassEmail, setResetPassEmail] = useState<string>("")
    const [visible, setVisible] = useState<boolean>(vis)
    const [selectedExercise, setSelectedExercise] = useState<string>("")
    const [selectList, setSelectList] = useState<fetchAPI[]>([])
@@ -39,6 +40,7 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
    const [enterRep, setEnterRep] = useState<number>(0)
    const [enterWeight, setEnterWeight] = useState<number>(0)
    const [note, setNote] = useState<string>("")
+   const [validatedEmail, setValidatedEmail] = useState<boolean>(true)
 
    const filteredList = selectList
       .filter((ex) => ex.name.toLowerCase().includes(searchQuery.toLowerCase()))
@@ -55,6 +57,9 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
          setVisible(false)
       }else if(enterRep && enterWeight){
          handleNewRecord(enterRep, enterWeight, note)
+         setVisible(false)
+      }else if(resetPassEmail.trim() && validatedEmail){
+         handleAddNew(resetPassEmail)
          setVisible(false)
       }
    }
@@ -92,6 +97,19 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
       }
    }
 
+   const emailValidation = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      setResetPassEmail(e.target.value)
+      const inputEmail = e.target.value
+
+      if(!inputEmail.includes("@")){
+         setValidatedEmail(false)
+      }
+      else{
+         setValidatedEmail(true)
+      }
+      return
+   }
+
    useEffect(() => {
       FetchData()
    },[])
@@ -110,7 +128,7 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
                      exit={{ y: 40, opacity: 0 }}
                      transition={{ duration: 0.25 }}
                   >
-                     <Box className='md:my-7 md:gap-3 text-xl mb-7 mt-3 flex gap-1 place-items-center justify-center'>
+                     <Box className='md:my-7 gap-3 text-xl mb-7 mt-5 ml-5 flex place-items-center'>
                            <button onClick={() => {setVisible(false)}}>
                               <ArrowBackIosIcon sx={{fontSize:28}}/>
                            </button>
@@ -135,53 +153,77 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
                                              )}
                                              renderInput={(params) => (
                                              <TextField 
-                                                   {...params}
-                                                   variant="outlined"
-                                                   placeholder='Select An Exercise'
-                                                   onChange={(e) => setSearchQuery(e.target.value)}
-                                                   sx={{
+                                                {...params}
+                                                variant="outlined"
+                                                placeholder='Select An Exercise'
+                                                onChange={(e) => setSearchQuery(e.target.value)}
+                                                sx={{
+                                                   color: 'white',
+                                                '& .MuiOutlinedInput-root': {
                                                       color: 'white',
-                                                   '& .MuiOutlinedInput-root': {
-                                                         color: 'white',
-                                                         '& .MuiOutlinedInput-notchedOutline': {
-                                                               borderColor: 'white',
-                                                         },
-                                                         '&:hover .MuiOutlinedInput-notchedOutline': {
-                                                               borderColor: 'white',
-                                                         },
-                                                         '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-                                                               borderColor: 'white',
-                                                         },
+                                                      '& .MuiOutlinedInput-notchedOutline': {
+                                                            borderColor: 'white',
                                                       },
-                                                      '& .MuiAutocomplete-endAdornment svg': {
-                                                         color: 'white'
-                                                      }
-                                                   }}
+                                                      '&:hover .MuiOutlinedInput-notchedOutline': {
+                                                            borderColor: 'white',
+                                                      },
+                                                      '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+                                                            borderColor: 'white',
+                                                      },
+                                                   },
+                                                   '& .MuiAutocomplete-endAdornment svg': {
+                                                      color: 'white'
+                                                   }
+                                                }}
                                              />
                                           )}
                                           />
                                        </>
                               ): title == 'Configure Routine' || title === "Edit Routine Name" ? (
                                  <>
-                                       <Box component='label' htmlFor='exerciseName' className='md:text-[1.5rem] md:mb-1 ml-1 text-xl'>{section}</Box>
-                                       <TextField
-                                          id='exerciseName'
-                                          placeholder={placeholder}
-                                          onChange={(e) => setRoutineName(e.target.value)}
-                                          slotProps={{
-                                          htmlInput:{
-                                             type:'text'}
-                                          }}
-                                          sx={{
-                                             '& input': {
-                                                   padding: {
-                                                      xs: "12px",
-                                                      md: "16px"
-                                                   }
-                                             },
-                                             ...muiTextArea
-                                          }}
-                                       />
+                                    <Box component='label' htmlFor='exerciseName' className='md:text-[1.5rem] md:mb-1 ml-1 text-xl'>{section}</Box>
+                                    <TextField
+                                       id='exerciseName'
+                                       placeholder={placeholder}
+                                       onChange={(e) => setRoutineName(e.target.value)}
+                                       slotProps={{
+                                       htmlInput:{
+                                          type:'text'}
+                                       }}
+                                       sx={{
+                                          '& input': {
+                                                padding: {
+                                                   xs: "12px",
+                                                   md: "16px"
+                                                }
+                                          },
+                                          ...muiTextArea
+                                       }}
+                                    />
+                                 </>
+                              ): title == 'Reset Password' ? (
+                                 <>
+                                    <Box component='label' htmlFor='exerciseName' className='md:text-[1.5rem] md:mb-1 ml-1 text-xl'>{section}</Box>
+                                    <TextField
+                                       error={validatedEmail? false : true}
+                                       helperText={validatedEmail? null : "Please enter a valid email address"}
+                                       id='exerciseName'
+                                       placeholder={placeholder}
+                                       onChange={(e) => emailValidation(e)}
+                                       slotProps={{
+                                       htmlInput:{
+                                          type:'text'}
+                                       }}
+                                       sx={{
+                                          '& input': {
+                                                padding: {
+                                                   xs: "12px",
+                                                   md: "16px"
+                                                }
+                                          },
+                                          ...muiTextArea
+                                       }}
+                                    />
                                  </>
                               ):(
                                  <>

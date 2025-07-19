@@ -12,6 +12,9 @@ export const muiTextArea = {
     },
     '& .MuiInputBase-input': {
         color: 'white',
-        fontSize:'1.1rem'
+        fontSize: {
+         xs: '0.8rem',
+         md: '1.1rem'
+      }
     },
 }

@@ -10,7 +10,7 @@ const roboto = Roboto({
 })
 
 export const metadata = {
-  title: 'The System',
+  title: 'Liftsesh',
   description: 'Workout Tracker',
 }
 

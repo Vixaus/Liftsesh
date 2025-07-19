@@ -30,14 +30,14 @@ interface Popup {
 
 export default function NotiPopup({vis=false, message="progressing", type = "progress", onClose = () => {}}: Popup) {
    message = message?? "progressing"
-  type = type?? "progress"
+   type = type?? "progress"
 
-  const themes = useTheme();
-  const isMd = useMediaQuery(themes.breakpoints.up('md'));
+   const themes = useTheme();
+   const isMd = useMediaQuery(themes.breakpoints.up('md'));
 
-  const handleClick = () => {
-    onClose()
-  }
+   const handleClick = () => {
+      onClose()
+   }
 
  const handleIcon = () => {
   switch (type) {
@@ -79,7 +79,7 @@ export default function NotiPopup({vis=false, message="progressing", type = "pro
                 transition={{ duration: 0.25 }}
             >
                 
-              <h1 className='md:mb-5 md:text-3xl text-xl font-bold mb-2'>The Sysmtem - gurt</h1>
+              <h1 className='md:mb-5 md:text-3xl text-xl font-bold mb-2'>The Sysmtem - Progress</h1>
 
               <Box className='md:size-[120px] md:m-[50px] m-4 size-[80px]'>
                 {handleIcon()}
