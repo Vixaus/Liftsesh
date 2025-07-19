@@ -21,7 +21,7 @@ export async function GET(request: NextRequest) {
 
       }
    }
-   catch (error) {
+   catch {
       return NextResponse.redirect(`${requestUrl}/auth/callback/error?message=callback-failed`)
    }
 
