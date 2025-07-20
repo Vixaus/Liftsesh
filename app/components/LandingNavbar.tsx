@@ -31,14 +31,20 @@ const Page = () => {
                <Image width={130} height={50} src="/images/logo.svg" alt="logo image" />
             </Link>
           <Box component='ul' className='xl:mr-[100px] mr-[50px] flex-1 flex flex-row-reverse gap-5'>
-            <li className={`bg-sky-400 py-[6px] px-[15px] rounded-md hover:bg-sky-400/80 active:bg-sky-400/70 transition duration-100 ease-in-out`}>
-              <Link href='/login' className='text-black font-medium'>Get Started</Link>
+            <li>
+              <Link href='/login' className='bg-sky-400 py-[6px] px-[15px] rounded-md hover:bg-sky-400/80 active:bg-sky-400/70 transition duration-100 ease-in-out text-black font-medium'>
+                  Get Started
+              </Link>
             </li>
-            <li className={`bg-transparent py-[6px] px-[15px] rounded-md hover:bg-white/5 active:bg-white/10 transition duration-100 ease-in-out`}>
-              <h1 className='text-white font-medium'>Contact Us</h1>
+            <li>
+              <Link href='' className='bg-transparent py-[6px] px-[15px] rounded-md hover:bg-white/5 active:bg-white/10 transition duration-100 ease-in-out text-white font-medium'>
+                  Contact Us
+              </Link>
             </li>
-            <li className={`bg-transparent py-[6px] px-[15px] rounded-md hover:bg-white/5 active:bg-white/10 transition duration-100 ease-in-out`}>
-              <Link href='/' className='text-white font-medium'>Home</Link>
+            <li>
+              <Link href='/' className='bg-transparent py-[6px] px-[15px] rounded-md hover:bg-white/5 active:bg-white/10 transition duration-100 ease-in-out text-white font-medium'>
+                  Home
+              </Link>
             </li>
           </Box>
 
