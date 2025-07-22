@@ -91,7 +91,7 @@ const PasswordReset = () => {
          }
          else{
             setPopupType('x')
-            setMsg("Failed update password please try again")
+            setMsg(error)
          }
       }
    }
