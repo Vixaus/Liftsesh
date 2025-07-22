@@ -108,6 +108,7 @@ const PasswordReset = () => {
             setIsLoading(false)
          }
          
+         await supabase.auth.signOut()
          await supabase.auth.exchangeCodeForSession(code)
 
       }
