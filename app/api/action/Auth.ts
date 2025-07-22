@@ -83,6 +83,6 @@ export const resetPassword = async (email: string) => {
    })
 
    if(error) {
-      return('Failed to send a password reset request')
+      return(error)
    }
 }
