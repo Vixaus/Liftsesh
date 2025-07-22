@@ -90,8 +90,9 @@ const PasswordReset = () => {
             }, 2000)
          }
          else{
+            console.log(error)
             setPopupType('x')
-            setMsg(error)
+            setMsg("Failed")
          }
       }
    }
@@ -107,15 +108,8 @@ const PasswordReset = () => {
          else{
             setIsLoading(false)
          }
-         
-         const { data } = await supabase.auth.getSession()
-
-         if(data){
-            await supabase.auth.signOut()
-         }
 
          await supabase.auth.exchangeCodeForSession(code)
-
       }
 
       fetchSession()
