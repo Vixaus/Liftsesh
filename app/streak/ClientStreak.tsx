@@ -13,7 +13,7 @@ import { Box } from '@mui/material'
 // Component
 import NavBar from '../components/NavBar'
 // Hooks
-import useAuthListener from '../lib/hooks/useAuthListener'
+import { useAuthListener } from '../lib/hooks/useAuthListener'
 
 const Page = () => {
 
