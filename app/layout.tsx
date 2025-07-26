@@ -1,6 +1,8 @@
 // app/layout.tsx
 import './globals.css'
 import { Roboto } from 'next/font/google'
+// React Query
+import Providers from './providers'
 
 // Import and configure the font
 const roboto = Roboto({
@@ -14,14 +16,14 @@ export const metadata = {
   description: 'Workout Tracker',
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({children}: {children: React.ReactNode}) {
   return (
     <html lang="en" className={roboto.variable}>
-      <body>{children}</body>
+      <body>
+         <Providers>
+            {children}
+         </Providers>
+      </body>
     </html>
   )
 }

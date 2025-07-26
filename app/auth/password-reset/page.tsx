@@ -90,9 +90,8 @@ const PasswordReset = () => {
             }, 2000)
          }
          else{
-            console.log(error)
             setPopupType('x')
-            setMsg("Failed")
+            setMsg("Failed to update password")
          }
       }
    }

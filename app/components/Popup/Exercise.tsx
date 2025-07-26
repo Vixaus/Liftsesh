@@ -1,8 +1,6 @@
 'use client'
 // React
-import { useState, useEffect } from 'react'
-// Supabase
-import { supabase } from '@/supabase/client';
+import { useState } from 'react'
 // Mui
 import { Box } from '@mui/material'
 import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
@@ -12,6 +10,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import WorkoutList from '../WorkoutList'
 import { AddNewButton } from '../AddNewButton'
 import AddNew from './AddNew';
+// Hook 
+import { useFetchData } from '@/app/lib/hooks/useFetchData';
 // Api
 import insert from '@/app/api/action/insert';
 import remove from '@/app/api/action/remove'
@@ -40,18 +40,10 @@ interface checkExercise {
 
 export default function Exercise({routine_id, vis, onClose}: check) {
 
+  const {data: exerciseList, isLoading} = useFetchData<checkExercise>('exercise', routine_id)
   const [visible, setVisible] = useState<boolean>(vis)
   const [openAddNew, setOpenAddNew] = useState<boolean>(false)
-  const [exerciseList, setExerciseList] = useState<checkExercise[]>([])
   const user_id = useUIDContext()
-  
-  const fetchData = async () => {
-    const res = await fetch(`api/exercise/${routine_id}`)
-    const { data } : { data : checkRoutine[] } = await res.json()
-
-    const newExercise = data.flatMap(raw => raw.exercise)
-    setExerciseList(newExercise)
-  }
 
   const handleOpenNewExercise = (e: any) => {
     e.preventDefault()
@@ -61,49 +53,13 @@ export default function Exercise({routine_id, vis, onClose}: check) {
   const handleNewExercise = async (exercise_name: string) => {
       const error = await insert("exercise", {routine_id, user_id, exercise_name})
       if(!error) return
-      console.log(error)
   }
 
    const handleRemove = async (id: number) => {
       const error = await remove("exercise", 'id', id)
       if(!error) return
-      console.log(error)
-    }
+   }
 
-  useEffect(()=>{
-    const channel = supabase.channel(`exercise-channel-${routine_id}`)
-    channel
-      .on(
-        "postgres_changes", 
-        {event: "*", schema: "public", table: "exercise"}, 
-        (payload) => {
-          if(payload.eventType === "INSERT"){
-            setExerciseList((prev) => [...prev, payload.new as checkExercise])
-          }
-          else if(payload.eventType === "DELETE"){
-            const oldKey = payload.old.id
-            setExerciseList((prev) => prev.filter( exercise => exercise.id !== oldKey))
-          }  
-          else if(payload.eventType === "UPDATE"){
-            const updatedId = payload.new.id
-            const updatedName = payload.new.exercise_name
-            setExerciseList((prev) => prev.map( exercise => 
-                exercise.id === updatedId ? 
-                { ...exercise, exercise_name: updatedName }
-                : exercise
-            ))
-        }
-      })
-      .subscribe()
-
-    return () => {
-      channel.unsubscribe();
-    };
-  },[])
-
-  useEffect(()=>{
-    fetchData()
-  },[])
 
   return (
     <>
@@ -127,20 +83,24 @@ export default function Exercise({routine_id, vis, onClose}: check) {
               <h1 className='text-[2rem] mb-2 font-bold mt-2'>Exercise</h1>
           </Box>
           <Box className='bg-transparent rounded-xl w-full h-full flex flex-col overflow-auto scrollbar-hide pb-28 px-2'>
-             <AnimatePresence>
-              {exerciseList.map((list) => (
-                <motion.div
-                  layout
-                  key={list.id}
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 10 }}
-                  transition={{ duration: 0.25 }}
-                >
-                  <WorkoutList handleRemove={handleRemove} exercise_id={list.id} remove_key={list.id} key={list.id} title={list.exercise_name} page={2} />
-                </motion.div>
-              ))}
-            </AnimatePresence>
+            {isLoading?(
+                     <h1 className='md:text-3xl my-auto mx-auto text-white/50 text-xl'>Fetching...</h1>
+                  ):(
+                     <AnimatePresence>
+                        {exerciseList?.map((list) => (
+                           <motion.div
+                              layout
+                              key={list.id}
+                              initial={{ opacity: 0, y: -10 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              exit={{ opacity: 0, y: 10 }}
+                              transition={{ duration: 0.25 }}
+                           >
+                              <WorkoutList handleRemove={handleRemove} exercise_id={list.id} remove_key={list.id} key={list.id} title={list.exercise_name} page={2} />
+                           </motion.div>
+                         ))}
+                     </AnimatePresence>
+                  )}
           </Box>
           <button onClick={(e) => {handleOpenNewExercise(e)}} className='md:w-[70%] absolute bottom-0 left-1/2 -translate-x-1/2 py-5'>
             <AddNewButton title='New Exercise'/>

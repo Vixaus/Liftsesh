@@ -14,6 +14,8 @@ import { format } from 'date-fns';
 import { AddNewButton } from '../AddNewButton'
 import ExerciseHistory from '../ExerciseHistory'
 import AddNew from './AddNew';
+// Hook
+import { useFetchData } from '@/app/lib/hooks/useFetchData';
 // Lib
 import { Timestamp } from 'next/dist/server/lib/cache-handlers/types';
 // API
@@ -41,29 +43,29 @@ interface checkRecordList {
 
 export default function ManageExercise({exerciseName, exercise_id, vis, onClose}: check) {
 
-    const [visAddNew, setVisAddNew] = useState<boolean>(false)
-    const [visible, setVisible] = useState<boolean>(vis)
-    const [recordList, setRecordList] = useState<checkRecordList[]>([])
-    const user_id = useUIDContext()
+   const { data: FetchedList, isLoading } = useFetchData<checkRecordList>('exercise_log', exercise_id, false)
+   const [recordList, setRecordList] = useState<checkRecordList[]>([])
+   const [visAddNew, setVisAddNew] = useState<boolean>(false)
+   const [visible, setVisible] = useState<boolean>(vis)
+   const user_id = useUIDContext()
 
    const fetchData = async () => {
-
-      const res = await fetch(`/api/exerciseRecord/${exercise_id}`)
-      const { data } : { data: checkRecordList[] } = await res.json()
-
-      const converted = data.map(raw => ({...raw, created_at: convertDate(raw.created_at), time: convertTimeFormat(raw.created_at)}))
+   
+      const converted = await FetchedList?.map(raw => ({...raw, created_at: convertDate(raw.created_at), time: convertTimeFormat(raw.created_at)}))
       const seen = new Set()
-      const finalLog = converted.map(raw => {
+      const finalLog = converted?.map(raw => {
          if (seen.has(raw.created_at)) {
                return { ...raw, date: "" };
          }
          else{
-               seen.add(raw.created_at)
-               return {...raw, date: raw.created_at}
+            seen.add(raw.created_at)
+            return {...raw, date: raw.created_at}
          }
       })
 
-      setRecordList(finalLog)
+      if(finalLog){
+         setRecordList(finalLog)
+      }
    }
 
    const convertTimeFormat = (time: Timestamp) => {
@@ -112,74 +114,8 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
    }
 
    useEffect(() => {
-      const channel = supabase.channel(`exercise_log-channel-${exercise_id}`)
-      channel
-         .on(
-         "postgres_changes", 
-         {event: "*", schema: "public", table: "exercise_log"}, 
-         (payload) => {
-         if(payload.eventType === "INSERT"){
-
-               const newLog = {
-                  ...payload.new as checkRecordList,
-                  created_at: convertDate(payload.new.created_at),
-                  time: convertTimeFormat(payload.new.created_at)
-               };
-               
-               setRecordList((prevRecordList) => {
-                  const list = [newLog, ...prevRecordList];
-                  const seen = new Set();
-                  const finalLog = list.map(raw => {
-                     if (seen.has(raw.created_at)) {
-                           return { ...raw, date: "" };
-                     }else {
-                           seen.add(raw.created_at);
-                           return { ...raw, date: raw.created_at };
-                     }
-                  });
-                  return finalLog;
-               });
-
-               }
-               else if(payload.eventType === "DELETE"){
-                  const oldList = payload.old
-                  setRecordList((prev) => {
-                     const filteredList = prev.filter(exercise => exercise.id !== oldList.id);
-                     const seen = new Set();
-                     const finalLog = filteredList.map(raw => {
-                     if (seen.has(raw.created_at)) {
-                           return { ...raw, date: "" };
-                     }else {
-                           seen.add(raw.created_at);
-                           return { ...raw, date: raw.created_at };
-                     }
-                  });
-                  return finalLog;
-                     
-                  });
-               }
-               else if(payload.eventType === "UPDATE"){
-                  const updatedId = payload.new.id
-                  const updatedRep= payload.new.rep
-                  const updatedWeight = payload.new.weight
-                  const upadtedNote = payload.new.note
-                  setRecordList((prev) => prev.map( exercise => 
-                  exercise.id === updatedId ? 
-                  { ...exercise, rep: updatedRep, weight: updatedWeight, note: upadtedNote }
-                  : exercise
-                  ))
-               }
-         })
-         .subscribe()
-
-      return () => {
-         channel.unsubscribe();
-      };
-   },[exercise_id]);
-
-   useEffect(() => {
       fetchData();
-   }, []);
+   }, [FetchedList]);
 
   return (
     <>
@@ -210,21 +146,25 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
                 </Box>               
                 <Box className='bg-transparent rounded-xl w-full h-full flex flex-col overflow-auto scrollbar-hide pb-24 px-6 py-2'>
                     <Box className='flex flex-col h-full w-full overflow-auto scrollbar-hide gap-3'>
-                        <AnimatePresence>
-                            {recordList.map((list) => (
-                                <motion.div
-                                    layout
-                                    key={list.id}
-                                    initial={{ opacity: 0, y: 10 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    exit={{ opacity: 0, y: 10 }}
-                                    transition={{ duration: 0.25 }}
-                                >
-                                    <ExerciseHistory removeList={handleRemove} upDateList={handleUpdate} key={list.id} exercise_id={list.id} rep={list.rep} weight={list.weight} 
-                                                    date={list.date} time={list.time} note={list.note}/>
-                                </motion.div>
-                            ))}
-                        </AnimatePresence>
+                     {isLoading?(
+                     <h1 className='md:text-3xl my-auto mx-auto text-white/50 text-xl'>Fetching...</h1>
+                  ):(
+                     <AnimatePresence>
+                        {recordList.map((list) => (
+                           <motion.div
+                              layout
+                              key={list.id}
+                              initial={{ opacity: 0, y: 10 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              exit={{ opacity: 0, y: 10 }}
+                              transition={{ duration: 0.25 }}
+                           >
+                              <ExerciseHistory removeList={handleRemove} upDateList={handleUpdate} key={list.id} exercise_id={list.id} rep={list.rep} weight={list.weight} 
+                                                date={list.date} time={list.time} note={list.note}/>
+                           </motion.div>
+                        ))}
+                     </AnimatePresence>
+                  )}
                     </Box>
                 </Box>
             </motion.div>

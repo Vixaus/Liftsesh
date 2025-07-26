@@ -20,18 +20,7 @@ export default async function ProtectedRoute() {
    const userEmail = user?.email || ''
    const userId = user?.id || ''
 
-
-   const { error, data } = await supabase
-         .from('routine')
-         .select('*')
-         .order("id", {ascending: true})
-
-   if(error){
-      console.log(error)
-      return
-   }
-
    return (
-      <RoutineClient FetchedList={data} user_id={userId} email={userEmail}/>
+      <RoutineClient user_id={userId} email={userEmail}/>
    )
 }
