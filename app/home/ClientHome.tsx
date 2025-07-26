@@ -11,7 +11,7 @@ import { Box} from '@mui/material'
 import NavBar from '../components/NavBar'
 import WorkoutList from '../components/WorkoutList'
 // Hooks
-import useAuthListener from '../lib/hooks/useAuthListener';
+import { useAuthListener } from '../lib/hooks/useAuthListener';
 
 const title = 'md:text-[2rem] md:-top-5 md:-translate-y-5 absolute -top-4 -translate-y-4 ml-1 text-xl font-bold'
 

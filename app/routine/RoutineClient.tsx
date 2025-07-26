@@ -11,7 +11,7 @@ import WorkoutList from '../components/WorkoutList'
 import { AddNewButton } from '../components/AddNewButton'
 import AddNew from '../components/Popup/AddNew'
 // Hooks
-import useAuthListener from '../lib/hooks/useAuthListener'
+import { useAuthListener } from '../lib/hooks/useAuthListener'
 import { useFetchData } from '../lib/hooks/useFetchData'
 // Api
 import insert from '../api/action/insert'

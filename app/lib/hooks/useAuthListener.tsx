@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { supabase } from "@/supabase/client";
 
 
-export default function useAuthListener() {
+export function useAuthListener() {
 
   const router = useRouter()
  

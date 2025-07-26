@@ -7,11 +7,11 @@ import { useQuery, useQueryClient } from "@tanstack/react-query"
 // Supabase
 import { supabase } from '@/supabase/client'
 
-export const useFetchData = <T = any> ( table: string, user_id: any, ascending?: boolean) => {
+export function useFetchData <T = any> ( table: string, user_id: any, ascending?: boolean) {
 
    const queryClient = useQueryClient()
    
-   const { data, isLoading } = useQuery({
+   const { data, isLoading } = useQuery<T[]>({
       queryKey: [table, user_id],
       queryFn: async () => {
          const {data, error} = await supabase
@@ -23,7 +23,7 @@ export const useFetchData = <T = any> ( table: string, user_id: any, ascending?:
             throw error
          }
 
-         return data
+         return data as T[]
       },
       enabled: !!user_id,
       refetchInterval: 5000,

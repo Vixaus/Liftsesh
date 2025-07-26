@@ -17,7 +17,7 @@ import Setting from '../components/Setting'
 import NavBar from '../components/NavBar';
 import ProfileDetail from '../components/ProfileDetail';
 // Hooks
-import useAuthListener from '../lib/hooks/useAuthListener';
+import { useAuthListener } from '../lib/hooks/useAuthListener';
 // Api
 import upload from '../api/action/upload'
 import upsert from '../api/action/upsert'
