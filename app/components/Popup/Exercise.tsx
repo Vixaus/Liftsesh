@@ -24,14 +24,6 @@ interface check{
     onClose : () => void
 }
 
-interface checkRoutine {
-  id: number
-  exercise: {
-      id: number
-      exercise_name: string;
-  }[];
-}
-
 interface checkExercise {
   id: number
   exercise_name: string
