@@ -3,29 +3,53 @@
 // React
 import { useEffect } from "react"
 // React Query
-import { useQuery, useQueryClient } from "@tanstack/react-query"
+import { useInfiniteQuery, useQueryClient } from "@tanstack/react-query"
 // Supabase
 import { supabase } from '@/supabase/client'
 
-export function useFetchData <T = any> ( table: string, user_id: any, ascending?: boolean) {
+interface check {
+   table: string
+   eqTo: string
+   eq: any
+   ascending?: boolean
+}
+
+export function useFetchData <T extends {} | undefined> ({table, eq, eqTo, ascending = true}: check) {
 
    const queryClient = useQueryClient()
    
-   const { data, isLoading } = useQuery<T[]>({
-      queryKey: [table, user_id],
-      queryFn: async () => {
-         const {data, error} = await supabase
+   const { 
+      data, 
+      isLoading, 
+      fetchNextPage, 
+      hasNextPage, 
+      isFetchingNextPage,
+      error 
+   } = useInfiniteQuery({
+      queryKey: [table, eq],
+      queryFn: async ({ pageParam = 0 }) => {
+         const {data, error, count} = await supabase
             .from(table)
             .select('*')
+            .eq(eqTo, eq)
             .order("id", {ascending})
+            .range(pageParam * 10, (pageParam * 10) + 9)
 
          if(error){
             throw error
          }
 
-         return data as T[]
+         return {
+            data: data as T[],
+            count,
+            nextPage: data && data.length === 10 ? pageParam + 1 : undefined
+         }
       },
-      enabled: !!user_id,
+      initialPageParam: 0,
+      getNextPageParam: (lastPage, allPages) => {
+         return lastPage.data && lastPage.data.length === 10 ? allPages.length : undefined
+      },
+      enabled: !!eq,
       refetchInterval: 5000,
       retry: 2,
       staleTime: 2 * 60 * 1000,
@@ -33,13 +57,13 @@ export function useFetchData <T = any> ( table: string, user_id: any, ascending?
    })
 
    useEffect(()=>{
-      const channel = supabase.channel(`${table + user_id}`)
+      const channel = supabase.channel(`${table + eq}`)
       channel
       .on(
          "postgres_changes", 
          {event: "*", schema: "public", table: "routine"}, 
          () => {
-            queryClient.invalidateQueries({queryKey: [table, user_id]})
+            queryClient.invalidateQueries({queryKey: [table, eq]})
          }
       )
       .subscribe()
@@ -47,7 +71,16 @@ export function useFetchData <T = any> ( table: string, user_id: any, ascending?
       return () => {
          channel.unsubscribe();
       };
-   },[user_id, queryClient])
+   },[eq, queryClient])
 
-   return { data, isLoading }
+   const newList = data?.pages.flatMap((e) => e.data) || []
+
+   return { 
+      data: newList, 
+      isLoading, 
+      fetchNextPage, 
+      hasNextPage, 
+      isFetchingNextPage,
+      error  
+   }
 }

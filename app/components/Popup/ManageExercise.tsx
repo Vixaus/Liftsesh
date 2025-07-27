@@ -1,13 +1,13 @@
 'use client'
 // React
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, useMemo } from 'react';
 // Supabase
 import { supabase } from '@/supabase/client';
 // Mui
-import { Box } from '@mui/material'
+import { Box, CircularProgress } from '@mui/material'
 import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
 // Framer Motion
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, useInView } from 'framer-motion'
 // Date-fns
 import { format } from 'date-fns';
 // Component
@@ -43,30 +43,26 @@ interface checkRecordList {
 
 export default function ManageExercise({exerciseName, exercise_id, vis, onClose}: check) {
 
-   const { data: FetchedList, isLoading } = useFetchData<checkRecordList>('exercise_log', exercise_id, false)
-   const [recordList, setRecordList] = useState<checkRecordList[]>([])
    const [visAddNew, setVisAddNew] = useState<boolean>(false)
    const [visible, setVisible] = useState<boolean>(vis)
    const user_id = useUIDContext()
 
-   const fetchData = async () => {
-   
-      const converted = await FetchedList?.map(raw => ({...raw, created_at: convertDate(raw.created_at), time: convertTimeFormat(raw.created_at)}))
-      const seen = new Set()
-      const finalLog = converted?.map(raw => {
-         if (seen.has(raw.created_at)) {
-               return { ...raw, date: "" };
-         }
-         else{
-            seen.add(raw.created_at)
-            return {...raw, date: raw.created_at}
-         }
-      })
+   // Fetch Data With Inifinite Scroll
+   const { data: FetchedList, 
+      isLoading, 
+      fetchNextPage, 
+      hasNextPage, 
+      isFetchingNextPage,
+   } = useFetchData<checkRecordList>({table: 'exercise_log', eqTo: 'exercise_id', eq: exercise_id, ascending: false})
 
-      if(finalLog){
-         setRecordList(finalLog)
+   const bottomRef = useRef<HTMLDivElement | null>(null)
+   const inView = useInView(bottomRef, { margin: '0px', amount: 0.5 })
+
+   useEffect(() => {
+      if (inView && hasNextPage && !isFetchingNextPage) {
+         fetchNextPage()
       }
-   }
+   }, [inView, hasNextPage, isFetchingNextPage, fetchNextPage])
 
    const convertTimeFormat = (time: Timestamp) => {
       const converted =  format(time, "HH:mm")
@@ -113,9 +109,30 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
 
    }
 
-   useEffect(() => {
-      fetchData();
-   }, [FetchedList]);
+   
+   const recordList = useMemo(() => {
+      if (isLoading || !FetchedList || FetchedList.length === 0) {
+         return []
+      }
+
+      const converted = FetchedList.map(raw => ({
+         ...raw,
+         created_at: raw.created_at ? convertDate(raw.created_at) : 'Invalid Date',
+         time: raw.created_at ? convertTimeFormat(raw.created_at) : '00:00'
+      }))
+
+      const seen = new Set<string>()
+
+      return converted.map(raw => {
+         if (seen.has(raw.created_at)) {
+            return { ...raw, date: "" }
+         } else {
+            seen.add(raw.created_at)
+            return { ...raw, date: raw.created_at }
+         }
+      })
+
+   }, [FetchedList, isLoading])
 
   return (
     <>
@@ -146,25 +163,30 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
                 </Box>               
                 <Box className='bg-transparent rounded-xl w-full h-full flex flex-col overflow-auto scrollbar-hide pb-24 px-6 py-2'>
                     <Box className='flex flex-col h-full w-full overflow-auto scrollbar-hide gap-3'>
-                     {isLoading?(
-                     <h1 className='md:text-3xl my-auto mx-auto text-white/50 text-xl'>Fetching...</h1>
-                  ):(
-                     <AnimatePresence>
-                        {recordList.map((list) => (
-                           <motion.div
-                              layout
-                              key={list.id}
-                              initial={{ opacity: 0, y: 10 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              exit={{ opacity: 0, y: 10 }}
-                              transition={{ duration: 0.25 }}
-                           >
-                              <ExerciseHistory removeList={handleRemove} upDateList={handleUpdate} key={list.id} exercise_id={list.id} rep={list.rep} weight={list.weight} 
-                                                date={list.date} time={list.time} note={list.note}/>
-                           </motion.div>
-                        ))}
-                     </AnimatePresence>
-                  )}
+                        {isLoading?(
+                           <Box className='flex h-full justify-center place-items-center'>
+                              <CircularProgress sx={{fontSize:'60'}}/>
+                           </Box>
+                        ):(
+                           <AnimatePresence>
+                              {recordList.map((list) => (
+                                 <motion.div
+                                    layout
+                                    key={list.id}
+                                    initial={{ opacity: 0, y: 10 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: 10 }}
+                                    transition={{ duration: 0.25 }}
+                                 >
+                                    <ExerciseHistory removeList={handleRemove} upDateList={handleUpdate} key={list.id} exercise_id={list.id} rep={list.rep} weight={list.weight} 
+                                                      date={list.date} time={list.time} note={list.note}/>
+                                 </motion.div>
+                              ))}
+                           </AnimatePresence>
+                        )}
+                        <Box ref={bottomRef} className='flex justify-center'>
+                           {isFetchingNextPage && <CircularProgress size={50} />}
+                        </Box>
                     </Box>
                 </Box>
             </motion.div>

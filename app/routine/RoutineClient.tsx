@@ -1,10 +1,10 @@
 'use client'
 // React
-import { useState, createContext, useContext } from 'react'
+import { useState, createContext, useContext, useRef, useEffect } from 'react'
 // Framer Motion
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useInView } from 'framer-motion'
 // Mui
-import { Box } from '@mui/material'
+import { Box, CircularProgress } from '@mui/material'
 // Components
 import NavBar from '../components/NavBar'
 import WorkoutList from '../components/WorkoutList'
@@ -17,7 +17,7 @@ import { useFetchData } from '../lib/hooks/useFetchData'
 import insert from '../api/action/insert'
 import remove from '../api/action/remove'
 
-interface checkRoutine{
+interface checkRoutine {
   id: number
   routine_name: string
 }
@@ -29,22 +29,40 @@ export function useUIDContext(){
 
 const Page = ({ user_id, email }: any ) => {
 
-   const { data: routineList, isLoading } = useFetchData<checkRoutine>('routine', user_id)
    const [openAddNew, setOpenAddNew] = useState<boolean>(false)
+
+   // Fetch Data With Inifinite Scroll
+   const { data: routineList, 
+      isLoading, 
+      fetchNextPage, 
+      hasNextPage, 
+      isFetchingNextPage,
+   } = useFetchData<checkRoutine>({table: 'routine', eqTo: 'user_id', eq: user_id})
+
+   const bottomRef = useRef<HTMLDivElement | null>(null)
+   const inView = useInView(bottomRef, { margin: '0px', amount: 0.5 })
+
+
+   useEffect(() => {
+      if (inView && hasNextPage && !isFetchingNextPage) {
+         fetchNextPage()
+      }
+   }, [inView, hasNextPage, isFetchingNextPage, fetchNextPage])
+
 
    const handleOpenNewRoutine = async (e: any) => {
       e.preventDefault()
       setOpenAddNew(true)
    }
 
-      const handleAddNew =  async (routine_name: string) => {
-         const error = await insert("routine", {user_id, email, routine_name})
-         if(!error) return
-      }
+   const handleAddNew =  async (routine_name: string) => {
+      const error = await insert("routine", {user_id, email, routine_name})
+      if(!error) return
+   }
 
-      const handleRemoveRoutine = async (id: number) => {
-         const error = await remove("routine", 'id', id)
-         if(!error) return
+   const handleRemoveRoutine = async (id: number) => {
+      const error = await remove("routine", 'id', id)
+      if(!error) return
    }
 
    useAuthListener()
@@ -69,7 +87,9 @@ const Page = ({ user_id, email }: any ) => {
             <Box className='relative h-full min-h-0 bg-gray-800 rounded-xl'>
                <Box className='md:p-4 h-full flex flex-col gap-2 overflow-auto scrollbar-hide pb-36 p-2'>
                   {isLoading?(
-                     <h1 className='md:text-3xl my-auto mx-auto text-white/50 text-xl'>Fetching...</h1>
+                  <Box className='flex h-full justify-center place-items-center'>
+                     <CircularProgress sx={{fontSize:'60'}}/>
+                  </Box>
                   ):(
                      <AnimatePresence>
                         {routineList?.map((list) => (
@@ -87,6 +107,9 @@ const Page = ({ user_id, email }: any ) => {
                         ))}
                      </AnimatePresence>
                   )}
+                  <Box ref={bottomRef} className='flex justify-center'>
+                     {isFetchingNextPage && <CircularProgress size={50} />}
+                  </Box>
                </Box>
                <button onClick={(e) => {handleOpenNewRoutine(e)}} className='md:w-[70%] md:bottom-[2rem] bottom-[1rem] absolute left-1/2 -translate-x-1/2 py-5 '>
                   <AddNewButton title='New Routine'/>
