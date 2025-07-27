@@ -14,7 +14,7 @@ interface check {
    ascending?: boolean
 }
 
-export function useFetchData <T extends {} | undefined> ({table, eq, eqTo, ascending = true}: check) {
+export function useFetchData <T extends object | undefined> ({table, eq, eqTo, ascending = true}: check) {
 
    const queryClient = useQueryClient()
    
