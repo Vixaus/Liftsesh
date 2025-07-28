@@ -68,7 +68,7 @@ const Page = ({ newUser, image, fetchedData, uEmail}: check) => {
       <NavBar/>
         <AnimatePresence>
           <motion.div  
-            className='md:ml-[75px]'
+            className='md:ml-[75px] select-none'
             key='page'
             initial={{ x: 0, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
@@ -82,8 +82,8 @@ const Page = ({ newUser, image, fetchedData, uEmail}: check) => {
                   <img className='z-10 size-full object-cover rounded-full' src={`${imageUrl}`} alt="pfp" />
                 </Box>
                 <Box className='md:flex-row md:gap-3 md:text-[2.5rem] text-white text-2xl flex flex-col gap-1'>
-                  <h1 className='font-semibold'>Welcome Back</h1>
-                  <h1 className='font-bold'>{username}</h1>
+                  <span className='font-semibold'>Welcome Back</span>
+                  <span className='font-bold'>{username}</span>
                 </Box>
             </Box>
 
@@ -118,10 +118,10 @@ const Page = ({ newUser, image, fetchedData, uEmail}: check) => {
               </Box>
 
               <Box className='relative bg-gray-800 col-span-1 row-span-4 rounded-xl'>
-                <h1 className={`${title}`}>Streak</h1>
+                <h2 className={`${title}`}>Streak</h2>
               </Box>
               <Box className='relative bg-gray-800 col-span-1 row-span-4 rounded-xl'>
-                  <h1 className={`${title}`}>Rank</h1>
+                  <h2 className={`${title}`}>Rank</h2>
               </Box>
             </Box>
           </motion.div >

@@ -153,7 +153,7 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
                     <button onClick={() => {setVisible(false)}}>
                         <ArrowBackIosIcon sx={{fontSize:28}}/>
                     </button>
-                    <h1 className='text-[1.5rem] font-bold'>{exerciseName}</h1>
+                    <h2 className='text-[1.5rem] font-bold'>{exerciseName}</h2>
                 </Box>
                 <Box className='md:justify-center flex gap-5 px-5'>
                     

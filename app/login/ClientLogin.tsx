@@ -147,8 +147,8 @@ const Page = ( { session }: any) => {
   
   if(isLoading){
    return (
-      <Box className='bg-gray-900 w-screen h-screen flex'>
-         <h1 className='md:text-[5rem] mx-auto my-auto text-[2rem] text-white/30 '>Loading...</h1>
+      <Box className='bg-gray-900 w-screen h-screen flex select-none'>
+         <span className='md:text-[5rem] mx-auto my-auto text-[2rem] text-white/30 '>Loading...</span>
       </Box>
    )
   }
@@ -156,13 +156,13 @@ const Page = ( { session }: any) => {
    return (
    <>
       <LandingNavBar/>
-      <Box className="md:h-[calc(100vh-70px)] grid place-items-center h-[calc(100vh-65px)] bg-gray-900">
+      <Box className="md:h-[calc(100vh-70px)] grid place-items-center h-[calc(100vh-65px)] bg-gray-900 select-none">
          <Box className='md:w-[600px] md:px-10 md:py-0 md:backdrop-blur-xl md:bg-gray-800/70 md:shadow-xl md:shadow-gray-800 md:border-2 md:border-gray-600
                         p-10 w-screen flex flex-col rounded-xl overflow-hidden text-white'>
             <Box className="my-10">
                <h1 className='md:mb-2 text-[2rem] md:text-[40px] font-semibold bg-customBlue'>{AuthCheck? "Sign Up":"Login"}</h1>
                <Box className="flex flex-row gap-3">
-                  <h2 className='md:text-[20px] flex flex-row'>{AuthCheck? "Already have an account?" : " Don't have an account?"}</h2>
+                  <span className='md:text-[20px] flex flex-row'>{AuthCheck? "Already have an account?" : " Don't have an account?"}</span>
                   <button className="md:text-[20px] underline hover:cursor-pointer transition duration-100 ease-in-out hover:text-white/80 active:text-white/70"
                      onClick={() => handleAuth()}
                   >
@@ -241,18 +241,34 @@ const Page = ( { session }: any) => {
                
             </Box>
 
-            <h1 className='md:text-[1.2rem] mx-auto m-2 text-white/80'>or</h1>
-            <button onClick={(e) => handleGoogleLogin(e)} className={` hover:bg-blue-700 active:bg-blue-800 flex w-full p-[0.6rem] bg-blue-600 rounded-lg mb-10 gap-3 
-                                 place-items-center justify-center transition duration-100 ease-in-out `}>
-               <GoogleIcon sx={{
-                  fontSize:{
-                     xs: '20px',
-                     md: '26px'
-                  }
-               }}/>
-               <h1 className='md:text-[1.2rem] text-white/90 font-semibold'> Sign in with Google </h1>
-            </button>
-
+            <span className='md:text-[1.2rem] mx-auto m-2 text-white/80'>or</span>
+               <Button 
+                  onClick={(e) => handleGoogleLogin(e)}
+                  variant="contained"
+                  type="submit"
+                  sx={{
+                     fontSize: {
+                     xs: '14px',
+                     md: '18px'
+                     },
+                     backgroundColor: grey[100],
+                     color: 'black',
+                     borderRadius: '0.5rem',
+                     px: '1rem',
+                     py: '0.4rem',
+                     ...hoverScaleMui(400, 500)
+                  }}
+               >
+                  <GoogleIcon sx={{
+                     fontSize:{
+                        xs: '20px',
+                        md: '26px'
+                     },
+                     marginRight: 1
+                  }}/>
+                  Sign in with Google
+            </Button>
+            <br />
          </Box>
       </Box>
       {loadPopup &&

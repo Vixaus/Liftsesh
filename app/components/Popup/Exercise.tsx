@@ -88,7 +88,7 @@ export default function Exercise({routine_id, vis, onClose}: check) {
                   <button onClick={() => {setVisible(false)}}>
                      <ArrowBackIosIcon sx={{fontSize:28}}/>
                   </button>
-                  <h1 className='text-[2rem] mb-2 font-bold mt-2'>Exercise</h1>
+                  <h2 className='text-[2rem] mb-2 font-bold mt-2'>Exercise</h2>
                </Box>
                <Box className='bg-transparent rounded-xl w-full h-full flex flex-col overflow-auto scrollbar-hide pb-28 px-2'>
                   {isLoading?(

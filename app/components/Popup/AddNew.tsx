@@ -132,7 +132,7 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
                            <button onClick={() => {setVisible(false)}}>
                               <ArrowBackIosIcon sx={{fontSize:28}}/>
                            </button>
-                           <h1 className='md:text-[2rem] text-2xl font-bold '>{title}</h1>
+                           <h2 className='md:text-[2rem] text-2xl font-bold '>{title}</h2>
                      </Box>
                      <Box component='form' onSubmit={(e) => {handleSubmit(e)}} className='md:gap-5 mt-10 gap-2 px-5 flex flex-col'>
                               {title === "Manage Exercise" || title === "Edit Exercise Name" ? (

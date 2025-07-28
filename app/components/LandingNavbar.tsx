@@ -10,6 +10,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Box } from '@mui/material'
 import MenuIcon from '@mui/icons-material/Menu';
 import { grey } from '@mui/material/colors';
+import Button from '@mui/material/Button'
+import { hoverScaleMui } from '../lib/hoverMui';
 
 const hoverText = ' hover:text-white/80 active:text-white/50'
 
@@ -24,16 +26,30 @@ const Page = () => {
 
   return (
     <>
-    <Box className='md:flex hidden'>
+    <Box className='md:flex hidden fixed z-50 select-none '>
       <Box className='bg-gray-900 w-screen h-[70px] flex text-white'>
         <Box className='w-full flex place-items-center gap-5 border-b-[1px] border-white/10'>
             <Link href='/' className='xl:ml-[100px] ml-[50px] text-2xl font-bold cursor-pointer hover:text-white/80'>
                <Image width={130} height={50} src="/images/logo.svg" alt="logo image" />
             </Link>
-          <Box component='ul' className='xl:mr-[100px] mr-[50px] flex-1 flex flex-row-reverse gap-5'>
+          <Box component='ul' className='xl:mr-[100px] mr-[50px] flex-1 flex flex-row-reverse gap-5 place-items-center'>
             <li>
-              <Link href='/login' className='bg-sky-400 py-[6px] px-[15px] rounded-md hover:bg-sky-400/80 active:bg-sky-400/70 transition duration-100 ease-in-out text-black font-medium'>
-                  Get Started
+              <Link href='/login'>
+                  <Button 
+                     variant="contained"
+                     type="submit"
+                     sx={{
+                        fontSize: '12px',
+                        width: '120px',
+                        backgroundColor: 'white',
+                        color: 'black',
+                        borderRadius: '0.5rem',
+                        py: '0.4rem',
+                        ...hoverScaleMui(400, 500)
+                     }}
+                     >
+                        Get Started
+                  </Button>
               </Link>
             </li>
             <li>
@@ -51,7 +67,7 @@ const Page = () => {
         </Box>
       </Box>
     </Box>
-    <Box className='max-md:flex hidden'>
+    <Box className='max-md:flex hidden select-none'>
       <Box className='relative bg-gray-900 w-screen h-[65px] flex text-white place-items-center border-b-[1px] border-white/10'>
          <Box className='ml-[20px] w-full flex place-items-center gap-5'>
             <Link href='' className='flex flex-1 text-xl font-bold'>

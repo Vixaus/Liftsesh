@@ -41,7 +41,7 @@ const NavBar = () => {
 
   return (
     <>
-    <Box className='md:flex hidden fixed min-h-full bg-gray-800 justify-end px-5 w-[75px]'>
+    <Box className='md:flex hidden fixed min-h-full bg-gray-800 justify-end px-5 w-[75px] select-none'>
       <Box className='relative top-3 right-1/2 translate-x-1/2 translate-y-3'>
         <Box component='ul' className='h-full flex flex-col mt-10 gap-8'>
           <li>
@@ -75,7 +75,7 @@ const NavBar = () => {
       </Box>
     </Box>
 
-    <Box className='max-md:flex hidden relative z-50 min-w-full bg-gray-800 justify-start h-[65px] gap-3 border-b-[1px] border-white/10'>
+    <Box className='max-md:flex hidden relative z-50 min-w-full bg-gray-800 justify-start h-[65px] gap-3 border-b-[1px] border-white/10 select-none'>
       <Link href='/home' className='ml-5 my-auto'>
         <Image width={110} height={70} src="/images/logo.svg" alt="logo image" />
       </Link>

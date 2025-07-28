@@ -85,7 +85,7 @@ const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0
     <>
         <Box onClick={handleManage} className='flex flex-col gap-10 border-b-2 border-white/25 py-2 place-items-center cursor-pointer'>
             <Box className='md:gap-4 w-full h-[70px] flex gap-2 place-items-center ml-7 mr-7 bg-black/10 p-5 rounded-lg'>
-                    <h1 className='text-lg truncate max-w-full overflow-hidden whitespace-nowrap'>{title}</h1>
+                    <h2 className='text-lg truncate max-w-full overflow-hidden whitespace-nowrap'>{title}</h2>
                 <Box className='md:gap-3 w-full flex flex-1 flex-row-reverse place-items-center gap-2'>
                     {page !== 0? (
                         <>
@@ -122,7 +122,7 @@ const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0
                         </>
                     ):(
                         <Box className='flex gap-2 text-white/70'>
-                            <h1 className='font-normal'>{time}</h1>
+                            <span className='font-normal'>{time}</span>
                         </Box>
                     )}
                 </Box>

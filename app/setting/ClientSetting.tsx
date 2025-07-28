@@ -133,7 +133,7 @@ useEffect(()=>{
       <AnimatePresence>
         <motion.div
           className='md:ml-[75px] h-[calc(100vh-130px)] px-7 py-2 text-white
-                      md:h-[calc(100vh-100px)]'
+                      md:h-[calc(100vh-100px)] select-none'
           key='page'
           initial={{ x: 0, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
@@ -161,9 +161,9 @@ useEffect(()=>{
                   />
                 </Box>
                 <Box className='md:ml-10 md:gap-3 flex flex-col ml-7 gap-2'>
-                  <h1 className='md:text-3xl text-2xl font-bold'>{oldUsername}</h1>
+                  <h2 className='md:text-3xl text-2xl font-bold'>{oldUsername}</h2>
                     <button onClick={() => setMoreDetail(!moreDetail)} className='flex gap-1'>
-                      <h1 className='md:text-lg text-md text-white/50'>See more detail</h1>
+                      <span className='md:text-lg text-md text-white/50'>See more detail</span>
                       <motion.div
                           className='z-20'
                           animate={{ rotate: moreDetail ? 0 : -90 }}
@@ -199,7 +199,7 @@ useEffect(()=>{
             <Setting toggle={setMeasureDD} toggleVar={MeasureDD} icon={MonitorWeightIcon} title='Units'>
               <Box className='flex flex-col gap-5 ml-8'>
                   <Box className='md:text-lg flex gap-10 place-items-center'>
-                    <h1>Weight Units</h1>
+                    <h4>Weight Units</h4>
                     <Select
                       value={unitWeight}
                       onChange={(e) => {setUnitWeight(e.target.value)}}
@@ -211,7 +211,7 @@ useEffect(()=>{
                     </Select>
                   </Box>
                 <Box className='md:text-lg flex gap-7 place-items-center'>
-                    <h1>Distance Units</h1>
+                    <h4>Distance Units</h4>
                     <Select
                       value={unitDistance}
                       onChange={(e) => {setUnitDistance(e.target.value)}}

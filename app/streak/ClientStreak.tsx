@@ -21,23 +21,21 @@ const Page = () => {
 
   return (
     <>
-    
-        <NavBar/>
-        <AnimatePresence>
-            <motion.div
-              className='md:ml-[75px] md:h-screen h-[calc(100vh-80px)] flex justify-center place-items-center text-white'
-              key='popup'
-              initial={{ x: 0, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              exit={{ x: 0, opacity: 0 }}
-              transition={{ duration: 0.5 }}
-            >
-            <Box className='flex justify-center place-items-center bg-gray-800 size-[90%] rounded-xl'>
-                <h1 className='text-[2rem] font-bold'>Coming Soon...</h1>
-            </Box>
-          </motion.div>
-        </AnimatePresence>
-      
+      <NavBar/>
+      <AnimatePresence>
+         <motion.div
+            className='md:ml-[75px] md:h-screen h-[calc(100vh-80px)] flex justify-center place-items-center text-white select-none'
+            key='popup'
+            initial={{ x: 0, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            exit={{ x: 0, opacity: 0 }}
+            transition={{ duration: 0.5 }}
+         >
+         <Box className='flex justify-center place-items-center bg-gray-800 size-[90%] rounded-xl'>
+               <p className='text-[2rem] font-bold'>Coming Soon...</p>
+         </Box>
+         </motion.div>
+      </AnimatePresence>
     </>
   )
 }

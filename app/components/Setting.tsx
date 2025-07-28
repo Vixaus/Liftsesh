@@ -23,7 +23,7 @@ const Setting = ({toggle, toggleVar, icon, title, children} : check) => {
     <button onClick={() => {toggle(!toggleVar)}} className={`d:h-[70px] bg-gray-900 w-full h-[60px] mt-5 flex place-items-center px-3 ${toggleVar? "rounded-t-xl" : "rounded-xl"}`}>
         <Box className='md:text-lg md:ml-8 flex place-items-center z-10 ml-3'>
             <Component/>
-            <h1 className='ml-2 font-semibold'>{title}</h1>
+            <h3 className='ml-2 font-semibold'>{title}</h3>
         </Box>
         <Box className='flex flex-1 flex-row-reverse'>
         <AnimatePresence>

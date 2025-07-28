@@ -38,10 +38,10 @@ const ExerciseHistory = ({ removeList,  upDateList, exercise_id, rep, weight, da
   return (
     <>
       {date? (
-        <h1 className='md:text-xl ml-1 mb-2'>{date}</h1>
+        <h4 className='md:text-xl ml-1 mb-2'>{date}</h4>
       ) : null}
       <Box className={`md:text-xl md:px-5 md:py-3 flex place-items-center bg-gray-700/50 rounded-t-lg py-2 px-3`}>
-          <h1>{time}</h1>
+          <span>{time}</span>
           <Box component='form' onSubmit={(e) => handleEdit(e)} className='md:gap-10 flex flex-1 flex-row-reverse place-items-center font-bold'>
               <Box className='flex gap-2'>
                 {openEdit? (
@@ -120,12 +120,12 @@ const ExerciseHistory = ({ removeList,  upDateList, exercise_id, rep, weight, da
             ):(
               <>
               <Box className='flex gap-1'>
-                <h1>{weight}</h1>
-                <h1 className='mr-3'>kg</h1>
+                <span>{weight}</span>
+                <span className='mr-3'>kg</span>
               </Box>
               <Box className='flex gap-1'>
-                <h1>{rep}</h1>
-                <h1 className='mr-2'>rep</h1>
+                <span>{rep}</span>
+                <span className='mr-2'>rep</span>
               </Box>
               </>
             )}

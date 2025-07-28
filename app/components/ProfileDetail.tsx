@@ -22,7 +22,7 @@ const ProfileDetail = ({editUsername, oldUsername, userEmail, joinDate, setNewUs
     <Box className='md:gap-6 flex flex-col gap-4'>
         <Box className='md:text-lg md:ml-8 ml-3'>
 
-            <h1 className='font-semibold'>Username:</h1>
+            <h2 className='font-semibold'>Username:</h2>
             
             <Box className='flex place-items-center gap-3'>
                 {editUsername? (
@@ -50,7 +50,7 @@ const ProfileDetail = ({editUsername, oldUsername, userEmail, joinDate, setNewUs
                 />
                 ):(
 
-                <h1 className='font-normal'>{oldUsername}</h1> 
+                <span className='font-normal'>{oldUsername}</span> 
                 )}
 
                 {editUsername ? (
@@ -78,16 +78,14 @@ const ProfileDetail = ({editUsername, oldUsername, userEmail, joinDate, setNewUs
         </Box>
             
         <Box className='md:ml-8 md:text-lg ml-3'>
-            <h1 className='font-semibold shrink-0'>Email:</h1>
-            <h1 className=''>
-                {userEmail}
-            </h1>
+            <h2 className='font-semibold shrink-0'>Email:</h2>
+            <span className=''> {userEmail} </span>
         </Box>
 
 
         <Box className='md:ml-8 md:text-lg ml-3 mb-5'>
-            <h1 className='font-semibold'>Join Date:</h1>
-            <h1 className='font-normal'>{joinDate}</h1>
+            <h2 className='font-semibold'>Join Date:</h2>
+            <span className='font-normal'>{joinDate}</span>
         </Box>
     </Box>
   )

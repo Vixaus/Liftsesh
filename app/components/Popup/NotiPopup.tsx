@@ -54,11 +54,11 @@ export default function NotiPopup({vis=false, message="progressing", type = "pro
  const handleMessageType = () => {
   switch (type) {
     case 'progress':
-      return <h1 className='md:text-2xl font-bold text-xl'>Checking Please Wait</h1>
+      return <h2 className='md:text-2xl font-bold text-xl'>Checking Please Wait</h2>
     case 'check' :
-      return <h1 className='md:text-2xl font-bold text-xl'>Successfully</h1>
+      return <h2 className='md:text-2xl font-bold text-xl'>Successfully</h2>
     case 'x' :
-      return <h1 className='md:text-2xl font-bold text-xl'>Failed</h1>
+      return <h2 className='md:text-2xl font-bold text-xl'>Failed</h2>
     default: return
   }
  }
@@ -87,7 +87,7 @@ export default function NotiPopup({vis=false, message="progressing", type = "pro
 
               <Box className='text-center'>
                   {handleMessageType()}
-                  <h1 className='md:m-5 md:text-xl'>{message}</h1>
+                  <p className='md:m-5 md:text-xl'>{message}</p>
               </Box>
 
               <Button 

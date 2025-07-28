@@ -23,7 +23,7 @@ const textHover = 'group-hover:scale-110 transition duration-100 ease-in-out'
 
 const NavBarIcon = ({Icon, TextIcon} : Template) => {
 
-    const ComponentIcon = Icon
+   const ComponentIcon = Icon
 
   return (
     <ThemeProvider theme={theme}>
@@ -42,7 +42,7 @@ const NavBarIcon = ({Icon, TextIcon} : Template) => {
           },
           }}
         />
-        <h1 className={`${textHover} text-white text-[12px]`}>{TextIcon}</h1>
+        <span className={`${textHover} text-white text-[12px]`}>{TextIcon}</span>
     </Box>
     </ThemeProvider>
   )
