@@ -38,7 +38,7 @@ const Page = () => {
                            Start Today
                      </Button>
                </Box>
-               <Image className='mt-10 ml-[100px]' width='500' height='100' src='/images/demo.svg' alt='demo'></Image>
+               <Image className='mt-[100px] ml-[100px]' width='500' height='100' src='/images/demo.svg' alt='demo'></Image>
             </Box>
 
             <Box className='flex flex-col bg-white'>
