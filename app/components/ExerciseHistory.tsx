@@ -7,7 +7,6 @@ import EditIcon from '@mui/icons-material/Edit';
 import TextField from '@mui/material/TextField';
 import CheckIcon from '@mui/icons-material/Check';
 // Lib
-import { hoverScale } from '../lib/hoverScale';
 import { muiTextArea } from '../lib/muiTextArea';
 
 
@@ -45,19 +44,16 @@ const ExerciseHistory = ({ removeList,  upDateList, exercise_id, rep, weight, da
           <Box component='form' onSubmit={(e) => handleEdit(e)} className='md:gap-10 flex flex-1 flex-row-reverse place-items-center font-bold'>
               <Box className='flex gap-2'>
                 {openEdit? (
-                  <button type='submit' className={`bg-green-500 size-[30px] rounded-lg flex place-items-center justify-center ${hoverScale}
-                      hover:scale-110`}>
+                  <button type='submit' className={`bg-green-500 size-[30px] rounded-lg flex place-items-center justify-center hover-scale-110`}>
                   <CheckIcon sx={{color:'white'}}/>
                 </button>
                 ):(
-                  <Box onClick={() => {setOpenEdit(true)}} className={`bg-yellow-500 size-[30px] rounded-lg flex place-items-center justify-center cursor-pointer ${hoverScale}
-                      hover:scale-110`}>
+                  <Box onClick={() => {setOpenEdit(true)}} className={`bg-yellow-500 size-[30px] rounded-lg flex place-items-center justify-center cursor-pointer hover-scale-110`}>
                   <EditIcon sx={{color:'white'}}/>
                 </Box>
                 )  
                 }
-                <Box onClick={() => removeList(exercise_id)} className={`bg-red-600 size-[30px] rounded-lg flex place-items-center justify-center cursor-pointer ${hoverScale}
-                        hover:scale-110`}>
+                <Box onClick={() => removeList(exercise_id)} className={`bg-red-600 size-[30px] rounded-lg flex place-items-center justify-center cursor-pointer hover-scale-110`}>
                   <CloseIcon sx={{color:'white'}}/>
                 </Box>
               </Box>

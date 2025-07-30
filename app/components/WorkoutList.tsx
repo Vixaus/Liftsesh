@@ -9,8 +9,6 @@ import { Box } from '@mui/material'
 import EditIcon from '@mui/icons-material/Edit';
 import CloseIcon from '@mui/icons-material/Close';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
-// Lib
-import { hoverScale } from '../lib/hoverScale';
 // Components
 import Exercise from './Popup/Exercise'
 import ManageExercise from './Popup/ManageExercise'
@@ -106,7 +104,7 @@ const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0
                                 handleRemove(remove_key);
                                 e.stopPropagation();
                             }}
-                            className={`bg-red-600 ${IconBg} ${hoverScale}`}>
+                            className={`bg-red-600 ${IconBg} hover-scale-110`}>
                             <CloseIcon sx={{color:'white'}}/>
                         </button>
 
@@ -114,7 +112,7 @@ const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0
                                 handleEdit();
                                 e.stopPropagation();
                             }} 
-                            className={`bg-yellow-500 ${IconBg} ${hoverScale}`}>
+                            className={`bg-yellow-500 ${IconBg} hover-scale-110`}>
 
                             <EditIcon sx={{color: 'white'}}/>
                         </button>

@@ -18,7 +18,7 @@ export const metadata = {
 
 export default function RootLayout({children}: {children: React.ReactNode}) {
   return (
-    <html lang="en" className={roboto.variable}>
+    <html lang="en" className={`${roboto.variable} scroll-smooth`}>
       <body>
          <Providers>
             {children}

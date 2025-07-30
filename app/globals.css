@@ -18,3 +18,15 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+.hover-scale-105 {
+   @apply hover:scale-105 duration-100 transition ease-in-out
+}
+
+.hover-scale-110 {
+   @apply hover:scale-110 transition duration-100 ease-in-out
+}
+
+.hover-white-text {
+   @apply hover:text-white/80 active:text-white/50
+}

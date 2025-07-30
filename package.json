@@ -25,6 +25,7 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-responsive": "^10.0.1",
+    "react-scroll": "^1.9.3",
     "tailwind-scrollbar-hide": "^2.0.0"
   },
   "devDependencies": {

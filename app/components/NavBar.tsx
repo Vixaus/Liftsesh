@@ -21,8 +21,6 @@ import HomeIcon from '@mui/icons-material/Home';
 // Component
 import NavBarIcon from './NavBarIcon';
 
-const hoverText = ' hover:text-white/80 active:text-white/50' 
-
 const NavBar = () => {
 
     const router = useRouter()
@@ -75,9 +73,9 @@ const NavBar = () => {
       </Box>
     </Box>
 
-    <Box className='max-md:flex hidden relative z-50 min-w-full bg-gray-800 justify-start h-[65px] gap-3 border-b-[1px] border-white/10 select-none'>
+    <Box className='max-md:flex hidden relative z-50 min-w-full bg-gray-800 justify-start h-14 gap-3 border-b-[1px] border-white/10 select-none'>
       <Link href='/home' className='ml-5 my-auto'>
-        <Image width={110} height={70} src="/images/logo.svg" alt="logo image" />
+        <Image width={100} height={65} src="/images/logo.svg" alt="logo image" />
       </Link>
       <button onClick={handleMenu} className='flex flex-1 flex-row-reverse place-items-center mr-10'>
         <NavBarIcon Icon={MenuIcon}/>
@@ -85,7 +83,7 @@ const NavBar = () => {
       <AnimatePresence>
         {menu && (
           <motion.div 
-            className='absolute w-screen top-[65px] bg-gray-800 text-white'
+            className='absolute w-screen top-[54px] bg-gray-800 text-white'
             layout
             key='navbar'
             initial={{ y: 0, opacity: 0 }}
@@ -96,19 +94,19 @@ const NavBar = () => {
 
             <Box component='ul' className={`flex flex-col`}>
               <li className='p-3 border-t-[1px] border-b-[1px] border-white/20'>
-                <Link href='/home' className={`text-left ${hoverText}`}>Home</Link>
+                <Link href='/home' className='text-left hover-white-text'>Home</Link>
               </li>
               <li className='p-3 border-b-[1px] border-white/20'>
-                <Link href='/routine' className={`text-left ${hoverText}`}>Routine</Link>
+                <Link href='/routine' className='text-left hover-white-text'>Routine</Link>
               </li>
               <li className='p-3 border-b-[1px] border-white/20'>
-                <Link href='/streak' className={`text-left ${hoverText}`}>Streak</Link>
+                <Link href='/streak' className='text-left hover-white-text'>Streak</Link>
               </li>
               <li className='p-3 border-b-[1px] border-white/20'>
-                <Link href='/setting' className={`text-left ${hoverText}`}>Setting</Link>
+                <Link href='/setting' className='text-left hover-white-text'>Setting</Link>
               </li>
               <li className='p-3 border-b-[1px] border-white/20'>
-                <button onClick={(e) => signOut(e)} className={`text-left ${hoverText}`}>Sign Out</button>
+                <button onClick={(e) => signOut(e)} className='text-left hover-white-text'>Sign Out</button>
               </li>
             </Box>
 

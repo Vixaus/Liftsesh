@@ -1,18 +1,18 @@
-'use server'
-import React from 'react'
-import { createClient } from '@/supabase/server'
+'use client'
+import React, { useEffect } from 'react'
 
-const page = async () => {
+const page = () => {
 
-  const supabase = createClient()
+   useEffect(() => {
+      document.documentElement.style.scrollBehavior = 'smooth';
+   }, []);
 
-  const { data } = await (await supabase).from('routine').select('*')
 
-  console.log(data)
-
-  
   return (
-    <div>page1</div>
+   <>
+      <a href="#test">click me</a>
+      <p id='test' className='mt-[2000px]'>wdwd</p>
+   </>
   )
 }
 
