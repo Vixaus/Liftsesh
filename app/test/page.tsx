@@ -1,12 +1,7 @@
 'use client'
-import React, { useEffect } from 'react'
+import React from 'react'
 
-const page = () => {
-
-   useEffect(() => {
-      document.documentElement.style.scrollBehavior = 'smooth';
-   }, []);
-
+const Page = () => {
 
   return (
    <>
@@ -16,4 +11,4 @@ const page = () => {
   )
 }
 
-export default page
+export default Page
