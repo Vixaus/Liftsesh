@@ -5,7 +5,6 @@ import TextField from '@mui/material/TextField';
 import CheckIcon from '@mui/icons-material/Check';
 // Lib
 import { muiTextArea } from '../lib/muiTextArea';
-import { hoverScale } from '../lib/hoverScale';
 
 interface check {
     editUsername: boolean
@@ -54,8 +53,7 @@ const ProfileDetail = ({editUsername, oldUsername, userEmail, joinDate, setNewUs
                 )}
 
                 {editUsername ? (
-                    <button onClick={handleEditUser} className={`md:size-[30px] bg-green-500 size-[26px] rounded-lg flex place-items-center justify-center ${hoverScale}
-                        hover:scale-110`}>
+                    <button onClick={handleEditUser} className={`md:size-[30px] bg-green-500 size-[26px] rounded-lg flex place-items-center justify-center hover-scale-110`}>
                     <CheckIcon sx={{
                     color:'white',
                     fontSize:{
@@ -65,7 +63,7 @@ const ProfileDetail = ({editUsername, oldUsername, userEmail, joinDate, setNewUs
                     }}/>
                 </button>
                 ):(
-                <button onClick={() => setEditUsername(true)} className={`md:size-[30px] bg-yellow-500 size-[26px] rounded-lg flex place-items-center justify-center ${hoverScale}`}>
+                <button onClick={() => setEditUsername(true)} className={`md:size-[30px] bg-yellow-500 size-[26px] rounded-lg flex place-items-center justify-center hover-scale-110`}>
                     <EditDocumentIcon sx={{
                         fontSize:{
                         xs: 20,
