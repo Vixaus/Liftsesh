@@ -5,7 +5,7 @@ import React, { FormEvent, useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 // Mui
 import Button from '@mui/material/Button'
-import Box from '@mui/material/Box'
+import { Box, CircularProgress } from '@mui/material'
 import { TextField, InputAdornment } from '@mui/material';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
@@ -134,10 +134,10 @@ const Page = ( { session }: any) => {
 
    useEffect(() => {
       const fetchSession = async () => {
-         if(await session?.user && fetchSes){
+         if(session?.user && fetchSes){
             router.push('/home')
          }
-         else if(await !session?.user){
+         else if(!session?.user){
             setIsLoading(false)
          }
       }
@@ -147,8 +147,8 @@ const Page = ( { session }: any) => {
   
   if(isLoading){
    return (
-      <Box className='bg-gray-900 w-screen h-screen flex select-none'>
-         <span className='md:text-[5rem] mx-auto my-auto text-[2rem] text-white/30 '>Loading...</span>
+      <Box className='bg-gray-900 w-screen h-screen flex select-none place-items-center justify-center'>
+         <CircularProgress/>
       </Box>
    )
   }
@@ -156,8 +156,8 @@ const Page = ( { session }: any) => {
    return (
    <>
       <LandingNavBar/>
-      <Box component='nav' className="md:h-screen grid place-items-center h-screen bg-gray-900 select-none">
-         <Box className='md:w-[600px] md:mt-16 md:px-10 md:py-0 md:backdrop-blur-xl md:bg-gray-800/70 md:shadow-xl md:shadow-gray-800 md:border-2 md:border-gray-600
+      <Box className="flex flex-col justify-center place-items-center bg-gray-900 select-none h-screen">
+         <Box className='md:w-[600px] md:h-[650px] md:mt-16 md:px-10 md:py-0 md:backdrop-blur-xl md:bg-gray-800/70 md:shadow-xl md:shadow-gray-800 md:border-2 md:border-gray-600
                         p-10 w-screen flex flex-col rounded-xl overflow-hidden text-white'>
             <Box className="my-10">
                <h1 className='md:mb-2 text-[2rem] md:text-[40px] font-semibold bg-customBlue'>{AuthCheck? "Sign Up":"Login"}</h1>

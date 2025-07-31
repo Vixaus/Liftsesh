@@ -21,6 +21,7 @@ import { useAuthListener } from '../lib/hooks/useAuthListener';
 // Api
 import upload from '../api/action/upload'
 import upsert from '../api/action/upsert'
+import Image from 'next/image';
 
 const muiSelectSetting = {
   color: 'white',
@@ -60,8 +61,8 @@ const Page = ({ uId, uEmail, oldUser, newUser, joinD, image }: check) => {
   const [unitWeight, setUnitWeight] = useState<string>("Kilograms")
   const [unitDistance, setUnitDistance] = useState<string>("Kilograms")
   const [editUsername, setEditUsername] = useState<boolean>(false)
-  const [oldUsername, setOldUsername] = useState<string>(oldUser || uEmail.split("@")[0])
-  const [newUsername, setNewUsername] = useState<string>(newUser || uEmail.split("@")[0])
+  const [oldUsername, setOldUsername] = useState<string>((oldUser === '-' ? uEmail.split("@")[0] : oldUser))
+  const [newUsername, setNewUsername] = useState<string>((newUser === '-' ? uEmail.split("@")[0] : newUser))
   const [imageUrl, setImageUrl] = useState<string>(image)
   const [moreDetail, setMoreDetail] = useState<boolean>(false)
   const userId = uId
@@ -93,7 +94,6 @@ const Page = ({ uId, uEmail, oldUser, newUser, joinD, image }: check) => {
 const handleEditUser = async () => {
 
    if (oldUsername == newUsername) {setEditUsername(false); return}
-   console.log("running")
 
     const errorUpsert = await upsert('user_profile', {username: newUsername, email: userEmail, user_id: userId, image_url: imageUrl}, 'email')
       if(errorUpsert){
@@ -143,11 +143,13 @@ useEffect(()=>{
           <h1 className='md:text-[2rem] text-[1.6rem] font-bold mb-2'>Setting</h1>
           <Box className='h-full w-full bg-gray-800 rounded-xl p-3 overflow-auto scrollbar-hide'>
             <Box className={`md:h-[200px] md:justify-start flex place-items-center justify-center bg-gray-900 h-[150px] w-full ${moreDetail? "rounded-t-xl" : "rounded-xl"}`}>
-                <Box className='md:size-[140px] md:ml-[50px] relative size-[90px] rounded-[50%] bg-transparent border-2'>
-                  <img className='z-10 size-full object-cover rounded-full' src={`${imageUrl}`} alt="pfp" />
+
+                <Box className='md:ml-[50px] relative'>
+                  <Image priority width='150' height='500' className='md:size-[150px] md:border-4 size-[100px] border-2 border-gray-700 rounded-[50%] z-10 object-cover' src={`${imageUrl}`} alt="pfp" />
                   <Box component='label' htmlFor='uploadPfp' className='md:right-2 absolute bottom-0 right-0 bg-yellow-500 rounded-[50%] p-[2px] z-20 cursor-pointer'>
                     <EditIcon/>
                   </Box>
+
                   <Box 
                     component='input'
                     id='uploadPfp'

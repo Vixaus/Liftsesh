@@ -1,6 +1,8 @@
 'use client'
 // React
 import { useEffect, useState } from 'react'
+// Next
+import Image from 'next/image';
 // Framer Motion
 import { AnimatePresence, motion } from 'framer-motion'
 // Date-fns
@@ -36,7 +38,7 @@ interface check{
 
 const Page = ({ newUser, image, fetchedData, uEmail}: check) => {
 
-  const username = newUser || uEmail.split("@")[0]
+  const username = (newUser === '-' ? uEmail.split("@")[0] : newUser)
   const imageUrl = image
   const [routineList, setRoutineList] = useState<checkRoutine[]>([])
 
@@ -78,9 +80,9 @@ const Page = ({ newUser, image, fetchedData, uEmail}: check) => {
 
             <Box className='flex place-items-center gap-5 pt-10 px-5 pb-[75px]
                             md:pt-[50px] md:px-[50px] md:pb-[75px] md:gap-10'>
-                <Box className='md:size-[150px] size-[100px] rounded-[50%] bg-transparent border-2 border-white'>
-                  <img className='z-10 size-full object-cover rounded-full' src={`${imageUrl}`} alt="pfp" />
-                </Box>
+
+               <Image priority width='150' height='500' className='md:size-[150px] md:border-4 size-[100px] border-2 border-gray-700 rounded-[50%] z-10 object-cover' src={`${imageUrl}`} alt="pfp" />
+                
                 <Box className='md:flex-row md:gap-3 md:text-[2.5rem] text-white text-2xl flex flex-col gap-1'>
                   <span className='font-semibold'>Welcome Back</span>
                   <span className='font-bold'>{username}</span>

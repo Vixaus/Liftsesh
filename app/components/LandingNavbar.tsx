@@ -13,7 +13,12 @@ import { grey } from '@mui/material/colors';
 import Button from '@mui/material/Button'
 import { hoverScaleMui } from '../lib/hoverMui';
 
-const Page = ( { isScrolling }: {isScrolling?: boolean}) => {
+interface check{
+   isScrolling?: boolean
+   home?: boolean
+}
+
+const Page = ( { isScrolling, home }: check) => {
 
   const [menu, setMenu] = useState<boolean>(false)
 
@@ -24,48 +29,50 @@ const Page = ( { isScrolling }: {isScrolling?: boolean}) => {
 
   return (
     <>
-      <Box component='nav' className={`lg:block hidden fixed top-0 left-0 right-0 z-50 p-5 transition-all duration-300 ${isScrolling? '2xl:px-72 lg:px-40' : 'px-32'}`} >
+      <Box component='nav' className={`lg:block hidden fixed top-0 left-0 right-0 z-50 p-5 transition-all duration-300 ${isScrolling? '2xl:px-96 lg:px-40' : '2xl:px-32 lg:px-10'}`} >
          <Box className={`h-16 flex text-white rounded-xl backdrop-blur-sm ${isScrolling? 'bg-slate-900/80 shadow-gray-800/80 shadow-sm' : 'bg-transparent'}`}>
          <Box className={`w-full flex place-items-center`}>
                <Link href='/' className=' ml-[50px] text-2xl font-bold cursor-pointer hover:text-white/80'>
-                  <Image width={120} height={50} src="/images/logo.svg" alt="logo image" />
+                  <Image width={120} height={500} src="/images/logo.svg" alt="logo image" />
                </Link>
-               <Box component='ul' className='mr-[50px] flex-1 flex flex-row-reverse gap-5 place-items-center'>
-                  <li>
-                     <Link href='/login'>
-                           <Button 
-                              variant="contained"
-                              type="submit"
-                              sx={{
-                                 fontSize: '12px',
-                                 width: '120px',
-                                 backgroundColor: 'white',
-                                 color: 'black',
-                                 borderRadius: '0.5rem',
-                                 py: '0.4rem',
-                                 ...hoverScaleMui(400, 500)
-                              }}
-                              >
-                                 Get Started
-                           </Button>
-                     </Link>
+               {home && (
+                  <Box component='ul' className='mr-[50px] flex-1 flex flex-row-reverse gap-5 place-items-center'>
+                     <li>
+                        <Link href='/login'>
+                              <Button 
+                                 variant="contained"
+                                 type="submit"
+                                 sx={{
+                                    fontSize: '12px',
+                                    width: '120px',
+                                    backgroundColor: 'white',
+                                    color: 'black',
+                                    borderRadius: '0.5rem',
+                                    py: '0.4rem',
+                                    ...hoverScaleMui(400, 500)
+                                 }}
+                                 >
+                                    Get Started
+                              </Button>
+                        </Link>
+                        </li>
+                     <li>
+                        <Link href='#tutorial' className='bg-transparent py-[6px] px-[15px] rounded-lg hover:bg-white/5 active:bg-white/10 transition duration-100 ease-in-out text-white font-medium'>
+                              Tutorial
+                        </Link>
                      </li>
-                   <li>
-                     <Link href='#tutorial' className='bg-transparent py-[6px] px-[15px] rounded-lg hover:bg-white/5 active:bg-white/10 transition duration-100 ease-in-out text-white font-medium'>
-                           Tutorial
-                     </Link>
-                  </li>
-                  <li>
-                     <a href='#features' className='bg-transparent py-[6px] px-[15px] rounded-lg hover:bg-white/5 active:bg-white/10 transition duration-100 ease-in-out text-white font-medium'>
-                           Features
-                     </a>
-                  </li>
-                  <li>
-                     <a href='#home' className='bg-transparent py-[6px] px-[15px] rounded-lg hover:bg-white/5 active:bg-white/10 transition duration-100 ease-in-out text-white font-medium'>
-                           Home
-                     </a>
-                  </li>
-               </Box>
+                     <li>
+                        <a href='#features' className='bg-transparent py-[6px] px-[15px] rounded-lg hover:bg-white/5 active:bg-white/10 transition duration-100 ease-in-out text-white font-medium'>
+                              Features
+                        </a>
+                     </li>
+                     <li>
+                        <a href='#home' className='bg-transparent py-[6px] px-[15px] rounded-lg hover:bg-white/5 active:bg-white/10 transition duration-100 ease-in-out text-white font-medium'>
+                              Home
+                        </a>
+                     </li>
+                  </Box>
+               )}
             </Box>
          </Box>
       </Box>
@@ -75,10 +82,11 @@ const Page = ( { isScrolling }: {isScrolling?: boolean}) => {
             ${isScrolling? 'shadow-gray-800/80 shadow-sm' : ''} ${menu? 'rounded-b-none' : ''}`}>
             <Box className='mx-[20px] w-full flex place-items-center gap-5'>
                <Link href='' className='flex flex-1 text-xl font-bold'>
-               <Image width={100} height={65} src="/images/logo.svg" alt="logo image" />
+               <Image width={100} height={500} src="/images/logo.svg" alt="logo image" />
                </Link>
-               <button onClick={(e) => handleMenu(e)} className='flex flex-1 flex-row-reverse w-full'>
-               <MenuIcon sx={{
+               {home && (
+                  <button onClick={(e) => handleMenu(e)} className='flex flex-1 flex-row-reverse w-full'>
+                  <MenuIcon sx={{
                      fontSize: 28,
                      '&:hover, .group:hover &, &:focus, .group:focus': {
                         color: grey[300],
@@ -88,6 +96,7 @@ const Page = ( { isScrolling }: {isScrolling?: boolean}) => {
                      },
                   }}/>
                </button>
+               )}
             </Box>
                <AnimatePresence>
                {menu && (
