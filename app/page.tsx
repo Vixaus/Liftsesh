@@ -152,7 +152,7 @@ const Page = () => {
                   </Box>
                </Box>
 
-               <Box component='footer' className='max-lg:gap-10 lg:flex-row lg:px-20 flex flex-col justify-between px-10 py-12 select-none'>
+               <Box component='footer' className='max-lg:gap-10 lg:flex-row lg:px-20 flex flex-col justify-between px-10 py-12 select-none bg-zinc-900'>
                   <Box className='flex flex-col gap-5'>
                      <Image width={110} height={50} src="/images/logo.svg" alt="logo image" className='cursor-pointer'/>
                      <p className='text-white/60'>Track your strength. Achieve your best. <br /> The free workout tracker for everyone.</p>
