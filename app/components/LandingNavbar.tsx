@@ -81,8 +81,8 @@ const Page = ( { isScrolling, home }: check) => {
          <Box className={`relative bg-slate-900/90 backdrop-blur-sm h-14 flex text-white place-items-center rounded-lg 
             ${isScrolling? 'shadow-gray-800/80 shadow-sm' : ''} ${menu? 'rounded-b-none' : ''}`}>
             <Box className='mx-[20px] w-full flex place-items-center gap-5'>
-               <Link href='' className='flex flex-1 text-xl font-bold'>
-               <Image width={100} height={500} src="/images/logo.svg" alt="logo image" />
+               <Link href='/' className='flex flex-1 text-xl font-bold'>
+                  <Image width={100} height={500} src="/images/logo.svg" alt="logo image" />
                </Link>
                {home && (
                   <button onClick={(e) => handleMenu(e)} className='flex flex-1 flex-row-reverse w-full'>
