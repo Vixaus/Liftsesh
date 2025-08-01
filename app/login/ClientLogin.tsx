@@ -245,7 +245,7 @@ const Page = ( { session }: any) => {
                            borderRadius: '0.5rem',
                            px: '1rem',
                            py: '0.4rem',
-                           ...hoverMui(grey[300], grey[400])
+                           ...hoverMui(grey[400], grey[500])
                         }}
                         >
                            {AuthCheck?"Sign Up":"Sign In"}

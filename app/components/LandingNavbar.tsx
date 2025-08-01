@@ -49,7 +49,7 @@ const Page = ( { isScrolling, home }: check) => {
                                     color: 'black',
                                     borderRadius: '0.5rem',
                                     py: '0.4rem',
-                                    ...hoverMui(400, 500)
+                                    ...hoverMui(grey[400], grey[500])
                                  }}
                                  >
                                     Get Started
@@ -89,7 +89,7 @@ const Page = ( { isScrolling, home }: check) => {
                   <MenuIcon sx={{
                      fontSize: 28,
                      '&:hover, .group:hover &, &:focus, .group:focus': {
-                        color: grey[300],
+                        color: grey[400],
                      },
                      '&:active, .group:active &, &:focus': {
                         color: grey[500]

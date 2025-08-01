@@ -14,7 +14,7 @@ import VisibilityIcon from '@mui/icons-material/Visibility';
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
 // Lib
 import { muiTextArea } from "@/app/lib/muiTextArea";
-import { hoverScaleMui } from "@/app/lib/hoverMui";
+import { hoverMui } from "@/app/lib/hoverMui";
 // Component
 import NotiPopup from "@/app/components/Popup/NotiPopup";
 
@@ -198,7 +198,7 @@ const PasswordReset = () => {
                            borderRadius: '0.5rem',
                            px: '1rem',
                            py: '0.4rem',
-                           ...hoverScaleMui(400, 500)
+                           ...hoverMui(grey[400], grey[500])
                         }}
                         >
                            Submit
