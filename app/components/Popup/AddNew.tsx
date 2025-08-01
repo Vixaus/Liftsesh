@@ -64,7 +64,7 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
       }
    }
 
-   const FetchData = async () => {
+   const fetchData = async () => {
       try{
          const response = await fetch(`https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/dist/exercises.json`)
 
@@ -111,7 +111,7 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
    }
 
    useEffect(() => {
-      FetchData()
+      fetchData()
    },[])
 
    return(

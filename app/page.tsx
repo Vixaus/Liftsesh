@@ -21,24 +21,6 @@ const Page = () => {
 
    const [isScrolling, setIsScrolling] = useState<boolean>(false)
 
-   
-   const container = {
-      hidden: { opacity: 0 },
-         show: {
-         opacity: 1,
-         transition: {
-            // กำหนด staggerChildren
-            staggerChildren: 0.12,    // หน่วงลูกแต่ละตัวห่างกัน 0.12 วินาที
-            delayChildren: 0.2       // หน่วงก่อนเริ่ม animate ลูกอันแรก 0.2 วินาที (optional)
-         }
-      }
-   };
-
-   const child = {
-      hidden: { opacity: 0, y: 50 },
-      show: { opacity: 1, y: 0 }
-   };
-
    useEffect(() => {
    
    const handleScroll = () => {
