@@ -115,9 +115,9 @@ export default function Exercise({routine_id, vis, onClose}: check) {
                      {isFetchingNextPage && <CircularProgress size={50} />}
                   </Box>
                </Box>
-               <button onClick={(e) => {handleOpenNewExercise(e)}} className='md:w-[70%] absolute bottom-0 left-1/2 -translate-x-1/2 py-5'>
-                  <AddNewButton title='New Exercise'/>
-               </button>
+                <Box className='absolute bottom-[1rem] md:bottom-[2rem] left-1/2 -translate-x-1/2 w-[80%] py-5'>
+                  <AddNewButton handleClick={handleOpenNewExercise} title='New Exercise'/>
+               </Box>
             </motion.div>
          </Box>
       )}

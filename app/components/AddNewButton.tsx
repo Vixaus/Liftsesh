@@ -5,14 +5,16 @@ import { grey } from "@mui/material/colors";
 // Lib
 import { hoverMui } from "../lib/hoverMui";
 
-interface title{
-    title?: string
+interface check{
+   title?: string
+   handleClick: (e: any) => void
 }
 
-export const AddNewButton = ({title='Add New'}: title) => {
+export const AddNewButton = ({title='Add New', handleClick}: check) => {
     return(
         <>
          <Button
+               onClick={(e) => handleClick(e)}
                variant="contained"
                type="submit"
                sx={{
@@ -20,8 +22,8 @@ export const AddNewButton = ({title='Add New'}: title) => {
                      xs: '12px',
                      md: '18px'
                   },
-                  width: '80%',
-                  backgroundColor: grey[50],
+                  width: '100%',
+                  backgroundColor: grey[100],
                   color: 'black',
                   borderRadius: '0.5rem',
                   px: '1rem',
@@ -30,7 +32,7 @@ export const AddNewButton = ({title='Add New'}: title) => {
                }}
             >
                <Box className='flex place-items-center justify-center'>
-                  <AddIcon/>
+                  {title==='Reset Password'? null : (<AddIcon/>)}
                   <span className='ml-2 font-bold whitespace-nowrap'>{title}</span>
                </Box>
             </Button>

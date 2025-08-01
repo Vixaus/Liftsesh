@@ -109,6 +109,11 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
 
    }
 
+   const handleOpenNewRecord = async (e: any) => {
+      e.preventDefault()
+      setVisAddNew(true)
+   }
+
    
    const recordList = useMemo(() => {
       if (isLoading || !FetchedList || FetchedList.length === 0) {
@@ -157,9 +162,9 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
                 </Box>
                 <Box className='md:justify-center flex gap-5 px-5'>
                     
-                    <button className='md:w-[50%] absolute bottom-0 left-1/2 -translate-x-1/2 py-5' onClick={() => setVisAddNew(true)}>
-                        <AddNewButton title='Record New Exercise'/>
-                    </button>
+                    <Box className='md:w-[50%] w-[60%] absolute bottom-2 left-1/2 -translate-x-1/2 py-5'>
+                        <AddNewButton handleClick={handleOpenNewRecord} title='Record New Exercise'/>
+                    </Box>
                 </Box>               
                 <Box className='bg-transparent rounded-xl w-full h-full flex flex-col overflow-auto scrollbar-hide pb-24 px-6 py-2'>
                     <Box className='flex flex-col h-full w-full overflow-auto scrollbar-hide gap-3'>

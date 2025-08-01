@@ -129,182 +129,182 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
                      transition={{ duration: 0.25 }}
                   >
                      <Box className='md:my-7 gap-3 text-xl mb-7 mt-5 ml-5 flex place-items-center'>
-                           <button onClick={() => {setVisible(false)}}>
-                              <ArrowBackIosIcon sx={{fontSize:28}}/>
-                           </button>
-                           <h2 className='md:text-[2rem] text-2xl font-bold '>{title}</h2>
+                        <button onClick={() => {setVisible(false)}}>
+                           <ArrowBackIosIcon sx={{fontSize:28}}/>
+                        </button>
+                        <h2 className='md:text-[2rem] text-2xl font-bold '>{title}</h2>
                      </Box>
                      <Box component='form' onSubmit={(e) => {handleSubmit(e)}} className='md:gap-5 mt-10 gap-2 px-5 flex flex-col'>
-                              {title === "Manage Exercise" || title === "Edit Exercise Name" ? (
-                                       <>
-                                          <Box component='label' htmlFor='exerciseName' className='md:text-[1.5rem] md:mb-1 ml-1 text-lg'>{section}</Box>
-                                          <Autocomplete
-                                             options={filteredList}
-                                             getOptionLabel={(option) =>  option.name}
-                                             onChange={(e, value) => setSelectedExercise(value?.name || "")}
-                                             ListboxProps={{
-                                                   onScroll: handleScroll,
-                                                   style: { maxHeight: 210, overflow: 'auto' }
-                                             }}
-                                             renderOption={(props, option, { index }) => (
-                                             <li {...props} key={`${option.id}-${index}`}>
-                                                   {option.name}
-                                             </li>
-                                             )}
-                                             renderInput={(params) => (
-                                             <TextField 
-                                                {...params}
-                                                variant="outlined"
-                                                placeholder='Select An Exercise'
-                                                onChange={(e) => setSearchQuery(e.target.value)}
-                                                sx={{
-                                                   color: 'white',
-                                                '& .MuiOutlinedInput-root': {
-                                                      color: 'white',
-                                                      '& .MuiOutlinedInput-notchedOutline': {
-                                                            borderColor: 'white',
-                                                      },
-                                                      '&:hover .MuiOutlinedInput-notchedOutline': {
-                                                            borderColor: 'white',
-                                                      },
-                                                      '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-                                                            borderColor: 'white',
-                                                      },
-                                                   },
-                                                   '& .MuiAutocomplete-endAdornment svg': {
-                                                      color: 'white'
-                                                   }
-                                                }}
-                                             />
-                                          )}
-                                          />
-                                       </>
-                              ): title == 'Configure Routine' || title === "Edit Routine Name" ? (
-                                 <>
-                                    <Box component='label' htmlFor='exerciseName' className='md:text-[1.5rem] md:mb-1 ml-1 text-xl'>{section}</Box>
+                        {title === "Manage Exercise" || title === "Edit Exercise Name" ? (
+                           <>
+                              <Box component='label' htmlFor='exerciseName' className='md:text-[1.5rem] md:mb-1 ml-1 text-lg'>{section}</Box>
+                              <Autocomplete
+                                 options={filteredList}
+                                 getOptionLabel={(option) =>  option.name}
+                                 onChange={(e, value) => setSelectedExercise(value?.name || "")}
+                                 ListboxProps={{
+                                       onScroll: handleScroll,
+                                       style: { maxHeight: 210, overflow: 'auto' }
+                                 }}
+                                 renderOption={(props, option, { index }) => (
+                                 <li {...props} key={`${option.id}-${index}`}>
+                                       {option.name}
+                                 </li>
+                                 )}
+                                 renderInput={(params) => (
+                                 <TextField 
+                                    {...params}
+                                    variant="outlined"
+                                    placeholder='Select An Exercise'
+                                    onChange={(e) => setSearchQuery(e.target.value)}
+                                    sx={{
+                                       color: 'white',
+                                    '& .MuiOutlinedInput-root': {
+                                          color: 'white',
+                                          '& .MuiOutlinedInput-notchedOutline': {
+                                                borderColor: 'white',
+                                          },
+                                          '&:hover .MuiOutlinedInput-notchedOutline': {
+                                                borderColor: 'white',
+                                          },
+                                          '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+                                                borderColor: 'white',
+                                          },
+                                       },
+                                       '& .MuiAutocomplete-endAdornment svg': {
+                                          color: 'white'
+                                       }
+                                    }}
+                                 />
+                              )}
+                              />
+                           </>
+                        ): title == 'Configure Routine' || title === "Edit Routine Name" ? (
+                           <>
+                              <Box component='label' htmlFor='exerciseName' className='md:text-[1.5rem] md:mb-1 ml-1 text-xl'>{section}</Box>
+                              <TextField
+                                 id='exerciseName'
+                                 placeholder={placeholder}
+                                 onChange={(e) => setRoutineName(e.target.value)}
+                                 slotProps={{
+                                 htmlInput:{
+                                    type:'text'}
+                                 }}
+                                 sx={{
+                                    '& input': {
+                                          padding: {
+                                             xs: "12px",
+                                             md: "16px"
+                                          }
+                                    },
+                                    ...muiTextArea
+                                 }}
+                              />
+                           </>
+                        ): title == 'Reset Password' ? (
+                           <>
+                              <Box component='label' htmlFor='exerciseName' className='md:text-[1.5rem] md:mb-1 ml-1 text-xl'>{section}</Box>
+                              <TextField
+                                 error={validatedEmail? false : true}
+                                 helperText={validatedEmail? null : "Please enter a valid email address"}
+                                 id='exerciseName'
+                                 placeholder={placeholder}
+                                 onChange={(e) => emailValidation(e)}
+                                 slotProps={{
+                                 htmlInput:{
+                                    type:'text'}
+                                 }}
+                                 sx={{
+                                    '& input': {
+                                          padding: {
+                                             xs: "12px",
+                                             md: "16px"
+                                          }
+                                    },
+                                    ...muiTextArea
+                                 }}
+                              />
+                           </>
+                        ):(
+                           <>
+                              <Box className='flex gap-2'>
+                                 <Box className='flex flex-col gap-1'>
+                                    <Box component='label' htmlFor='rep' className='md:text-xl ml-1 text-md'>Enter Rep</Box>
                                     <TextField
-                                       id='exerciseName'
-                                       placeholder={placeholder}
-                                       onChange={(e) => setRoutineName(e.target.value)}
+                                       onChange={(e) => {setEnterRep(Number(e.target.value))}}
+                                       id='rep'
+                                       placeholder='0'
                                        slotProps={{
-                                       htmlInput:{
-                                          type:'text'}
+                                             htmlInput:{
+                                                type:'number',
+                                                step: "any",
+                                                min: 0,
+                                                max: 9999
+                                             }
                                        }}
                                        sx={{
-                                          '& input': {
-                                                padding: {
-                                                   xs: "12px",
-                                                   md: "16px"
-                                                }
-                                          },
-                                          ...muiTextArea
-                                       }}
-                                    />
-                                 </>
-                              ): title == 'Reset Password' ? (
-                                 <>
-                                    <Box component='label' htmlFor='exerciseName' className='md:text-[1.5rem] md:mb-1 ml-1 text-xl'>{section}</Box>
-                                    <TextField
-                                       error={validatedEmail? false : true}
-                                       helperText={validatedEmail? null : "Please enter a valid email address"}
-                                       id='exerciseName'
-                                       placeholder={placeholder}
-                                       onChange={(e) => emailValidation(e)}
-                                       slotProps={{
-                                       htmlInput:{
-                                          type:'text'}
-                                       }}
-                                       sx={{
-                                          '& input': {
-                                                padding: {
-                                                   xs: "12px",
-                                                   md: "16px"
-                                                }
-                                          },
-                                          ...muiTextArea
-                                       }}
-                                    />
-                                 </>
-                              ):(
-                                 <>
-                                    <Box className='flex gap-2'>
-                                       <Box className='flex flex-col gap-1'>
-                                          <Box component='label' htmlFor='rep' className='md:text-xl ml-1 text-md'>Enter Rep</Box>
-                                          <TextField
-                                             onChange={(e) => {setEnterRep(Number(e.target.value))}}
-                                             id='rep'
-                                             placeholder='0'
-                                             slotProps={{
-                                                   htmlInput:{
-                                                      type:'number',
-                                                      step: "any",
-                                                      min: 0,
-                                                      max: 9999
-                                                   }
-                                             }}
-                                             sx={{
-                                                   '& input': {
-                                                      padding: {
-                                                         xs: "8px",
-                                                         md: "16px"
-                                                      }
-                                                   },
-                                                   ...muiTextArea
-                                             }}
-                                          />
-                                       </Box>
-                                       <Box className='flex flex-col gap-1'>
-                                          <Box component='label' htmlFor='weight' className='md:text-xl ml-1 text-md'>Enter Weight (kg)</Box>
-                                          <TextField
-                                             onChange={(e) => {setEnterWeight(Number(e.target.value))}}
-                                             id='weight'
-                                             placeholder='0'
-                                             slotProps={{
-                                                   htmlInput:{
-                                                      type:'number',
-                                                      step: "any",
-                                                      min: 0,
-                                                      max: 9999
-                                                   }
-                                             }}
-                                             sx={{
-                                                   '& input': {
-                                                      padding: {
-                                                         xs: "8px",
-                                                         md: "16px"
-                                                      }
-                                                   },
-                                                   ...muiTextArea
-                                             }}
-                                          />
-                                       </Box>
-                                 </Box>
-                                 <Box className='flex flex-col mt-1'>
-                                       <Box component='label' htmlFor='weight' className='md:text-xl ml-1 text-md mb-1'>Note</Box>
-                                       <TextField
-                                          id='note'
-                                          placeholder='Add your record note?'
-                                          onChange={(e) => setNote(e.target.value)}
-                                          slotProps={{
-                                          htmlInput:{
-                                             type:'text'}
-                                          }}
-                                          sx={{
                                              '& input': {
-                                                   padding: {
-                                                      xs: "8px",
-                                                      md: "16px"
-                                                   }
+                                                padding: {
+                                                   xs: "8px",
+                                                   md: "16px"
+                                                }
                                              },
                                              ...muiTextArea
-                                          }}
-                                       />
+                                       }}
+                                    />
                                  </Box>
-                                 </>
-                              )}
-                              <button type='submit' className={` ${title == 'Set New Record' ? 'my-[40px] md:my-[50px]' : 'my-[100px] md:my-[140px]'}`}>
-                                 <AddNewButton title='Confirm'/>
-                              </button>
+                                 <Box className='flex flex-col gap-1'>
+                                    <Box component='label' htmlFor='weight' className='md:text-xl ml-1 text-md'>Enter Weight (kg)</Box>
+                                    <TextField
+                                       onChange={(e) => {setEnterWeight(Number(e.target.value))}}
+                                       id='weight'
+                                       placeholder='0'
+                                       slotProps={{
+                                             htmlInput:{
+                                                type:'number',
+                                                step: "any",
+                                                min: 0,
+                                                max: 9999
+                                             }
+                                       }}
+                                       sx={{
+                                             '& input': {
+                                                padding: {
+                                                   xs: "8px",
+                                                   md: "16px"
+                                                }
+                                             },
+                                             ...muiTextArea
+                                       }}
+                                    />
+                                 </Box>
+                           </Box>
+                           <Box className='flex flex-col mt-1'>
+                                 <Box component='label' htmlFor='weight' className='md:text-xl ml-1 text-md mb-1'>Note</Box>
+                                 <TextField
+                                    id='note'
+                                    placeholder='Add your record note?'
+                                    onChange={(e) => setNote(e.target.value)}
+                                    slotProps={{
+                                    htmlInput:{
+                                       type:'text'}
+                                    }}
+                                    sx={{
+                                       '& input': {
+                                             padding: {
+                                                xs: "8px",
+                                                md: "16px"
+                                             }
+                                       },
+                                       ...muiTextArea
+                                    }}
+                                 />
+                           </Box>
+                           </>
+                        )}
+                        <Box className={` ${title == 'Set New Record' ? 'my-[40px] md:my-[50px]' : 'my-[100px] md:my-[140px]'}`}>
+                           <AddNewButton handleClick={handleSubmit} title={title}/>
+                        </Box>
                      </Box>
                   </motion.div>
                </Box>
