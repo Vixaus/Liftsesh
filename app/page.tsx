@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 // Mui
 import { Box } from '@mui/material'
+import { lightBlue } from '@mui/material/colors';
 import Button from '@mui/material/Button'
 import EmojiEventsOutlinedIcon from '@mui/icons-material/EmojiEventsOutlined';
 import QueryBuilderOutlinedIcon from '@mui/icons-material/QueryBuilderOutlined';
@@ -14,11 +15,29 @@ import { AnimatePresence, motion } from 'framer-motion';
 // Components
 import LandingNavbar from './components/LandingNavbar'
 // Lib
-import { hoverScaleMui } from './lib/hoverMui'
+import { hoverMui } from './lib/hoverMui'
 
 const Page = () => {
 
    const [isScrolling, setIsScrolling] = useState<boolean>(false)
+
+   
+   const container = {
+      hidden: { opacity: 0 },
+         show: {
+         opacity: 1,
+         transition: {
+            // กำหนด staggerChildren
+            staggerChildren: 0.12,    // หน่วงลูกแต่ละตัวห่างกัน 0.12 วินาที
+            delayChildren: 0.2       // หน่วงก่อนเริ่ม animate ลูกอันแรก 0.2 วินาที (optional)
+         }
+      }
+   };
+
+   const child = {
+      hidden: { opacity: 0, y: 50 },
+      show: { opacity: 1, y: 0 }
+   };
 
    useEffect(() => {
    
@@ -39,13 +58,14 @@ const Page = () => {
     <LandingNavbar isScrolling={isScrolling} home={true}/>
       <Box className='w-full min-h-screen bg-gray-900'>
          <AnimatePresence>
-            <motion.div
+            <motion.section
                layout
-               key='demo'
+               key='page'
                initial={{ y: -100, opacity: 0 }}
                animate={{ y: 0, opacity: 1 }}
-               exit={{ y: -100, opacity: 0 }}
+               exit={{ y: 0, opacity: 0 }}
                transition={{ duration: 0.5 }}
+               className='will-change-transform'
             >
                <Box id='home' className='lg:flex-row flex lg:pt-10 flex-col justify-center place-items-center pt-28 px-10 bg-gradient-to-b from-gray-900 to-gray-700 overflow-y-auto scroll-smooth'>
                   <Box className='flex flex-col'>
@@ -61,18 +81,20 @@ const Page = () => {
                               xs: '280px',
                               lg: '300px'
                            },
-                           backgroundColor: 'white',
-                           color: 'black',
+                           backgroundColor: lightBlue[700],
+                           color: 'white',
                            borderRadius: '0.5rem',
                            px: '1rem',
                            py: '0.4rem',
-                           ...hoverScaleMui(400, 500)
+                           ...hoverMui(lightBlue[800], lightBlue[900])
                         }}
                         >
                            Start Today
                      </Button>
                   </Box>
-                  <Image priority className='2xl:ml-[150px] lg:ml-2 lg:mt-[190px] mt-[100px]' width='500' height='100' src='/images/demo.svg' alt='demo'></Image>
+
+                  <Image priority className='2xl:ml-[150px] lg:ml-2 lg:mt-[190px] mt-[100px] will-change-transform' width='500' height='100' src='/images/demo.svg' alt='demo'></Image>
+                 
                </Box>
 
                <Box id='features' className='max-lg:place-items-center flex flex-col bg-gradient-to-b from-gray-700 to-gray-900 '>
@@ -172,7 +194,7 @@ const Page = () => {
                   </Box>
                </Box>
 
-            </motion.div>
+            </motion.section>
          </AnimatePresence>
       </Box>
    </>

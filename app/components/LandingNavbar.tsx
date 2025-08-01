@@ -11,7 +11,7 @@ import { Box } from '@mui/material'
 import MenuIcon from '@mui/icons-material/Menu';
 import { grey } from '@mui/material/colors';
 import Button from '@mui/material/Button'
-import { hoverScaleMui } from '../lib/hoverMui';
+import { hoverMui } from '../lib/hoverMui';
 
 interface check{
    isScrolling?: boolean
@@ -49,7 +49,7 @@ const Page = ( { isScrolling, home }: check) => {
                                     color: 'black',
                                     borderRadius: '0.5rem',
                                     py: '0.4rem',
-                                    ...hoverScaleMui(400, 500)
+                                    ...hoverMui(400, 500)
                                  }}
                                  >
                                     Get Started
