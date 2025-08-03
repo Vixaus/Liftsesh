@@ -124,7 +124,7 @@ export default function Exercise({routine_id, vis, onClose}: check) {
    </AnimatePresence>
    {openAddNew && (
       <AddNew onClose={() => {setOpenAddNew(false)}} handleAddNew={handleNewExercise} vis={openAddNew} 
-         title='Manage Exercise' buttonTitle='New Exercise' section='Exercise Name' placeholder='Enter An Exercise'
+         title='Manage Exercise' buttonTitle='Confirm' section='Exercise Name' placeholder='Enter An Exercise'
       />
    )}
   </>

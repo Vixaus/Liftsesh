@@ -120,7 +120,7 @@ const Page = ({ user_id, email }: any ) => {
          
          {openAddNew && (
             <AddNew onClose={() => {setOpenAddNew(false)}} handleAddNew={handleAddNew} vis={openAddNew} 
-            title='Add New Routine' buttonTitle='New Routine' section='Routine Name' placeholder='Enter A Routine Name'/>
+            title='Add New Routine' buttonTitle='Confirm' section='Routine Name' placeholder='Enter A Routine Name'/>
          )}
       </userIdContext.Provider>
    )
