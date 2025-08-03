@@ -132,11 +132,11 @@ const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0
         ): page === 2 && visPage2 ? (
             <ManageExercise exerciseName={title} exercise_id={exercise_id} vis={visPage2} onClose={() => setPage2(false)} />
         ): page === 1 && visAddNew1 ? (
-            <AddNew vis={visAddNew1} title="Edit Routine Name" section="Routine Name" placeholder="New Routine Name" 
+            <AddNew vis={visAddNew1} title="Edit Routine Name" buttonTitle='Change' section="Routine Name" placeholder="New Routine Name" 
                     onClose={() => setvisAddNew1(false)} handleAddNew={handleEditRoutine}
             />
         ): page === 2 && visAddNew2 ? (
-            <AddNew vis={visAddNew2} title="Edit Exercise Name" section="Exercise Name" placeholder="New Exercise Name" 
+            <AddNew vis={visAddNew2} title="Edit Exercise Name" section="Exercise Name" buttonTitle='Change' placeholder="New Exercise Name" 
                     onClose={() => setvisAddNew2(false)} handleAddNew={handleEditExercise}
             />
         ):(

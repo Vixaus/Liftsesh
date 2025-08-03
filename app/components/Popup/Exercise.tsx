@@ -116,7 +116,7 @@ export default function Exercise({routine_id, vis, onClose}: check) {
                   </Box>
                </Box>
                 <Box className='absolute bottom-[1rem] md:bottom-[2rem] left-1/2 -translate-x-1/2 w-[80%] py-5'>
-                  <AddNewButton handleClick={handleOpenNewExercise} title='New Exercise'/>
+                  <AddNewButton handleClick={handleOpenNewExercise} buttonTitle='New Exercise'/>
                </Box>
             </motion.div>
          </Box>
@@ -124,7 +124,7 @@ export default function Exercise({routine_id, vis, onClose}: check) {
    </AnimatePresence>
    {openAddNew && (
       <AddNew onClose={() => {setOpenAddNew(false)}} handleAddNew={handleNewExercise} vis={openAddNew} 
-         title='Manage Exercise' section='Exercise Name' placeholder='Enter An Exercise'
+         title='Manage Exercise' buttonTitle='New Exercise' section='Exercise Name' placeholder='Enter An Exercise'
       />
    )}
   </>

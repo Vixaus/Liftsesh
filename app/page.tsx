@@ -22,17 +22,16 @@ const Page = () => {
    const [isScrolling, setIsScrolling] = useState<boolean>(false)
 
    useEffect(() => {
-   
-   const handleScroll = () => {
-      setIsScrolling(window.scrollY > 0)
-   }
+      const handleScroll = () => {
+         setIsScrolling(window.scrollY > 0)
+      }
 
-   window.addEventListener("scroll", handleScroll)
-   handleScroll()
+      window.addEventListener("scroll", handleScroll)
+      handleScroll()
 
-   return () => {
-      window.removeEventListener("scroll", handleScroll)
-   }
+      return () => {
+         window.removeEventListener("scroll", handleScroll)
+      }
    }, [])
 
   return (

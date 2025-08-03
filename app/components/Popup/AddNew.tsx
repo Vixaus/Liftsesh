@@ -17,6 +17,7 @@ interface check{
    handleNewRecord?: (rep: number, weight: number, note: string) => void
    vis: boolean
    title: string
+   buttonTitle?: string
    section?: string
    placeholder?: string
 }
@@ -26,7 +27,7 @@ interface fetchAPI {
    id: string
 }
 
-export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecord = () => {}, vis, title, section, placeholder}:check){
+export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecord = () => {}, vis, title, buttonTitle, section, placeholder}:check){
 
 
    const [routineName, setRoutineName] = useState<string>("")
@@ -179,7 +180,7 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
                               )}
                               />
                            </>
-                        ): title == 'Configure Routine' || title === "Edit Routine Name" ? (
+                        ): title == 'Add New Routine' || title === "Edit Routine Name" ? (
                            <>
                               <Box component='label' htmlFor='exerciseName' className='md:text-[1.5rem] md:mb-1 ml-1 text-xl'>{section}</Box>
                               <TextField
@@ -303,7 +304,7 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
                            </>
                         )}
                         <Box className={` ${title == 'Set New Record' ? 'my-[40px] md:my-[50px]' : 'my-[100px] md:my-[140px]'}`}>
-                           <AddNewButton handleClick={handleSubmit} title={title}/>
+                           <AddNewButton handleClick={handleSubmit} buttonTitle={buttonTitle}/>
                         </Box>
                      </Box>
                   </motion.div>

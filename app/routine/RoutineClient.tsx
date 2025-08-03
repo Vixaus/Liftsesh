@@ -112,7 +112,7 @@ const Page = ({ user_id, email }: any ) => {
                   </Box>
                </Box>
                <Box className='absolute bottom-[1rem] md:bottom-[2rem] left-1/2 -translate-x-1/2 w-[80%] py-5'>
-                  <AddNewButton handleClick={handleOpenNewRoutine} title='New Routine'/>
+                  <AddNewButton handleClick={handleOpenNewRoutine} buttonTitle='New Routine'/>
                </Box>
             </Box>
             </motion.div>
@@ -120,7 +120,7 @@ const Page = ({ user_id, email }: any ) => {
          
          {openAddNew && (
             <AddNew onClose={() => {setOpenAddNew(false)}} handleAddNew={handleAddNew} vis={openAddNew} 
-            title='Configure Routine' section='Routine Name' placeholder='Enter A Routine Name'/>
+            title='Add New Routine' buttonTitle='New Routine' section='Routine Name' placeholder='Enter A Routine Name'/>
          )}
       </userIdContext.Provider>
    )

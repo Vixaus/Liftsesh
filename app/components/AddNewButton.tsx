@@ -6,11 +6,11 @@ import { grey } from "@mui/material/colors";
 import { hoverMui } from "../lib/hoverMui";
 
 interface check{
-   title?: string
+   buttonTitle?: string
    handleClick: (e: any) => void
 }
 
-export const AddNewButton = ({title='Add New', handleClick}: check) => {
+export const AddNewButton = ({ buttonTitle='Add New', handleClick }: check) => {
     return(
         <>
          <Button
@@ -32,8 +32,8 @@ export const AddNewButton = ({title='Add New', handleClick}: check) => {
                }}
             >
                <Box className='flex place-items-center justify-center'>
-                  {title==='Reset Password'? null : (<AddIcon/>)}
-                  <span className='ml-2 font-bold whitespace-nowrap'>{title}</span>
+                  {buttonTitle==='Reset Password'? null : (<AddIcon/>)}
+                  <span className='ml-2 font-bold whitespace-nowrap'>{buttonTitle}</span>
                </Box>
             </Button>
         </>
