@@ -9,6 +9,7 @@ import { Box } from '@mui/material'
 import EditIcon from '@mui/icons-material/Edit';
 import CloseIcon from '@mui/icons-material/Close';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import TrendingUpIcon from '@mui/icons-material/TrendingUp';
 // Components
 import Exercise from './Popup/Exercise'
 import ManageExercise from './Popup/ManageExercise'
@@ -29,8 +30,8 @@ const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0
 
    const [visPage1, setPage1] = useState<boolean>(false)
    const [visPage2, setPage2] = useState<boolean>(false)
-   const [visAddNew1, setvisAddNew1] = useState<boolean>(false)
-   const [visAddNew2, setvisAddNew2] = useState<boolean>(false)
+   const [visAddNew1, setVisAddNew1] = useState<boolean>(false)
+   const [visAddNew2, setVisAddNew2] = useState<boolean>(false)
 
    const handleManage = () => {
    if (page === 1) {
@@ -43,9 +44,9 @@ const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0
 
    const handleEdit = () => {
    if (page === 1) {
-      setvisAddNew1(true);
+      setVisAddNew1(true);
    } else {
-      setvisAddNew2(true);
+      setVisAddNew2(true);
    }
    }
 
@@ -83,7 +84,7 @@ const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0
     <>
         <Box onClick={handleManage} className='flex flex-col gap-10 border-b-2 border-white/25 py-2 place-items-center cursor-pointer'>
             <Box className='md:gap-4 w-full h-[70px] flex gap-2 place-items-center ml-7 mr-7 bg-black/10 p-5 rounded-lg'>
-                    <h2 className='text-lg truncate max-w-full overflow-hidden whitespace-nowrap'>{title}</h2>
+                    <h2 className='text-lg truncate max-w-full'>{title}</h2>
                 <Box className='md:gap-3 w-full flex flex-1 flex-row-reverse place-items-center gap-2'>
                     {page !== 0? (
                         <>
@@ -112,10 +113,23 @@ const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0
                                 handleEdit();
                                 e.stopPropagation();
                             }} 
-                            className={`bg-yellow-500 ${IconBg} hover-scale-110`}>
+                            className={`bg-green-500 ${IconBg} hover-scale-110`}>
 
                             <EditIcon sx={{color: 'white'}}/>
                         </button>
+
+                        {page === 2? (
+                           <button onClick={(e) => {
+                              
+                              e.stopPropagation();
+                           }} 
+                              className={`bg-yellow-500 ${IconBg} hover-scale-110`}>
+
+                              <TrendingUpIcon sx={{color: 'white'}}/>
+                           </button>
+                        ):(
+                           null
+                        )}
 
                         </>
                     ):(
@@ -133,11 +147,11 @@ const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0
             <ManageExercise exerciseName={title} exercise_id={exercise_id} vis={visPage2} onClose={() => setPage2(false)} />
         ): page === 1 && visAddNew1 ? (
             <AddNew vis={visAddNew1} title="Edit Routine Name" buttonTitle='Change' section="Routine Name" placeholder="New Routine Name" 
-                    onClose={() => setvisAddNew1(false)} handleAddNew={handleEditRoutine}
+                    onClose={() => setVisAddNew1(false)} handleAddNew={handleEditRoutine}
             />
         ): page === 2 && visAddNew2 ? (
             <AddNew vis={visAddNew2} title="Edit Exercise Name" section="Exercise Name" buttonTitle='Change' placeholder="New Exercise Name" 
-                    onClose={() => setvisAddNew2(false)} handleAddNew={handleEditExercise}
+                    onClose={() => setVisAddNew2(false)} handleAddNew={handleEditExercise}
             />
         ):(
             null

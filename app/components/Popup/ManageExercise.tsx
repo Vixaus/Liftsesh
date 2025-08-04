@@ -147,7 +147,7 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
             <motion.div
                 layout
                 onClick={(e) => {e.stopPropagation()}}
-                className="md:h-[80%] relative bg-gray-800 rounded-xl w-[90%] h-[80%] flex flex-col shadow-md shadow-gray-700"
+                className="md:h-[80%] relative bg-gray-800 rounded-xl w-[90%] h-[85%] flex flex-col shadow-md shadow-gray-700"
                 key='manage'
                 initial={{ y: 0, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
