@@ -1,0 +1,208 @@
+'use client'
+// React
+import { useEffect, useRef, useState, useMemo } from 'react';
+// Supabase
+import { supabase } from '@/src/supabase/client';
+// Mui
+import { Box, CircularProgress } from '@mui/material'
+import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
+// Framer Motion
+import { motion, AnimatePresence, useInView } from 'framer-motion'
+// Date-fns
+import { format } from 'date-fns';
+// Component
+import { AddNewButton } from '../AddNewButton'
+import ExerciseHistory from '../ExerciseHistory'
+import AddNew from './AddNew';
+// Hook
+import { useFetchData } from '@/src/app/hooks/useFetchData';
+// Lib
+import { Timestamp } from 'next/dist/server/lib/cache-handlers/types';
+// API
+import insert from '@/src/app/action/insert';
+import remove from '@/src/app/action/remove'
+// Context 
+import { useUIDContext } from '@/src/app/routine/RoutineClient';
+
+interface check {
+    exerciseName: string
+    exercise_id: number
+    vis: boolean
+    onClose: () => void
+}
+
+interface checkRecordList {
+    id: number
+    created_at: any
+    date: string
+    rep: number
+    weight: number
+    note: string
+    time: string
+}
+
+export default function ManageExercise({exerciseName, exercise_id, vis, onClose}: check) {
+
+   const [visAddNew, setVisAddNew] = useState<boolean>(false)
+   const [visible, setVisible] = useState<boolean>(vis)
+   const user_id = useUIDContext()
+
+   // Fetch Data With Inifinite Scroll
+   const { data: FetchedList, 
+      isLoading, 
+      fetchNextPage, 
+      hasNextPage, 
+      isFetchingNextPage,
+   } = useFetchData<checkRecordList>({table: 'exercise_log', eqTo: 'exercise_id', eq: exercise_id, ascending: false})
+
+   const bottomRef = useRef<HTMLDivElement | null>(null)
+   const inView = useInView(bottomRef, { margin: '0px', amount: 0.5 })
+
+   useEffect(() => {
+      if (inView && hasNextPage && !isFetchingNextPage) {
+         fetchNextPage()
+      }
+   }, [inView, hasNextPage, isFetchingNextPage, fetchNextPage])
+
+   const convertTimeFormat = (time: Timestamp) => {
+      const converted =  format(time, "HH:mm")
+      return(converted)
+   }
+
+   const convertDate = (time: Timestamp) => {
+      const converted =  format(time, 'd MMMM yyyy')
+      return(converted)
+   }
+
+   const handleNewLogs = async (rep: number, weight: number, note: string) => {
+
+      if (!rep && !weight) return
+
+      const error = await insert("exercise_log", {exercise_id, user_id, rep, weight, note})
+      if(!error) return
+      console.log(error)
+   }
+
+   const handleRemove = async (id: number) => {
+      const error = await remove("exercise_log", 'id', id)
+      if(!error) return
+      console.log(error)
+   }
+
+   const handleUpdate = async (id: number, rep: number, weight: number, note: string) => {
+
+      const checkRep = recordList.some((e) => e.rep == rep)
+      const checkWeight = recordList.some((e) => e.weight == weight)
+      const checkNote = recordList.some((e) => e.note == note)
+   
+      if(checkRep && checkWeight && checkNote) return
+      const { error } = await supabase
+         .from("exercise_log")
+         .update({rep, weight, note})
+         .eq("id" , id)
+         .single()
+
+      if (error){
+         console.log(error)
+         return
+      }
+
+   }
+
+   const handleOpenNewRecord = async (e: any) => {
+      e.preventDefault()
+      setVisAddNew(true)
+   }
+
+   
+   const recordList = useMemo(() => {
+      if (isLoading || !FetchedList || FetchedList.length === 0) {
+         return []
+      }
+
+      const converted = FetchedList.map(raw => ({
+         ...raw,
+         created_at: raw.created_at ? convertDate(raw.created_at) : 'Invalid Date',
+         time: raw.created_at ? convertTimeFormat(raw.created_at) : '00:00'
+      }))
+
+      const seen = new Set<string>()
+
+      return converted.map(raw => {
+         if (seen.has(raw.created_at)) {
+            return { ...raw, date: "" }
+         } else {
+            seen.add(raw.created_at)
+            return { ...raw, date: raw.created_at }
+         }
+      })
+
+   }, [FetchedList, isLoading])
+
+  return (
+    <>
+    <AnimatePresence onExitComplete={onClose}>
+    {visible && (
+        <Box onClick={() => {setVisible(false)}} className='fixed inset-0 z-50 h-screen flex place-items-center justify-center text-white bg-transparent'>
+            <motion.div
+                layout
+                onClick={(e) => {e.stopPropagation()}}
+                className="md:h-[90%] relative bg-gray-800 rounded-xl w-[90%] h-[85%] flex flex-col shadow-md shadow-gray-700"
+                key='manage'
+                initial={{ y: 0, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ y: 0, opacity: 0 }}
+                transition={{ duration: 0.2 }}
+            >
+                <Box className='flex gap-3 mt-9 m-5 place-items-center'>
+                    <button onClick={() => {setVisible(false)}}>
+                        <ArrowBackIosIcon sx={{fontSize:28}}/>
+                    </button>
+                    <h2 className='text-[1.5rem] font-bold'>{exerciseName}</h2>
+                </Box>
+                <Box className='md:justify-center flex gap-5 px-5'>
+                    
+                    <Box className='md:w-[50%] w-[60%] absolute bottom-2 left-1/2 -translate-x-1/2 py-5'>
+                        <AddNewButton handleClick={handleOpenNewRecord} buttonTitle='New Exercise'/>
+                    </Box>
+                </Box>               
+                <Box className='bg-transparent rounded-xl w-full h-full flex flex-col overflow-auto scrollbar-hide pb-24 px-6 py-2'>
+                    <Box className='flex flex-col h-full w-full overflow-auto scrollbar-hide gap-3'>
+                        {isLoading?(
+                           <Box className='flex h-full justify-center place-items-center'>
+                              <CircularProgress sx={{fontSize:'60'}}/>
+                           </Box>
+                        ):(
+                           <AnimatePresence>
+                              {recordList.map((list) => (
+                                 <motion.div
+                                    layout
+                                    key={list.id}
+                                    initial={{ opacity: 0, y: 10 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: 10 }}
+                                    transition={{ duration: 0.25 }}
+                                 >
+                                    <ExerciseHistory removeList={handleRemove} upDateList={handleUpdate} key={list.id} exercise_id={list.id} rep={list.rep} weight={list.weight} 
+                                                      date={list.date} time={list.time} note={list.note}/>
+                                 </motion.div>
+                              ))}
+                           </AnimatePresence>
+                        )}
+                        <Box ref={bottomRef} className='flex justify-center'>
+                           {isFetchingNextPage && <CircularProgress size={50} />}
+                        </Box>
+                    </Box>
+                </Box>
+            </motion.div>
+        </Box>
+    )}
+   </AnimatePresence>
+
+    {visAddNew && (
+        <AddNew vis={visAddNew} title="Set New Record" buttonTitle='Confirm' onClose={() => setVisAddNew(false)} handleNewRecord={handleNewLogs}
+        />
+    )}
+    </>
+  )
+}
