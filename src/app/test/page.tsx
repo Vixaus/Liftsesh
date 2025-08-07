@@ -5,8 +5,7 @@ const Page = () => {
 
   return (
    <>
-      <a href="#test">click me</a>
-      <p id='test' className='mt-[2000px]'>wdwd</p>
+      <p id='test' className='mt-[2000px]'>sasdsad</p>
    </>
   )
 }
