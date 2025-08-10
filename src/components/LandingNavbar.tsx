@@ -67,8 +67,8 @@ const Page = ( { isScrolling, home }: check) => {
                         </a>
                      </li>
                      <li>
-                        <a href='#home' className='bg-transparent py-[6px] px-[15px] rounded-lg hover:bg-white/5 active:bg-white/10 transition duration-100 ease-in-out text-white font-medium'>
-                              Home
+                        <a href='#about' className='bg-transparent py-[6px] px-[15px] rounded-lg hover:bg-white/5 active:bg-white/10 transition duration-100 ease-in-out text-white font-medium'>
+                              About
                         </a>
                      </li>
                   </Box>
@@ -111,7 +111,7 @@ const Page = ( { isScrolling, home }: check) => {
                   >
                      <Box component='ul' className='flex flex-col'>
                      <li className='p-3 border-t-[1px] border-b-[1px] border-white/20 bg-gray-900/90'>
-                        <a href='#home' className='hover-white-text  bg-gray-900/90'>Home</a>
+                        <a href='#about' className='hover-white-text  bg-gray-900/90'>About</a>
                      </li>
                      <li className='p-3 border-b-[1px] border-white/20  bg-gray-900/90'>
                         <a href='#features' className='hover-white-text'>Features</a>

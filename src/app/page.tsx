@@ -48,7 +48,7 @@ const Page = () => {
                exit={{ y: 0, opacity: 0 }}
                transition={{ duration: 0.5 }}
             >
-               <Box id='home' className='lg:flex-row flex lg:pt-10 flex-col justify-center place-items-center pt-28 px-10 bg-gradient-to-b from-gray-900 to-gray-700 overflow-y-auto scroll-smooth'>
+               <Box id='about' className='lg:flex-row flex lg:pt-10 flex-col justify-center place-items-center pt-28 px-10 bg-gradient-to-b from-gray-900 to-gray-700 overflow-y-auto scroll-smooth'>
                   <Box className='flex flex-col'>
                      <h1 className='lg:text-[60px] text-[45px] text-white font-semibold'>Record your workout <br /> seamlessy</h1>
                      <p className='lg:text-[24px] text-[18px] text-white/80  mb-5'>The best free workout tracking web application, <br /> 
