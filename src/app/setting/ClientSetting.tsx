@@ -8,12 +8,12 @@ import { AnimatePresence, motion } from 'framer-motion'
 // Mui
 import { Box } from '@mui/material'
 import EditIcon from '@mui/icons-material/Edit';
-import MonitorWeightIcon from '@mui/icons-material/MonitorWeight';
+// import MonitorWeightIcon from '@mui/icons-material/MonitorWeight';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
-import { Select } from '@mui/material';
-import { MenuItem } from '@mui/material';
-// Component
-import Setting from '../../components/Setting'
+// import { Select } from '@mui/material';
+// import { MenuItem } from '@mui/material';
+// // Component
+// import Setting from '../../components/Setting'
 import NavBar from '../../components/NavBar';
 import ProfileDetail from '../../components/ProfileDetail';
 // Hooks
@@ -23,28 +23,28 @@ import upload from '../action/upload'
 import upsert from '../action/upsert'
 import Image from 'next/image';
 
-const muiSelectSetting = {
-  color: 'white',
-  width: 150,
-  '& .MuiSelect-select': {
-    padding: {
-        xs: "8px",
-        md: "10px"
-    }
-  },
-  '& .MuiOutlinedInput-notchedOutline': {
-    borderColor: 'white',
-  },
-  '&:hover .MuiOutlinedInput-notchedOutline': {
-    borderColor: 'white', 
-  },
-  '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-    borderColor: 'white', 
-  },
-  '& .MuiSvgIcon-root': {
-    color: 'white',
-  },
-}
+// const muiSelectSetting = {
+//   color: 'white',
+//   width: 150,
+//   '& .MuiSelect-select': {
+//     padding: {
+//         xs: "8px",
+//         md: "10px"
+//     }
+//   },
+//   '& .MuiOutlinedInput-notchedOutline': {
+//     borderColor: 'white',
+//   },
+//   '&:hover .MuiOutlinedInput-notchedOutline': {
+//     borderColor: 'white', 
+//   },
+//   '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+//     borderColor: 'white', 
+//   },
+//   '& .MuiSvgIcon-root': {
+//     color: 'white',
+//   },
+// }
 
 interface check{
   uId: any
@@ -57,9 +57,9 @@ interface check{
 
 const Page = ({ uId, uEmail, oldUser, newUser, joinD, image }: check) => {
 
-  const [MeasureDD, setMeasureDD] = useState<boolean>(false)
-  const [unitWeight, setUnitWeight] = useState<string>("Kilograms")
-  const [unitDistance, setUnitDistance] = useState<string>("Kilograms")
+//   const [MeasureDD, setMeasureDD] = useState<boolean>(false)
+//   const [unitWeight, setUnitWeight] = useState<string>("Kilograms")
+//   const [unitDistance, setUnitDistance] = useState<string>("Kilograms")
   const [editUsername, setEditUsername] = useState<boolean>(false)
   const [oldUsername, setOldUsername] = useState<string>((oldUser === '-' ? uEmail.split("@")[0] : oldUser))
   const [newUsername, setNewUsername] = useState<string>((newUser === '-' ? uEmail.split("@")[0] : newUser))
@@ -141,7 +141,7 @@ useEffect(()=>{
           transition={{ duration: 0.5 }}
         >
           <h1 className='md:text-[2rem] text-[1.6rem] font-bold mb-2'>Setting</h1>
-          <Box className='h-full w-full bg-gray-800 rounded-xl p-3 overflow-auto scrollbar-hide'>
+          <Box className='flex flex-col h-full w-full bg-gray-800 rounded-xl p-3 overflow-auto scrollbar-hide'>
             <Box className={`md:h-[200px] md:justify-start flex place-items-center justify-center bg-gray-900 h-[150px] w-full ${moreDetail? "rounded-t-xl" : "rounded-xl"}`}>
 
                 <Box className='md:ml-[50px] relative'>
@@ -198,7 +198,7 @@ useEffect(()=>{
               )}
             </AnimatePresence>
            
-            <Setting toggle={setMeasureDD} toggleVar={MeasureDD} icon={MonitorWeightIcon} title='Units'>
+      { /*    <Setting toggle={setMeasureDD} toggleVar={MeasureDD} icon={MonitorWeightIcon} title='Units'>
               <Box className='flex flex-col gap-5 ml-8'>
                   <Box className='md:text-lg flex gap-10 place-items-center'>
                     <h4>Weight Units</h4>
@@ -225,8 +225,8 @@ useEffect(()=>{
                   </Select>
                 </Box>
               </Box>
-            </Setting>
-            
+            </Setting> */}
+            <p className='md:text-[50px] mx-auto my-auto text-[25px] text-nowrap text-white/50'>More coming soon</p>
           </Box>
         </motion.div>
       </AnimatePresence>
