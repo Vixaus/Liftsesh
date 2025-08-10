@@ -11,9 +11,10 @@
   "dependencies": {
     "@clerk/nextjs": "^6.16.0",
     "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
     "@mui/icons-material": "^7.0.2",
-    "@mui/material": "^7.0.2",
+    "@mui/material": "^7.3.1",
+    "@mui/x-charts": "^8.10.0",
     "@remixicon/react": "^4.6.0",
     "@supabase/auth-helpers-nextjs": "^0.10.0",
     "@supabase/ssr": "^0.6.1",

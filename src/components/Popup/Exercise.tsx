@@ -29,7 +29,6 @@ interface checkExercise {
   exercise_name: string
 }
 
-
 export default function Exercise({routine_id, vis, onClose}: check) {
 
   const [visible, setVisible] = useState<boolean>(vis)

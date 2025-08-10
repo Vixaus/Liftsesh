@@ -155,7 +155,7 @@ const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0
                     onClose={() => setVisAddNew2(false)} handleAddNew={handleEditExercise}
             />
         ): page === 2 && visChart?(
-            <ChartPopup vis={visChart} onClose={() => setVisChart(false)}/>
+            <ChartPopup vis={visChart} exercise_id={remove_key} exerciseName={title} onClose={() => setVisChart(false)}/>
         ):(
          null
         )
