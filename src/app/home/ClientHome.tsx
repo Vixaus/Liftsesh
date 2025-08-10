@@ -119,11 +119,13 @@ const Page = ({ newUser, image, fetchedData, uEmail}: check) => {
                 </Box>
               </Box>
 
-              <Box className='relative bg-gray-800 col-span-1 row-span-4 rounded-xl'>
+              <Box className='relative flex bg-gray-800 col-span-1 row-span-4 rounded-xl'>
                 <h2 className={`${title}`}>Streak</h2>
+                <p className='md:text-[40px] mx-auto my-auto text-[20px] text-white/50'>Coming soon</p>
               </Box>
-              <Box className='relative bg-gray-800 col-span-1 row-span-4 rounded-xl'>
-                  <h2 className={`${title}`}>Rank</h2>
+              <Box className='relative flex bg-gray-800 col-span-1 row-span-4 rounded-xl'>
+                  <h2 className={`${title}`}>Ads</h2>
+                  <p className='md:text-[40px] mx-auto my-auto text-[20px] text-white/50'>Need some</p>
               </Box>
             </Box>
           </motion.div >
