@@ -153,13 +153,11 @@ const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
                                     dataKey: 'created_at',
                                     tickNumber: 0,
                                     valueFormatter: (v) => format(v as Date, 'd MMM yy'),
-                                    labelStyle: { fill: 'white' },
-                                    tickLabelStyle: { fill: 'white' },
                                  }]}
 
                                  yAxis={[
-                                    { id: 'weight', min: 0, label: 'Weight (kg)' },       
-                                    { id: 'reps',   min: 0, label: 'Reps', position: 'right' }
+                                    { id: 'weight', min: 0, label: 'Weight (kg)'},       
+                                    { id: 'reps',   min: 0, label: 'Reps', position: 'right'}
                                  ]}
 
                                  series={[
@@ -183,16 +181,16 @@ const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
                                     },
                                  ]}
 
-                                 height={260}
-
                                  sx={{
-                                    '& .MuiChartsAxis-line': { stroke: 'white' },
-                                    '& .MuiChartsAxis-tick': { stroke: 'white' },
-                                    '& .MuiChartsAxis-tickLabel': { fill:   'white' },
-                                    '& .MuiChartsAxis-label': { fill:   'white' },
-                                    '& .MuiChartsGrid-line': { stroke: 'white' },
-                                    '& .MuiChartsLegend-root': { color:  'white' },
+                                    '& .MuiChartsAxis-line':      { stroke: 'white !important' },
+                                    '& .MuiChartsAxis-tick':      { stroke: 'white !important' },
+                                    '& .MuiChartsAxis-tickLabel': { fill:   'white !important' },
+                                    '& .MuiChartsAxis-label':     { fill:   'white !important' },
+                                    '& .MuiChartsGrid-line':      { stroke: 'white !important' },
+                                    '& .MuiChartsLegend-root':    { color:  'white !important' },
                                  }}
+
+                                 height={260}
                               />
 
                            ) : chartType === 'volume' && !loading ? (
@@ -204,8 +202,6 @@ const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
                                     dataKey: 'created_at',
                                     tickNumber: 0,
                                     valueFormatter: (v) => format(v as Date, 'd MMM yy'),
-                                    labelStyle: { fill: 'white' },
-                                    tickLabelStyle: { fill: 'white' },
                                  }]}
 
                                  yAxis={[
@@ -221,16 +217,16 @@ const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
                                     },
                                  ]}
 
-                                 height={260}
-
                                  sx={{
-                                    '& .MuiChartsAxis-line': { stroke: 'white' },
-                                    '& .MuiChartsAxis-tick': { stroke: 'white' },
-                                    '& .MuiChartsAxis-tickLabel': { fill: 'white' },
-                                    '& .MuiChartsAxis-label': { fill:   'white' },
-                                    '& .MuiChartsGrid-line': { stroke: 'white' },
-                                    '& .MuiChartsLegend-root': { color:  'white' },
+                                    '& .MuiChartsAxis-line':      { stroke: 'white !important' },
+                                    '& .MuiChartsAxis-tick':      { stroke: 'white !important' },
+                                    '& .MuiChartsAxis-tickLabel': { fill:   'white !important' },
+                                    '& .MuiChartsAxis-label':     { fill:   'white !important' },
+                                    '& .MuiChartsGrid-line':      { stroke: 'white !important' },
+                                    '& .MuiChartsLegend-root':    { color:  'white !important' },
                                  }}
+
+                                 height={260}
                               />
 
                            ) : (
