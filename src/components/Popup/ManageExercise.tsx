@@ -163,7 +163,7 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
                 <Box className='md:justify-center flex gap-5 px-5'>
                     
                     <Box className='md:w-[50%] w-[60%] absolute bottom-2 left-1/2 -translate-x-1/2 py-5'>
-                        <AddNewButton handleClick={handleOpenNewRecord} buttonTitle='New Exercise'/>
+                        <AddNewButton handleClick={handleOpenNewRecord} buttonTitle='New Record'/>
                     </Box>
                 </Box>               
                 <Box className='bg-transparent rounded-xl w-full h-full flex flex-col overflow-auto scrollbar-hide pb-24 px-6 py-2'>
