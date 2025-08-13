@@ -15,6 +15,16 @@ import Exercise from './Popup/Exercise'
 import ManageExercise from './Popup/ManageExercise'
 import AddNew from './Popup/AddNew';
 import ChartPopup from './Popup/ChartPopup';
+
+
+type AlertType = 'success' | 'info' | 'warning' | 'error'
+interface AlertItem {
+  id: number
+  message: string
+  alertType: AlertType
+}
+
+
 interface workout{
     handleRemove?: (id: number) => void
     exercise_id?: number
@@ -22,11 +32,13 @@ interface workout{
     title?: string
     page?: number
     time?: string
+    setAlertTable?: (updater: (prev: AlertItem[]) => AlertItem[]) => void
+    setStartInterval?: (arg: any) => void
 }
 
 const IconBg = "size-[30px] rounded-lg flex place-items-center justify-center"
 
-const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0, title='Leg day', page=1, time}: workout) => {
+const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0, title='Leg day', page=1, time, setStartInterval, setAlertTable}: workout) => {
 
    const [visPage1, setPage1] = useState<boolean>(false)
    const [visPage2, setPage2] = useState<boolean>(false)
@@ -60,10 +72,14 @@ const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0
          .eq("id" , remove_key)
          .single()
 
-      if (error){
-         console.log(error)
-         return
+      if(error){
+         setAlertTable?.((e) => [...e, {id: Date.now(), message: 'Failed to update the exercise name', alertType: 'error'}])
       }
+      else{
+         setAlertTable?.((e) => [...e, {id: Date.now(), message: 'Successfully updated the routine name', alertType: 'success'}])
+      }
+
+      setStartInterval?.(true)
    }
 
    const handleEditExercise = async (name: string) => {
@@ -75,10 +91,14 @@ const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0
          .eq("id" , remove_key)
          .single()
 
-      if (error){
-         console.log(error)
-         return
+      if(error){
+         setAlertTable?.((e) => [...e, {id: Date.now(), message: 'Failed to update the exercise name', alertType: 'error'}])
       }
+      else{
+         setAlertTable?.((e) => [...e, {id: Date.now(), message: 'Successfully updated the exercise name', alertType: 'success'}])
+      }
+
+      setStartInterval?.(true)
    }
 
   return (

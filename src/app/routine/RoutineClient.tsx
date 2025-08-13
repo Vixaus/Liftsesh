@@ -10,12 +10,23 @@ import NavBar from '../../components/NavBar'
 import WorkoutList from '../../components/WorkoutList'
 import { AddNewButton } from '../../components/AddNewButton'
 import AddNew from '../../components/Popup/AddNew'
+import AlertPopup from '@/src/components/Popup/AlertPopup'
 // Hooks
 import { useAuthListener } from '../hooks/useAuthListener'
 import { useFetchData } from '../hooks/useFetchData'
-// Api
-import insert from '../action/insert'
-import remove from '../action/remove'
+// Server Action
+import { insert, remove } from '../action/supabaseAction'
+// React Query
+import { useQueryClient } from '@tanstack/react-query'
+
+
+type alert = 'success' | 'info' | 'warning' | 'error'
+
+interface checkAlert {
+   id: any
+   message: string
+   alertType: alert
+}
 
 interface checkRoutine {
   id: number
@@ -23,6 +34,7 @@ interface checkRoutine {
 }
 
 const userIdContext = createContext(null)
+
 export function useUIDContext(){
    return useContext(userIdContext)
 }
@@ -30,6 +42,10 @@ export function useUIDContext(){
 const Page = ({ user_id, email }: any ) => {
 
    const [openAddNew, setOpenAddNew] = useState<boolean>(false)
+   const [startInterval, setStartInterval] = useState<boolean>(false)
+   const [alertTable, setAlertTable] = useState<checkAlert[]>([])
+   const queryClient = useQueryClient();
+   const queryKey = ['routine', user_id];
 
    // Fetch Data With Inifinite Scroll
    const { data: routineList, 
@@ -55,20 +71,41 @@ const Page = ({ user_id, email }: any ) => {
       setOpenAddNew(true)
    }
 
+
+
    const handleAddNew =  async (routine_name: string) => {
       const error = await insert("routine", {user_id, email, routine_name})
-      if(!error) return
+      if(error){
+         setAlertTable((e) => [...e, {id: Date.now(), message: 'Failed to create a new routine', alertType: 'error'}])
+      }
+      else{
+         setAlertTable((e) => [...e, {id: Date.now(), message: 'Successfully created a new routine', alertType: 'success'}])
+         await queryClient.invalidateQueries({ queryKey });
+      }
+
+      setStartInterval(true)
    }
 
    const handleRemoveRoutine = async (id: number) => {
       const error = await remove("routine", 'id', id)
-      if(!error) return
+       if(error){
+         setAlertTable((e) => [...e, {id: Date.now(), message: 'Failed to remove the routine', alertType: 'error'}])
+      }
+      else{
+         setAlertTable((e) => [...e, {id: Date.now(), message: 'Successfully removed the routine', alertType: 'success'}])
+         await queryClient.invalidateQueries({ queryKey });
+      }
+
+      setStartInterval(true)
    }
 
    useAuthListener()
   
    return (
       <userIdContext.Provider value={user_id}>
+         <Box className='w-screen flex justify-center'>
+            <AlertPopup setAlertTable={setAlertTable} alertTable={alertTable} startInterval={startInterval} setStartInterval={setStartInterval}/>
+         </Box>
          <NavBar/>
          <AnimatePresence>
             <motion.div
@@ -76,7 +113,7 @@ const Page = ({ user_id, email }: any ) => {
                className='md:ml-[75px] h-[calc(100vh-130px)] px-7 py-2 text-white
                            md:h-[calc(100vh-100px)] select-none'
                key='page'
-               initial={{ x: 0, opacity: 0 }}
+               initial={{ x: 0, opacity: 0}}
                animate={{ x: 0, opacity: 1 }}
                exit={{ x: 0, opacity: 0 }}
                transition={{ duration: 0.5 }}
@@ -101,7 +138,8 @@ const Page = ({ user_id, email }: any ) => {
                               exit={{ opacity: 0, y: 10 }}
                               transition={{ duration: 0.25 }}
                            >
-                              <WorkoutList key={list.id} remove_key={list.id} handleRemove={handleRemoveRoutine} title={list.routine_name} page={1}
+                              <WorkoutList key={list.id} remove_key={list.id} handleRemove={handleRemoveRoutine} title={list.routine_name} page={1} setAlertTable={setAlertTable}
+                              setStartInterval={setStartInterval}
                               />
                            </motion.div>
                         ))}

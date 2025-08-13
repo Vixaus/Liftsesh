@@ -10,7 +10,7 @@ import { lightBlue } from '@mui/material/colors';
 import Button from '@mui/material/Button'
 import EmojiEventsOutlinedIcon from '@mui/icons-material/EmojiEventsOutlined';
 import QueryBuilderOutlinedIcon from '@mui/icons-material/QueryBuilderOutlined';
-import ThumbUpAltOutlinedIcon from '@mui/icons-material/ThumbUpAltOutlined';
+import QueryStatsIcon from '@mui/icons-material/QueryStats';
 // Framer motion
 import { AnimatePresence, motion } from 'framer-motion';
 // Components
@@ -119,13 +119,12 @@ const Page = () => {
                         <Box className='bg-white/90 p-2 rounded-xl w-[300px] hover-scale-105'>
                            <Box className='lg:pb-10 flex flex-col p-5 pt-10 shadow-lg shadow-white rounded-lg bg-white
                                  hover:bg-white'>
-                              <ThumbUpAltOutlinedIcon sx={{fontSize: 60}}/>
-                              <h3 className='text-xl font-semibold ml-2 mt-5'>Easy to use</h3>
+                              <QueryStatsIcon sx={{fontSize: 60}}/>
+                              <h3 className='text-xl font-semibold ml-2 mt-5'>Analytics</h3>
                               <p className='ml-2 mt-2 text-black/80'>
-                                    Start tracking your workouts in seconds with our beautifully simple interface. 
-                                 Designed for real gym-goers, every feature is just a tap away. Log exercises 
-                                 faster than writing in a notebook, navigate effortlessly between workouts, 
-                                 and focus on what matters most - crushing your fitness goals.
+                                 Understand your progress with detailed, easy-to-read charts for every exercise. 
+                                 View Reps & Weight and Volume trends over time to see how your strength and endurance are improving. Identify patterns, 
+                                 celebrate milestones, and make informed decisions to keep your training on track and moving forward.
                               </p>
                            </Box>
                         </Box>

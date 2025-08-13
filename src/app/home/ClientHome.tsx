@@ -1,69 +1,55 @@
 'use client'
 // React
-import { useEffect, useState } from 'react'
+import { useEffect, useRef } from 'react'
 // Next
 import Image from 'next/image';
 // Framer Motion
-import { AnimatePresence, motion } from 'framer-motion'
-// Date-fns
-import { formatDistanceToNow } from 'date-fns';
+import { AnimatePresence, motion, useInView } from 'framer-motion'
 // Mui
-import { Box} from '@mui/material'
+import { Box, CircularProgress} from '@mui/material'
 // Components
 import NavBar from '../../components/NavBar'
 import WorkoutList from '../../components/WorkoutList'
 // Hooks
 import { useAuthListener } from '../hooks/useAuthListener';
+//Lib
+import { useFetchData } from '../hooks/useFetchData';
 
 const title = 'md:text-[2rem] md:-top-5 md:-translate-y-5 absolute -top-4 -translate-y-4 ml-1 text-xl font-bold'
 
 interface checkRoutine{
   id: number
   routine_name: string
-  lastChanges: string
-  exercise: {
-    routine_id: number
-    exercise_log: {
-      created_at: any
-    }[]
-  }[]
 }
 
 interface check{
   newUser: any
   image: any
-  fetchedData: any
+  user_id: any
   uEmail: string
 }
 
-const Page = ({ newUser, image, fetchedData, uEmail}: check) => {
+const Page = ({ newUser, image: imageUrl, user_id, uEmail}: check) => {
 
-  const username = (newUser === '-' ? uEmail.split("@")[0] : newUser)
-  const imageUrl = image
-  const [routineList, setRoutineList] = useState<checkRoutine[]>([])
+   const username = (newUser === '-' ? uEmail.split("@")[0] : newUser)
+ 
+   const { data: routineList, 
+         isLoading, 
+         fetchNextPage, 
+         hasNextPage, 
+         isFetchingNextPage,
+      } = useFetchData<checkRoutine>({table: 'routine', eqTo: 'user_id', eq: user_id})
+   
+      const bottomRef = useRef<HTMLDivElement | null>(null)
+      const inView = useInView(bottomRef, { margin: '0px', amount: 0.5 })
 
-  const fetchData = async () => {
+      useEffect(() => {
+         if (inView && hasNextPage && !isFetchingNextPage) {
+            fetchNextPage()
+         }
+      }, [inView, hasNextPage, isFetchingNextPage, fetchNextPage])
 
-    if (!fetchedData) {
-      console.log('No routine found')
-    }
-    else {
-      const rawData = fetchedData as checkRoutine[]
-      const finalLog = rawData.map(raw => ({
-        ...raw,
-        lastChanges: raw.exercise[0]?.exercise_log[0]?.created_at
-          ? formatDistanceToNow(new Date(raw.exercise[0].exercise_log[0].created_at), { addSuffix: true })
-          : 'No activity'
-      }))
-      setRoutineList(finalLog)
-    }
-  }
-
-  useEffect(() => {
-    fetchData()
-  }, [])
-
-  useAuthListener()
+   useAuthListener()
 
   return (
     <>
@@ -94,28 +80,31 @@ const Page = ({ newUser, image, fetchedData, uEmail}: check) => {
               <Box className='md:mb-10 relative bg-gray-800 col-span-2 row-span-5 rounded-xl mb-5 flex flex-col'>
                 <h1 className={`${title}`}>Routine Preview</h1>
 
-                <Box className='w-[100%] h-[500px] mx-auto overflow-y-auto scrollbar-hide p-4 mb-5'>
-                  <AnimatePresence>
-                    {routineList.map((list) => (
-                      <motion.div
-                        layout
-                        key={list.id}
-                        initial={{ opacity: 0, y: -10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 10 }}
-                        transition={{ duration: 0.25 }}
-                        className='mb-2 w-full'
-                      >
-                        <WorkoutList
-                          key={list.id}
-                          remove_key={list.id}
-                          title={list.routine_name}
-                          page={0}
-                          time={list.lastChanges}
-                        />
-                      </motion.div>
-                    ))}
-                  </AnimatePresence>
+                <Box className='w-[100%] mx-auto overflow-y-auto scrollbar-hide p-4 mb-5'>
+                 {isLoading?(
+                     <Box className='flex h-full justify-center place-items-center'>
+                        <CircularProgress sx={{fontSize:'60'}}/>
+                     </Box>
+                     ):(
+                        <AnimatePresence>
+                           {routineList?.map((list) => (
+                              <motion.div
+                                 layout
+                                 key={list.id}
+                                 initial={{ opacity: 0, y: -10 }}
+                                 animate={{ opacity: 1, y: 0 }}
+                                 exit={{ opacity: 0, y: 10 }}
+                                 transition={{ duration: 0.25 }}
+                              >
+                                 <WorkoutList key={list.id} title={list.routine_name} page={0}
+                                 />
+                              </motion.div>
+                           ))}
+                        </AnimatePresence>
+                     )}
+                     <Box ref={bottomRef} className='flex justify-center'>
+                        {isFetchingNextPage && <CircularProgress size={50} />}
+                     </Box>
                 </Box>
               </Box>
 

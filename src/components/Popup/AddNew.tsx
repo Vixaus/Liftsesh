@@ -122,9 +122,9 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
                      onClick={(e) => {e.stopPropagation()}}
                      className='md:size-[500px] w-[325px] h-[400px] p-3 rounded-xl bg-gray-800 flex flex-col text-white shadow-md shadow-gray-700' 
                      key='New'
-                     initial={{ y: 40, opacity: 0 }}
-                     animate={{ y: 0, opacity: 1 }}
-                     exit={{ y: 40, opacity: 0 }}
+                     initial={{ y: 40, opacity: 0}}
+                     animate={{ y: 0, opacity: 1}}
+                     exit={{ y: 40, opacity: 0}}
                      transition={{ duration: 0.25 }}
                   >
                      <Box className='md:my-7 gap-3 text-xl mb-7 mt-5 ml-5 flex place-items-center'>

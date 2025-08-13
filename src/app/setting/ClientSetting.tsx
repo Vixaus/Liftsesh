@@ -1,6 +1,8 @@
 'use client'
 // React
 import { useEffect, useState } from 'react';
+// Next
+import Image from 'next/image';
 // Supabase
 import { supabase } from '@/src/supabase/client';
 // Framer Motion
@@ -16,12 +18,11 @@ import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 // import Setting from '../../components/Setting'
 import NavBar from '../../components/NavBar';
 import ProfileDetail from '../../components/ProfileDetail';
+import AlertPopup from '@/src/components/Popup/AlertPopup';
 // Hooks
 import { useAuthListener } from '../hooks/useAuthListener';
-// Api
-import upload from '../action/upload'
-import upsert from '../action/upsert'
-import Image from 'next/image';
+// Server Action
+import { upload, upsert } from '@/src/app/action/supabaseAction';
 
 // const muiSelectSetting = {
 //   color: 'white',
@@ -46,6 +47,14 @@ import Image from 'next/image';
 //   },
 // }
 
+type alert = 'success' | 'info' | 'warning' | 'error'
+
+interface checkAlert {
+   id: any
+   message: string
+   alertType: alert
+}
+
 interface check{
   uId: any
   uEmail: any
@@ -60,14 +69,16 @@ const Page = ({ uId, uEmail, oldUser, newUser, joinD, image }: check) => {
 //   const [MeasureDD, setMeasureDD] = useState<boolean>(false)
 //   const [unitWeight, setUnitWeight] = useState<string>("Kilograms")
 //   const [unitDistance, setUnitDistance] = useState<string>("Kilograms")
-  const [editUsername, setEditUsername] = useState<boolean>(false)
-  const [oldUsername, setOldUsername] = useState<string>((oldUser === '-' ? uEmail.split("@")[0] : oldUser))
-  const [newUsername, setNewUsername] = useState<string>((newUser === '-' ? uEmail.split("@")[0] : newUser))
-  const [imageUrl, setImageUrl] = useState<string>(image)
-  const [moreDetail, setMoreDetail] = useState<boolean>(false)
-  const userId = uId
-  const userEmail = uEmail
-  const joinDate = joinD
+   const [editUsername, setEditUsername] = useState<boolean>(false)
+   const [oldUsername, setOldUsername] = useState<string>((oldUser === '-' ? uEmail.split("@")[0] : oldUser))
+   const [newUsername, setNewUsername] = useState<string>((newUser === '-' ? uEmail.split("@")[0] : newUser))
+   const [imageUrl, setImageUrl] = useState<string>(image)
+   const [moreDetail, setMoreDetail] = useState<boolean>(false)
+   const [startInterval, setStartInterval] = useState<boolean>(false)
+   const [alertTable, setAlertTable] = useState<checkAlert[]>([])
+   const userId = uId
+   const userEmail = uEmail
+   const joinDate = joinD
 
   const handleUploadPfp = async (file: File) => {
    
@@ -77,30 +88,40 @@ const Page = ({ uId, uEmail, oldUser, newUser, joinD, image }: check) => {
    }
 
    const { error, data } = await upload('the-system-storage', `profile/${userId}`, file)
-   if(error){
-      console.log(error)
-      return
+
+   if(data && !error){
+      const errorUpsert = await upsert('user_profile', {email: userEmail, user_id: userId, image_url: imageUrl}, 'email')
+
+      if(errorUpsert){
+         setAlertTable((e) => [...e, {id: Date.now(), message: 'Failed to upload a new profile', alertType: 'error'}])
+      }
+      else{
+         setAlertTable((e) => [...e, {id: Date.now(), message: 'Successfully uploaded a new profile', alertType: 'success'}])
+      }
+
+      setStartInterval(true)
+   }
+   else{
+      setAlertTable((e) => [...e, {id: Date.now(), message: 'Failed to upload a new profile', alertType: 'error'}])
+      setStartInterval(true)
    }
 
-   if(data){
-      const errorUpsert = await upsert('user_profile', {email: userEmail, user_id: userId, image_url: imageUrl}, 'email')
-      if(errorUpsert){
-         console.log(errorUpsert)
-         return
-      }
-   }
 }
 
 const handleEditUser = async () => {
 
    if (oldUsername == newUsername) {setEditUsername(false); return}
 
-    const errorUpsert = await upsert('user_profile', {username: newUsername, email: userEmail, user_id: userId, image_url: imageUrl}, 'email')
-      if(errorUpsert){
-         console.log(errorUpsert)
-         return
-      }
+    const error = await upsert('user_profile', {username: newUsername, email: userEmail, user_id: userId, image_url: imageUrl}, 'email')
 
+   if(error){
+      setAlertTable((e) => [...e, {id: Date.now(), message: 'Failed to update a new user name', alertType: 'error'}])
+   }
+   else{
+      setAlertTable((e) => [...e, {id: Date.now(), message: 'Successfully upadated a new username', alertType: 'success'}])
+   }
+
+   setStartInterval(true)
    setOldUsername(newUsername)
    setEditUsername(false)
 }
@@ -131,6 +152,9 @@ useEffect(()=>{
     <>
       <NavBar/>
       <AnimatePresence>
+         <Box className='w-screen flex justify-center'>
+            <AlertPopup setAlertTable={setAlertTable} alertTable={alertTable} startInterval={startInterval} setStartInterval={setStartInterval}/>
+         </Box>
         <motion.div
           className='md:ml-[75px] h-[calc(100vh-130px)] px-7 py-2 text-white
                       md:h-[calc(100vh-100px)] select-none'

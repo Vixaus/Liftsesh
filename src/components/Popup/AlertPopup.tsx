@@ -1,0 +1,78 @@
+// Mui
+import { Alert, Box, Stack } from '@mui/material'
+// Framer motion
+import { AnimatePresence, motion } from 'framer-motion'
+import { useEffect, useRef } from 'react'
+
+type AlertType = 'success' | 'info' | 'warning' | 'error'
+
+interface AlertItem{
+   alertTable: {id: any, message: string, alertType: AlertType}[]
+   setAlertTable: (arg: any) => void
+   startInterval: boolean
+   setStartInterval: (arg: boolean) => void
+   intervalDelay?: number
+}
+
+export default function AlertPopup({ alertTable, setAlertTable, startInterval, setStartInterval, intervalDelay = 3000}: AlertItem) {
+
+    const hideTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+     useEffect(() => {
+         return () => {
+            if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+         };
+      }, []);
+   
+      useEffect(() => {
+         if(!startInterval) return
+
+         const scheduleHideAlert = () => {
+            if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+            hideTimerRef.current = setTimeout(() => {
+               setAlertTable([])
+               setStartInterval(false)
+            }, intervalDelay);
+         };
+         scheduleHideAlert()
+      }, [startInterval, setAlertTable, setStartInterval, intervalDelay])
+   
+   
+   return (
+      <AnimatePresence>
+         {alertTable && (
+            <Box className="md:w-[50%] fixed top-4 z-50 flex justify-center w-[90%]">
+               <Stack
+                  component={motion.div}
+                  initial={{ opacity: 0, y: -20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -20 }}
+                  transition={{ duration: 0.4, ease: 'easeOut' }}
+                  spacing={2}
+                  sx={{ width: '100%' }}
+               >
+                  <AnimatePresence mode="popLayout">
+                     {alertTable.map((a) => (
+                        <motion.div
+                           key={a.id}
+                           layout
+                           initial={{ opacity: 0, y: -12, scale: 0.98 }}
+                           animate={{ opacity: 1, y: 0, scale: 1 }}
+                           exit={{ opacity: 0, y: -12, scale: 0.98 }}
+                           transition={{
+                              layout: { type: 'spring', stiffness: 500, damping: 32 },
+                              duration: 0.18
+                           }}
+                        >
+                           <Alert variant="filled" severity={a.alertType}>
+                              {a.message}
+                           </Alert>
+                        </motion.div>
+                     ))}
+                  </AnimatePresence>
+               </Stack>
+            </Box>
+         )}
+      </AnimatePresence>
+   )
+}

@@ -112,7 +112,7 @@ const PasswordReset = () => {
       }
 
       fetchSession()
-   }, [])
+   }, [router])
 
   if(isLoading){
      return (

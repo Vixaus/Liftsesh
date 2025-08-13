@@ -14,15 +14,24 @@ import { format } from 'date-fns';
 import { AddNewButton } from '../AddNewButton'
 import ExerciseHistory from '../ExerciseHistory'
 import AddNew from './AddNew';
+import AlertPopup from './AlertPopup';
 // Hook
 import { useFetchData } from '@/src/app/hooks/useFetchData';
 // Lib
 import { Timestamp } from 'next/dist/server/lib/cache-handlers/types';
-// API
-import insert from '@/src/app/action/insert';
-import remove from '@/src/app/action/remove'
+// Server Action
+import { insert, remove } from '@/src/app/action/supabaseAction';
 // Context 
 import { useUIDContext } from '@/src/app/routine/RoutineClient';
+// React Query
+import { useQueryClient } from '@tanstack/react-query';
+
+type alert = 'success' | 'info' | 'warning' | 'error'
+interface checkAlert {
+   id: any, 
+   message: string, 
+   alertType: alert
+}
 
 interface check {
     exerciseName: string
@@ -45,7 +54,11 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
 
    const [visAddNew, setVisAddNew] = useState<boolean>(false)
    const [visible, setVisible] = useState<boolean>(vis)
+   const [alertTable, setAlertTable] = useState<checkAlert[]>([])
+   const [startInterval, setStartInterval] = useState<boolean>(false)
    const user_id = useUIDContext()
+   const queryClient = useQueryClient();
+   const queryKey = ['routine', user_id];
 
    // Fetch Data With Inifinite Scroll
    const { data: FetchedList, 
@@ -79,14 +92,30 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
       if (!rep && !weight) return
 
       const error = await insert("exercise_log", {exercise_id, user_id, rep, weight, note})
-      if(!error) return
-      console.log(error)
+
+      if(error){
+         setAlertTable((e) => [...e, {id: Date.now(), message: 'Failed to create a new record', alertType: 'error'}])
+      }
+      else{
+         setAlertTable((e) => [...e, {id: Date.now(), message: 'Successfully created a new record', alertType: 'success'}])
+         await queryClient.invalidateQueries({ queryKey });
+      }
+
+      setStartInterval(true)
    }
 
    const handleRemove = async (id: number) => {
       const error = await remove("exercise_log", 'id', id)
-      if(!error) return
-      console.log(error)
+
+      if(error){
+         setAlertTable((e) => [...e, {id: Date.now(), message: 'Failed to remove the new record', alertType: 'error'}])
+      }
+      else{
+         setAlertTable((e) => [...e, {id: Date.now(), message: 'Successfully removed the new record', alertType: 'success'}])
+         await queryClient.invalidateQueries({ queryKey });
+      }
+
+      setStartInterval(true)
    }
 
    const handleUpdate = async (id: number, rep: number, weight: number, note: string) => {
@@ -102,11 +131,15 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
          .eq("id" , id)
          .single()
 
-      if (error){
-         console.log(error)
-         return
+      if(error){
+         setAlertTable((e) => [...e, {id: Date.now(), message: 'Failed to update the new record', alertType: 'error'}])
+      }
+      else{
+         setAlertTable((e) => [...e, {id: Date.now(), message: 'Successfully updated the new record', alertType: 'success'}])
+         await queryClient.invalidateQueries({ queryKey });
       }
 
+      setStartInterval(true)
    }
 
    const handleOpenNewRecord = async (e: any) => {
@@ -143,7 +176,8 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
     <>
     <AnimatePresence onExitComplete={onClose}>
     {visible && (
-        <Box onClick={() => {setVisible(false)}} className='fixed inset-0 z-50 h-screen flex place-items-center justify-center text-white bg-transparent'>
+        <Box onClick={() => {setVisible(false)}} className='fixed inset-0 z-50 w-screen h-screen flex place-items-center justify-center text-white bg-transparent'>
+         <AlertPopup setAlertTable={setAlertTable} alertTable={alertTable} setStartInterval={setStartInterval} startInterval={startInterval}/>
             <motion.div
                 layout
                 onClick={(e) => {e.stopPropagation()}}

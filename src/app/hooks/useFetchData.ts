@@ -1,7 +1,7 @@
 'use client'
 
 // React
-import { useEffect } from "react"
+import { useEffect, useMemo } from "react"
 // React Query
 import { useInfiniteQuery, useQueryClient } from "@tanstack/react-query"
 // Supabase
@@ -17,6 +17,7 @@ interface check {
 export function useFetchData <T extends object | undefined> ({table, eq, eqTo, ascending = true}: check) {
 
    const queryClient = useQueryClient()
+   const queryKey = useMemo(() => [table, eq], [eq, table]);
    
    const { 
       data, 
@@ -26,7 +27,7 @@ export function useFetchData <T extends object | undefined> ({table, eq, eqTo, a
       isFetchingNextPage,
       error 
    } = useInfiniteQuery({
-      queryKey: [table, eq],
+      queryKey,
       queryFn: async ({ pageParam = 0 }) => {
          const {data, error, count} = await supabase
             .from(table)
@@ -63,7 +64,7 @@ export function useFetchData <T extends object | undefined> ({table, eq, eqTo, a
          "postgres_changes", 
          {event: "*", schema: "public", table: "routine"}, 
          () => {
-            queryClient.invalidateQueries({queryKey: [table, eq]})
+            queryClient.invalidateQueries({queryKey})
          }
       )
       .subscribe()
@@ -71,7 +72,7 @@ export function useFetchData <T extends object | undefined> ({table, eq, eqTo, a
       return () => {
          channel.unsubscribe();
       };
-   },[eq, queryClient, table])
+   },[queryClient, queryKey, table, eq])
 
    const newList = data?.pages.flatMap((e) => e.data) || []
 

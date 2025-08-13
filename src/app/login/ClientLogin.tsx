@@ -18,6 +18,7 @@ import GoogleIcon from '@mui/icons-material/Google';
 // Components
 import NotiPopup from '../../components/Popup/NotiPopup'
 import LandingNavBar from '../../components/LandingNavbar'
+import AlertPopup from '@/src/components/Popup/AlertPopup'
 // Lib
 import { muiTextArea } from '../../lib/muiTextArea';
 import { hoverMui } from '../../lib/hoverMui'
@@ -25,20 +26,31 @@ import AddNew from '../../components/Popup/AddNew'
 // API
 import { googleLogin, resetPassword, signIn, signUp }  from '../action/Auth'
 
+type alert = 'success' | 'info' | 'warning' | 'error'
+
+interface checkAlert {
+   id: any
+   message: string
+   alertType: alert
+}
+
 const Page = ( { session }: any) => {
 
-  const [AuthCheck, setAuthCheck] = useState<boolean>(true)
-  const [email, setEmail] = useState<string>("")
-  const [password, setPassword] = useState<string>("")
-  const [loadPopup, setLoadPopup] = useState<boolean>(false)
-  const [msg, setMsg] = useState<any>(null)
-  const [popupType, setPopupType] = useState<any>(null)
-  const [fetchSes, setFetchSes] = useState<boolean>(true)
-  const [isLoading, setIsLoading] = useState<boolean>(true)
-  const [showPassword, setShowPassword] = useState<boolean>(true)
-  const [forgotPassword, setForgotPassword] = useState<boolean>(false)
-  const [validatedEmail, setValidatedEmail] = useState<boolean>(true)
-  const [validatedPass, setValidatedpass] = useState<boolean>(true)
+   const [AuthCheck, setAuthCheck] = useState<boolean>(true)
+   const [email, setEmail] = useState<string>("")
+   const [password, setPassword] = useState<string>("")
+   const [loadPopup, setLoadPopup] = useState<boolean>(false)
+   const [msg, setMsg] = useState<any>(null)
+   const [popupType, setPopupType] = useState<any>(null)
+   const [fetchSes, setFetchSes] = useState<boolean>(true)
+   const [isLoading, setIsLoading] = useState<boolean>(true)
+   const [showPassword, setShowPassword] = useState<boolean>(true)
+   const [forgotPassword, setForgotPassword] = useState<boolean>(false)
+   const [validatedEmail, setValidatedEmail] = useState<boolean>(true)
+   const [validatedPass, setValidatedpass] = useState<boolean>(true)
+   const [startInterval, setStartInterval] = useState<boolean>(false)
+   const [alertTable, setAlertTable] = useState<checkAlert[]>([])
+
   const router = useRouter()
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -116,7 +128,16 @@ const Page = ( { session }: any) => {
    }
 
    const handleForgotPassword = async (email: string) => {
-         resetPassword(email)
+     const error = await resetPassword(email)
+
+      if(error){
+         setAlertTable((e) => [...e, {id: Date.now(), message: 'Failed to send reset password request', alertType: 'error'}])
+      }
+      else{
+         setAlertTable((e) => [...e, {id: Date.now(), message: 'Successfully send a password request, please check email on this device', alertType: 'success'}])
+      }
+
+      setStartInterval(true)
    }
 
    const handleAuth = () => {
@@ -145,7 +166,7 @@ const Page = ( { session }: any) => {
       }
       fetchSession()
       setFetchSes(false)
-   }, [fetchSes])
+   }, [fetchSes, router, session])
   
   if(isLoading){
    return (
@@ -158,7 +179,8 @@ const Page = ( { session }: any) => {
    return (
    <>
       <LandingNavBar/>
-      <Box className="flex flex-col justify-center place-items-center bg-gray-900 select-none h-screen">
+      <Box className="flex flex-col justify-center place-items-center bg-gray-900 select-none h-screen w-screen">
+         <AlertPopup setAlertTable={setAlertTable} alertTable={alertTable} startInterval={startInterval} setStartInterval={setStartInterval} intervalDelay={7500}/>
          <AnimatePresence>
             <motion.div
                layout

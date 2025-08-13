@@ -73,7 +73,7 @@ const NavBar = () => {
       </Box>
     </Box>
 
-    <Box className='max-md:flex hidden relative z-50 min-w-full bg-gray-800 justify-start h-14 gap-3 border-b-[1px] border-white/10 select-none'>
+    <Box className='max-md:flex hidden relative z-40 min-w-full bg-gray-800 justify-start h-14 gap-3 border-b-[1px] border-white/10 select-none'>
       <Link href='/home' className='ml-5 my-auto'>
         <Image width={100} height={500} src="/images/logo.svg" alt="logo image" />
       </Link>
