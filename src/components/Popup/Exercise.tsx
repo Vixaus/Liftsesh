@@ -29,6 +29,7 @@ interface checkAlert {
 }
 interface check{
     routine_id: number
+    routineName: string
     vis: boolean
     onClose : () => void
 }
@@ -38,7 +39,7 @@ interface checkExercise {
   exercise_name: string
 }
 
-export default function Exercise({routine_id, vis, onClose}: check) {
+export default function Exercise({routine_id, routineName, vis, onClose}: check) {
 
    const [visible, setVisible] = useState<boolean>(vis)
    const [openAddNew, setOpenAddNew] = useState<boolean>(false)
@@ -120,7 +121,7 @@ export default function Exercise({routine_id, vis, onClose}: check) {
                   <button onClick={() => {setVisible(false)}}>
                      <ArrowBackIosIcon sx={{fontSize:28}}/>
                   </button>
-                  <h2 className='text-[2rem] mb-2 font-bold mt-2'>Exercise</h2>
+                  <h2 className='text-[2rem] mb-2 font-bold mt-2'>{routineName}</h2>
                </Box>
                <Box className='bg-transparent rounded-xl w-full h-full flex flex-col overflow-auto scrollbar-hide pb-28 px-2'>
                   {isLoading?(

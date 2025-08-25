@@ -163,7 +163,7 @@ const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0
         </Box>
 
         {page === 1 && visPage1 ? (
-            <Exercise routine_id={remove_key} vis={visPage1} onClose={() => setPage1(false)}/>
+            <Exercise routine_id={remove_key}  routineName={title} vis={visPage1} onClose={() => setPage1(false)}/>
         ): page === 2 && visPage2 ? (
             <ManageExercise exerciseName={title} exercise_id={exercise_id} vis={visPage2} onClose={() => setPage2(false)} />
         ): page === 1 && visAddNew1 ? (
