@@ -108,7 +108,7 @@ const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
                   <motion.div
                      layout
                      onClick={(e) => {e.stopPropagation()}}
-                     className='md:size-[500px] w-[325px] h-[400px] p-3 rounded-xl bg-gray-800 flex flex-col text-white shadow-md shadow-gray-700' 
+                     className='md:size-[500px] w-[325px] h-[440px] p-3 rounded-xl bg-gray-800 flex flex-col text-white shadow-md shadow-gray-700' 
                      key='New'
                      initial={{ y: 40, opacity: 0 }}
                      animate={{ y: 0, opacity: 1 }}
