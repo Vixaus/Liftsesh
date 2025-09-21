@@ -108,6 +108,7 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
 
          catch(error) {
             console.log(error)
+            return
          }
       }
       fetchData()

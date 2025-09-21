@@ -50,7 +50,6 @@ const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
 
          const month = new Date();
          month.setMonth(month.getMonth() - timestamp);
-         console.log(month)
          const { data, error } = await supabase
             .from('exercise_log')
             .select('*')
@@ -59,7 +58,6 @@ const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
             .order('created_at', { ascending: true });
 
          if (error) {
-            console.log('Failed to get data')
             return
          }
 

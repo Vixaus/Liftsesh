@@ -34,7 +34,6 @@ export async function userData({userId, userEmail} : Check) {
       .eq('userEmail', userEmail)
 
       if(error){
-        console.log('failed to overwrite user_id', error)
         return
       }
 
@@ -71,9 +70,9 @@ export async function userData({userId, userEmail} : Check) {
     const { error, data} = await supabase.auth.getUser()
 
     if(error) {
-      console.log(error)
       return
     }
+    
     const date = data.user?.created_at
     const formated = format(date, 'd MMMM yyyy')
     joinDate = formated
