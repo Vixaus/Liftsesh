@@ -24,7 +24,7 @@ interface check {
 
 const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
 
-   const [visible, setVisble] = useState<boolean>(vis)
+   const [visible, setVisible] = useState<boolean>(vis)
    const [loading, setLoading] = useState<boolean>(true)
    const [timestamp, setTimestamp] = useState<number>(12)
    const [chartType, setChartType] = useState<string>('repNweight')
@@ -104,7 +104,7 @@ const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
    return (
      <AnimatePresence onExitComplete={onClose}>
          {visible && (
-               <Box onClick={() => setVisble(false)} className={`fixed inset-0 z-50 min-h-screen grid place-items-center bg-black/30 backdrop-blur-sm`}>
+               <Box onClick={() => setVisible(false)} className={`fixed inset-0 z-50 min-h-screen grid place-items-center bg-black/30 backdrop-blur-sm`}>
                   <motion.div
                      layout
                      onClick={(e) => {e.stopPropagation()}}
@@ -116,7 +116,7 @@ const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
                      transition={{ duration: 0.25 }}
                   >
                      <Box className='md:my-7 gap-3 text-xl m-5 ml-5 flex place-items-center'>
-                        <button onClick={() => setVisble(false)}>
+                        <button onClick={() => setVisible(false)}>
                            <ArrowBackIosIcon sx={{fontSize:28}}/>
                         </button>
                         <h2 className='md:text-[2rem] text-2xl font-bold '>{exerciseName}</h2>

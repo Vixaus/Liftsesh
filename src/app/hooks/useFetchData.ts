@@ -51,7 +51,7 @@ export function useFetchData <T extends object | undefined> ({table, eq, eqTo, a
          return lastPage.data && lastPage.data.length === 10 ? allPages.length : undefined
       },
       enabled: !!eq,
-      refetchInterval: 5000,
+      refetchInterval: 30000,
       retry: 2,
       staleTime: 2 * 60 * 1000,
       
