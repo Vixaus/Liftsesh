@@ -19,7 +19,7 @@ const theme = createTheme({
     },
   },
 });
-const textHover = 'group-hover:scale-110 transition duration-100 ease-in-out'
+const textHover = 'group-hover:scale-110 transition-all duration-200 ease-out'
 
 const NavBarIcon = ({Icon, TextIcon} : Template) => {
 
@@ -27,22 +27,22 @@ const NavBarIcon = ({Icon, TextIcon} : Template) => {
 
   return (
     <ThemeProvider theme={theme}>
-      <Box className='group flex flex-col items-center justify-center}'>
+      <Box className='group flex flex-col items-center justify-center p-2 rounded-xl hover:bg-white/10 transition-all duration-200'>
         <ComponentIcon sx={{
           fontSize:{
             xs: 28,
             md: 45
           },
           color:'white', 
-          transition: 'transform 0.1s ease-in-out',
+          transition: 'all 0.2s ease-out',
           '&:hover , .group:hover &, &:focus, .group:focus': {
             transform: `scale(1.1)`,
-            color: 'white',
-            opacity: 0.5
+            color: 'gray-500',
+            filter: 'drop-shadow(0 0 8px rgba(66, 165, 245, 0.5))'
           },
           }}
         />
-        <span className={`${textHover} text-white text-[12px]`}>{TextIcon}</span>
+        <span className={`${textHover} text-white/80 text-[12px] font-medium`}>{TextIcon}</span>
     </Box>
     </ThemeProvider>
   )

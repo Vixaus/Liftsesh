@@ -1,15 +1,18 @@
+/* Tailwind CSS directives - these are processed by PostCSS */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 html{
-  @apply font-roboto
+  font-family: var(--font-roboto), sans-serif;
 }
 
 body {
-  background-color: #1f1f1f;
+  background: linear-gradient(135deg, #1f1f1f 0%, #2d2d2d 50%, #1a1a1a 100%);
+  min-height: 100vh;
 }
 
+/* Modern scrollbar styling */
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
@@ -19,14 +22,143 @@ body {
   scrollbar-width: none;
 }
 
+/* Custom scrollbar for visible scrollbars */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(45deg, #42a5f5 0%, #1976d2 100%);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(45deg, #1e88e5 0%, #1565c0 100%);
+}
+
+/* Modern hover effects */
 .hover-scale-105 {
-   @apply hover:scale-105 duration-100 transition ease-in-out
+   transition: all 200ms ease-out;
+}
+.hover-scale-105:hover {
+   transform: scale(1.05);
 }
 
 .hover-scale-110 {
-   @apply hover:scale-110 transition duration-100 ease-in-out
+   transition: all 200ms ease-out;
+}
+.hover-scale-110:hover {
+   transform: scale(1.1);
 }
 
 .hover-white-text {
-   @apply hover:text-white/80 active:text-white/50
+   transition: color 200ms ease-out;
+}
+.hover-white-text:hover {
+   color: rgba(255, 255, 255, 0.9);
+}
+.hover-white-text:active {
+   color: rgba(255, 255, 255, 0.7);
+}
+
+/* Glassmorphism utilities */
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.glass-dark {
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Modern gradient backgrounds */
+.gradient-primary {
+  background: linear-gradient(135deg, #42a5f5 0%, #1976d2 100%);
+}
+
+.gradient-secondary {
+  background: linear-gradient(135deg, #66bb6a 0%, #8deb92 100%);
+}
+
+.gradient-accent {
+  background: linear-gradient(135deg, #ffa726 0%, #f57c00 100%);
+}
+
+.gradient-dark {
+  background: linear-gradient(135deg, #424242 0%, #212121 100%);
+}
+
+/* Modern shadows */
+.shadow-modern {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.shadow-glow {
+  box-shadow: 0 0 20px rgba(66, 165, 245, 0.4), 0 0 40px rgba(25, 118, 210, 0.2);
+}
+
+/* Animation utilities */
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Modern button styles */
+.btn-modern {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  color: white;
+  transition: all 300ms ease-out;
+  background: linear-gradient(135deg, #42a5f5 0%, #1976d2 100%);
+  box-shadow: 0 4px 15px rgba(66, 165, 245, 0.4);
+}
+
+.btn-modern:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(66, 165, 245, 0.6);
+}
+
+.btn-modern:active {
+  transform: translateY(0);
+}
+
+/* Modern input styles */
+.input-modern {
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.75rem 1rem;
+  color: white;
+  backdrop-filter: blur(4px);
+  transition: all 200ms ease-out;
+}
+
+.input-modern::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.input-modern:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(66, 165, 245, 0.5);
 }

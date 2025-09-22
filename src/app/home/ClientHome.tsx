@@ -80,7 +80,7 @@ const Page = ({ newUser, image: imageUrl, user_id, uEmail}: check) => {
               <Box className='md:mb-10 relative bg-gray-800 col-span-2 row-span-5 rounded-xl mb-5 flex flex-col'>
                 <h1 className={`${title}`}>Routine Preview</h1>
 
-                <Box className='w-[100%] mx-auto overflow-y-auto scrollbar-hide p-4 mb-5'>
+                <Box className='w-full h-full mx-auto overflow-y-auto scrollbar-hide p-4 mb-5'>
                  {isLoading?(
                      <Box className='flex h-full justify-center place-items-center'>
                         <CircularProgress sx={{fontSize:'60'}}/>

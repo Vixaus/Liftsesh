@@ -117,27 +117,30 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
    return(
       <AnimatePresence onExitComplete={onClose}>
          {visible && (
-               <Box onClick={() => {setVisible(false)}} className={`fixed inset-0 z-50 min-h-screen grid place-items-center bg-black/30 backdrop-blur-sm`}>
+               <Box onClick={() => {setVisible(false)}} className={`fixed inset-0 z-50 min-h-screen grid place-items-center bg-black/5 backdrop-blur-md`}>
                   <motion.div
                      layout
                      onClick={(e) => {e.stopPropagation()}}
-                     className='md:size-[500px] w-[325px] h-[400px] p-3 rounded-xl bg-gray-800 flex flex-col text-white shadow-md shadow-gray-700' 
+                     className='md:size-[500px] w-[325px] h-[400px] p-6 rounded-2xl bg-gray-800 flex flex-col text-white shadow-modern select-none' 
                      key='New'
-                     initial={{ y: 40, opacity: 0}}
-                     animate={{ y: 0, opacity: 1}}
-                     exit={{ y: 40, opacity: 0}}
-                     transition={{ duration: 0.25 }}
+                     initial={{ y: 40, opacity: 0, scale: 0.95}}
+                     animate={{ y: 0, opacity: 1, scale: 1}}
+                     exit={{ y: 40, opacity: 0, scale: 0.95}}
+                     transition={{ duration: 0.3, ease: "easeOut" }}
                   >
-                     <Box className='md:my-7 gap-3 text-xl mb-7 mt-5 ml-5 flex place-items-center'>
-                        <button onClick={() => {setVisible(false)}}>
-                           <ArrowBackIosIcon sx={{fontSize:28}}/>
+                     <Box className='md:my-7 gap-4 text-xl mb-7 mt-2 ml-2 flex place-items-center'>
+                        <button 
+                           onClick={() => {setVisible(false)}}
+                           className='p-2 rounded-full hover:bg-white/10 transition-all duration-200 hover-scale-105'
+                        >
+                           <ArrowBackIosIcon sx={{fontSize:28, color: 'lightblue'}}/>
                         </button>
-                        <h2 className='md:text-[2rem] text-2xl font-bold '>{title}</h2>
+                        <h2 className='md:text-[2rem] text-2xl font-bold bg-gradient-to-r from-primary-100 to-secondary-100 bg-clip-text text-transparent'>{title}</h2>
                      </Box>
-                     <Box component='form' onSubmit={(e) => {handleSubmit(e)}} className='md:gap-5 mt-10 gap-2 px-5 flex flex-col'>
+                     <Box component='form' onSubmit={(e) => {handleSubmit(e)}} className='md:gap-6 mt-6 gap-3 px-3 flex flex-col'>
                         {title === "Manage Exercise" || title === "Edit Exercise Name" ? (
                            <>
-                              <Box component='label' htmlFor='exerciseName' className='md:text-[1.5rem] md:mb-1 ml-1 text-lg'>{section}</Box>
+                              <Box component='label' htmlFor='exerciseName' className='md:text-[1.5rem] md:mb-2 ml-1 text-lg font-semibold text-white/90'>{section}</Box>
                               <Autocomplete
                                  options={filteredList}
                                  getOptionLabel={(option) =>  option.name}
@@ -181,7 +184,7 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
                            </>
                         ): title == 'Add New Routine' || title === "Edit Routine Name" ? (
                            <>
-                              <Box component='label' htmlFor='exerciseName' className='md:text-[1.5rem] md:mb-1 ml-1 text-xl'>{section}</Box>
+                              <Box component='label' htmlFor='exerciseName' className='md:text-[1.5rem] md:mb-2 ml-1 text-xl font-semibold text-white/90'>{section}</Box>
                               <TextField
                                  id='exerciseName'
                                  placeholder={placeholder}
@@ -203,7 +206,7 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
                            </>
                         ): title == 'Reset Password' ? (
                            <>
-                              <Box component='label' htmlFor='exerciseName' className='md:text-[1.5rem] md:mb-1 ml-1 text-xl'>{section}</Box>
+                              <Box component='label' htmlFor='exerciseName' className='md:text-[1.5rem] md:mb-2 ml-1 text-xl font-semibold text-white/90'>{section}</Box>
                               <TextField
                                  error={validatedEmail? false : true}
                                  helperText={validatedEmail? null : "Please enter a valid email address"}
@@ -229,7 +232,7 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
                            <>
                               <Box className='flex gap-2'>
                                  <Box className='flex flex-col gap-1'>
-                                    <Box component='label' htmlFor='rep' className='md:text-xl ml-1 text-md'>Enter Rep</Box>
+                                    <Box component='label' htmlFor='rep' className='md:text-xl ml-1 text-md font-semibold text-white/90'>Enter Rep</Box>
                                     <TextField
                                        onChange={(e) => {setEnterRep(Number(e.target.value))}}
                                        id='rep'
@@ -254,7 +257,7 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
                                     />
                                  </Box>
                                  <Box className='flex flex-col gap-1'>
-                                    <Box component='label' htmlFor='weight' className='md:text-xl ml-1 text-md'>Enter Weight (kg)</Box>
+                                    <Box component='label' htmlFor='weight' className='md:text-xl ml-1 text-md font-semibold text-white/90'>Enter Weight (kg)</Box>
                                     <TextField
                                        onChange={(e) => {setEnterWeight(Number(e.target.value))}}
                                        id='weight'
@@ -280,7 +283,7 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
                                  </Box>
                            </Box>
                            <Box className='flex flex-col mt-1'>
-                                 <Box component='label' htmlFor='weight' className='md:text-xl ml-1 text-md mb-1'>Note</Box>
+                                 <Box component='label' htmlFor='weight' className='md:text-xl ml-1 text-md mb-1 font-semibold text-white/90'>Note</Box>
                                  <TextField
                                     id='note'
                                     placeholder='Add your record note?'
@@ -302,7 +305,7 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
                            </Box>
                            </>
                         )}
-                        <Box className={` ${title == 'Set New Record' ? 'my-[40px] md:my-[50px]' : 'my-[100px] md:my-[140px]'}`}>
+                        <Box className={` ${title == 'Set New Record' ? 'my-8 md:my-10' : 'my-16 md:my-20'}`}>
                            <AddNewButton handleClick={handleSubmit} buttonTitle={buttonTitle}/>
                         </Box>
                      </Box>
