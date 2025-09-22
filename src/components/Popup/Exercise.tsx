@@ -16,7 +16,7 @@ import { useFetchData } from '@/src/app/hooks/useFetchData';
 // Server Action
 import { insert, remove } from '@/src/app/action/supabaseAction';
 // Context
-import { useUIDContext } from '@/src/app/routine/RoutineClient';
+import { useUIDContext } from '@/src/app/routine/ClientRoutine';
 // React Query
 import { useQueryClient } from '@tanstack/react-query';
 
@@ -103,7 +103,7 @@ export default function Exercise({routine_id, routineName, vis, onClose}: check)
    <>
    <AnimatePresence onExitComplete={onClose}>
       {visible && (
-         <Box onClick={() => {setVisible(false)}} className="fixed inset-0 z-50 w-screen h-screen flex items-center justify-center bg-black/30 backdrop-blur-sm">
+         <Box onClick={() => {setVisible(false)}} className="fixed inset-0 z-50 w-screen h-screen flex place-items-center justify-center bg-black/5 backdrop-blur-sm">
               
          <AlertPopup setAlertTable={setAlertTable} alertTable={alertTable} startInterval={startInterval} setStartInterval={setStartInterval}/>
   
@@ -112,10 +112,10 @@ export default function Exercise({routine_id, routineName, vis, onClose}: check)
                onClick={(e) => {e.stopPropagation()}}
                className="md:h-[90%] relative bg-gray-800 rounded-xl w-[90%] h-[85%] flex flex-col shadow-md shadow-gray-700"
                key='exercise'
-               initial={{ y: 100, opacity: 0 }}
-               animate={{ y: 0, opacity: 1 }}
-               exit={{ y: 100, opacity: 0 }}
-               transition={{ duration: 0.2 }}
+               initial={{ y: 40, opacity: 0, scale: 0.95}}
+               animate={{ y: 0, opacity: 1, scale: 1}}
+               exit={{ y: 40, opacity: 0, scale: 0.95}}
+               transition={{ duration: 0.3, ease: "easeOut" }}
             >            
                <Box className='flex gap-3 m-5 place-items-center'>
                   <button onClick={() => {setVisible(false)}}>
@@ -123,7 +123,7 @@ export default function Exercise({routine_id, routineName, vis, onClose}: check)
                   </button>
                   <h2 className='text-[2rem] mb-2 font-bold mt-2'>{routineName}</h2>
                </Box>
-               <Box className='bg-transparent rounded-xl w-full h-full flex flex-col overflow-auto scrollbar-hide pb-28 px-2'>
+               <Box className='bg-transparent rounded-xl w-full h-full flex flex-col overflow-auto scrollbar-hide pb-28 px-4'>
                   {isLoading?(
                      <Box className='flex h-full justify-center place-items-center'>
                         <CircularProgress sx={{fontSize:'60'}}/>
@@ -158,7 +158,7 @@ export default function Exercise({routine_id, routineName, vis, onClose}: check)
    </AnimatePresence>
    {openAddNew && (
       <AddNew onClose={() => {setOpenAddNew(false)}} handleAddNew={handleNewExercise} vis={openAddNew} 
-         title='Manage Exercise' buttonTitle='Confirm' section='Exercise Name' placeholder='Enter An Exercise'
+         title='Add New Exercise' buttonTitle='Confirm' section='Exercise Name' placeholder='Enter An Exercise'
       />
    )}
   </>

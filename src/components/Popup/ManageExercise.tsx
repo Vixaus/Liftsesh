@@ -22,7 +22,7 @@ import { Timestamp } from 'next/dist/server/lib/cache-handlers/types';
 // Server Action
 import { insert, remove } from '@/src/app/action/supabaseAction';
 // Context 
-import { useUIDContext } from '@/src/app/routine/RoutineClient';
+import { useUIDContext } from '@/src/app/routine/ClientRoutine';
 // React Query
 import { useQueryClient } from '@tanstack/react-query';
 
@@ -176,32 +176,32 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
     <>
     <AnimatePresence onExitComplete={onClose}>
     {visible && (
-        <Box onClick={() => {setVisible(false)}} className='fixed inset-0 z-50 w-screen h-screen flex place-items-center justify-center text-white bg-transparent'>
+        <Box onClick={() => {setVisible(false)}} className="fixed inset-0 z-50 w-screen h-screen flex place-items-center justify-center">
          <AlertPopup setAlertTable={setAlertTable} alertTable={alertTable} setStartInterval={setStartInterval} startInterval={startInterval}/>
             <motion.div
                 layout
                 onClick={(e) => {e.stopPropagation()}}
                 className="md:h-[90%] relative bg-gray-800 rounded-xl w-[90%] h-[85%] flex flex-col shadow-md shadow-gray-700"
                 key='manage'
-                initial={{ y: 0, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                exit={{ y: 0, opacity: 0 }}
-                transition={{ duration: 0.2 }}
+                initial={{ y: 40, opacity: 0, scale: 0.95}}
+                animate={{ y: 0, opacity: 1, scale: 1}}
+                exit={{ y: 40, opacity: 0, scale: 0.95}}
+                transition={{ duration: 0.3, ease: "easeOut" }}
             >
-                <Box className='flex gap-3 mt-9 m-5 place-items-center'>
+                <Box className='flex gap-3 m-5 place-items-center'>
                     <button onClick={() => {setVisible(false)}}>
                         <ArrowBackIosIcon sx={{fontSize:28}}/>
                     </button>
-                    <h2 className='text-[1.5rem] font-bold'>{exerciseName}</h2>
+                    <h2 className='text-[2rem] mb-2 font-bold mt-2'>{exerciseName}</h2>
                 </Box>
                 <Box className='md:justify-center flex gap-5 px-5'>
                     
-                    <Box className='md:w-[50%] w-[60%] absolute bottom-2 left-1/2 -translate-x-1/2 py-5'>
+                    <Box className='md:w-[50%] w-[60%] absolute bottom-[1rem] md:bottom-[2rem] left-1/2 -translate-x-1/2 py-5'>
                         <AddNewButton handleClick={handleOpenNewRecord} buttonTitle='New Record'/>
                     </Box>
                 </Box>               
-                <Box className='bg-transparent rounded-xl w-full h-full flex flex-col overflow-auto scrollbar-hide pb-24 px-6 py-2'>
-                    <Box className='flex flex-col h-full w-full overflow-auto scrollbar-hide gap-3'>
+                <Box className='bg-transparent rounded-xl w-full h-full flex flex-col overflow-auto custom-scrollbar pb-28 px-4'>
+                    <Box className='flex flex-col h-full w-full overflow-auto custom-scrollbar gap-3'>
                         {isLoading?(
                            <Box className='flex h-full justify-center place-items-center'>
                               <CircularProgress sx={{fontSize:'60'}}/>

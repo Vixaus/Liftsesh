@@ -64,21 +64,23 @@ const Page = ({ newUser, image: imageUrl, user_id, uEmail}: check) => {
             transition={{ duration: 0.5 }}
           >
 
-            <Box className='flex place-items-center gap-5 pt-10 px-5 pb-[75px]
-                            md:pt-[50px] md:px-[50px] md:pb-[75px] md:gap-10'>
-
-               <Image priority width='150' height='500' className='md:size-[150px] md:border-4 size-[100px] border-2 border-gray-700 rounded-[50%] z-10 object-cover' src={`${imageUrl}`} alt="pfp" />
+            <Box className='flex place-items-center gap-5 pt-10 px-5
+                            md:pt-[50px] md:px-7 md:pb-16 pb-16 md:gap-10'>
+               <Box className='rounded-[50%] bg-gradient-to-r from-primary-200 to-secondary-100 p-1'>
+                  <Image priority width='150' height='500' className='md:size-[150px] size-[100px] rounded-[50%] z-10 object-cover shadow-modern' src={`${imageUrl}`} alt="pfp" />
+               </Box>
+              
                 
                 <Box className='md:flex-row md:gap-3 md:text-[2.5rem] text-white text-2xl flex flex-col gap-1'>
-                  <span className='font-semibold'>Welcome Back</span>
-                  <span className='font-bold'>{username}</span>
+                  <span className='font-semibold text-white/80 py-2'>Welcome Back</span>
+                  <span className='font-bold bg-gradient-to-r from-primary-200 to-secondary-100 bg-clip-text text-transparent py-2'>{username}</span>
                 </Box>
             </Box>
 
-            <Box className='h-[calc(100vh-280px)] text-white grid grid-cols-2 grid-rows-10 px-5 gap-5
-                            md:h-[100vh-100px] md:px-[50px]'>
-              <Box className='md:mb-10 relative bg-gray-800 col-span-2 row-span-5 rounded-xl mb-5 flex flex-col'>
-                <h1 className={`${title}`}>Routine Preview</h1>
+            <Box className='h-[calc(100vh-280px)] text-white grid grid-cols-2 grid-rows-10 px-5 gap-6
+                            md:h-[100vh-100px] md:px-7'>
+              <Box className='md:mb-10 relative glass-blue col-span-2 row-span-5 rounded-2xl mb-5 flex flex-col shadow-modern'>
+                <h1 className={`${title} text-white font-bold`}>Routine Preview</h1>
 
                 <Box className='w-full h-full mx-auto overflow-y-auto scrollbar-hide p-4 mb-5'>
                  {isLoading?(
@@ -108,12 +110,12 @@ const Page = ({ newUser, image: imageUrl, user_id, uEmail}: check) => {
                 </Box>
               </Box>
 
-              <Box className='relative flex bg-gray-800 col-span-1 row-span-4 rounded-xl'>
-                <h2 className={`${title}`}>Streak</h2>
+              <Box className='relative flex glass-blue col-span-1 row-span-4 rounded-2xl shadow-modern'>
+                <h2 className={`${title} text-white font-bold`}>Streak</h2>
                 <p className='md:text-[40px] mx-auto my-auto text-[20px] text-white/50'>Coming soon</p>
               </Box>
-              <Box className='relative flex bg-gray-800 col-span-1 row-span-4 rounded-xl'>
-                  <h2 className={`${title}`}>Ads</h2>
+              <Box className='relative flex glass-blue col-span-1 row-span-4 rounded-2xl shadow-modern'>
+                  <h2 className={`${title} text-white font-bold`}>Ads</h2>
                   <p className='md:text-[40px] mx-auto my-auto text-[20px] text-white/50'>Need some</p>
               </Box>
             </Box>

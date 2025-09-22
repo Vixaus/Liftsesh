@@ -39,7 +39,7 @@ const NavBar = () => {
 
   return (
     <>
-    <Box className='md:flex hidden fixed min-h-full bg-gray-800 justify-end px-5 w-[75px] select-none border-r border-white/10'>
+    <Box className='md:flex hidden fixed min-h-full glass-blue justify-end px-5 w-[75px] select-none border-r border-white/10'>
       <Box className='relative top-3 right-1/2 translate-x-1/2 translate-y-3'>
         <Box component='ul' className='h-full flex flex-col mt-10 gap-8'>
           <li>
@@ -73,7 +73,7 @@ const NavBar = () => {
       </Box>
     </Box>
 
-    <Box className='max-md:flex hidden relative z-40 min-w-full glass-dark justify-start h-14 gap-3 border-b border-white/20 select-none'>
+    <Box className='max-md:flex hidden relative z-40 min-w-full glass-blue justify-start h-14 gap-3 border-b border-white/20 select-none'>
       <Link href='/home' className='ml-5 my-auto'>
         <Image width={100} height={500} src="/images/logo.svg" alt="logo image" />
       </Link>
@@ -83,13 +83,13 @@ const NavBar = () => {
       <AnimatePresence>
         {menu && (
           <motion.div 
-            className='absolute w-screen top-[54px] glass-dark text-white shadow-modern'
+            className='absolute w-screen top-[54px] bg-gray-800 text-white shadow-modern'
             layout
             key='navbar'
-            initial={{ y: -20, opacity: 0 }}
+            initial={{ y: 0, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -20, opacity: 0 }}
-            transition={{ duration: 0.3, ease: "easeOut" }}
+            exit={{ y: 0, opacity: 0 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
           >
 
             <Box component='ul' className={`flex flex-col`}>

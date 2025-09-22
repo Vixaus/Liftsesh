@@ -47,7 +47,7 @@ const Page = () => {
             >
                <Box id='about' className='lg:flex-row flex lg:pt-10 flex-col justify-center place-items-center pt-28 px-10 overflow-y-auto scroll-smooth'>
                   <Box className='flex flex-col'>
-                     <h1 className='lg:text-[60px] text-[45px] text-white font-bold bg-gradient-to-r from-primary-400 to-secondary-400 bg-clip-text text-transparent'>Record your workout <br /> seamlessly</h1>
+                     <h1 className='lg:text-[60px] text-[45px] text-white font-bold'>Record your workout <br /> seamlessly</h1>
                      <p className='lg:text-[24px] text-[18px] text-white/80 mb-8 leading-relaxed'>The best free workout tracking web application, <br /> 
                         never worry about paying to track your workout again.
                      </p>
@@ -94,13 +94,13 @@ const Page = () => {
                </Box>
 
                <Box id='features' className='max-lg:place-items-center flex flex-col'>
-                  <h2 className='lg:text-[50px] lg:pt-[150px] pt-[100px] text-[40px] mx-auto font-bold mb-16 text-white select-none bg-gradient-to-r from-primary-400 to-secondary-400 bg-clip-text text-transparent'>Why choose us</h2>
+                  <h2 className='lg:text-[50px] lg:pt-[150px] pt-[100px] text-[40px] mx-auto font-bold mb-16 text-white select-none'>Why choose us</h2>
                   <Box className='lg:flex-row lg:gap-5 flex-col flex justify-center gap-10 pb-10'>
                      
-                     <Box className='glass p-2 rounded-2xl w-[300px] hover-scale-105 shadow-modern'>
-                        <Box className='lg:pb-10 flex flex-col p-5 pt-10 rounded-xl bg-white/5 backdrop-blur-sm
-                              hover:bg-white/20 transition-all duration-200'>
-                           <QueryBuilderOutlinedIcon sx={{fontSize: 60, color: '#42a5f5'}}/>
+                     <Box className='glass-blue p-2 rounded-2xl w-[300px] hover-scale-105 shadow-modern'>
+                        <Box className='lg:pb-10 flex flex-col p-5 pt-10 rounded-xl glass-dark backdrop-blur-sm
+                              hover:bg-white/5 transition-all duration-200'>
+                           <QueryBuilderOutlinedIcon sx={{fontSize: 60, color: 'white'}}/>
                            <h3 className='text-xl font-bold ml-2 mt-5 text-white'>Real time Update</h3>
                            <p className='ml-2 mt-2 text-white/80'>
                            See your workout progress update instantly as you log each set and rep. 
@@ -111,10 +111,10 @@ const Page = () => {
                         </Box>
                      </Box>
 
-                     <Box className='glass p-2 rounded-2xl w-[300px] hover-scale-105 shadow-modern'>
-                        <Box className='lg:pb-10 flex flex-col p-5 pt-10 rounded-xl bg-white/10 backdrop-blur-sm
-                              hover:bg-white/20 transition-all duration-200'>
-                           <EmojiEventsOutlinedIcon sx={{fontSize: 60, color: '#42a5f5'}}/>
+                     <Box className='glass-blue p-2 rounded-2xl w-[300px] hover-scale-105 shadow-modern'>
+                        <Box className='lg:pb-10 flex flex-col p-5 pt-10 rounded-xl glass-dark backdrop-blur-sm
+                              hover:bg-white/5 transition-all duration-200'>
+                           <EmojiEventsOutlinedIcon sx={{fontSize: 60, color: 'white'}}/>
                            <h3 className='text-xl font-bold ml-2 mt-5 text-white'>Everything is free</h3>
                            <p className='ml-2 mt-2 text-white/80'>
                               Access our full-featured workout tracking platform without spending a penny. 
@@ -125,10 +125,10 @@ const Page = () => {
                         </Box>
                      </Box>
 
-                        <Box className='glass p-2 rounded-2xl w-[300px] hover-scale-105 shadow-modern'>
-                           <Box className='lg:pb-10 flex flex-col p-5 pt-10 rounded-xl bg-white/10 backdrop-blur-sm
-                                 hover:bg-white/20 transition-all duration-200'>
-                              <QueryStatsIcon sx={{fontSize: 60, color: '#42a5f5'}}/>
+                        <Box className='glass-blue p-2 rounded-2xl w-[300px] hover-scale-105 shadow-modern'>
+                           <Box className='lg:pb-10 flex flex-col p-5 pt-10 rounded-xl glass-dark backdrop-blur-sm
+                                 hover:bg-white/5 transition-all duration-200'>
+                              <QueryStatsIcon sx={{fontSize: 60, color: 'white'}}/>
                               <h3 className='text-xl font-bold ml-2 mt-5 text-white'>Analytics</h3>
                               <p className='ml-2 mt-2 text-white/80'>
                                  Understand your progress with detailed, easy-to-read charts for every exercise. 
@@ -143,7 +143,7 @@ const Page = () => {
                </Box>
 
                <Box id='tutorial' className='lg:pt-[150px] pt-[100px] pb-[100px] flex flex-col'>
-                  <h2 className='lg:text-[50px] text-[40px] text-white mx-auto font-bold select-none mb-16 text-center bg-gradient-to-r from-primary-400 to-secondary-400 bg-clip-text text-transparent'>Keep up your <br className='max-lg:inline hidden'/>Progress</h2>
+                  <h2 className='lg:text-[50px] text-[40px] text-white mx-auto font-bold select-none mb-16 text-center'>Keep up your <br className='max-lg:inline hidden'/>Progress</h2>
                   <Box className='flex flex-col place-items-center'>
                      <Box className='2xl:w-[50%] lg:flex-row flex-col-reverse flex px-10 p-3 gap-5'>
                         <Image className='rounded-2xl select-none object-cover border-2 border-blue-500/30' width='500' height='100' src='/images/tutorial_1.svg' alt='demo'></Image>

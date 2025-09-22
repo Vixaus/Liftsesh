@@ -103,9 +103,9 @@ const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0
 
   return (
     <>
-        <Box onClick={handleManage} className='flex flex-col gap-10 border-b-2 border-white/25 py-2 place-items-center cursor-pointer'>
-            <Box className='md:gap-4 w-full h-[70px] flex gap-2 place-items-center ml-7 mr-7 bg-black/10 p-5 rounded-lg'>
-                    <h2 className='text-lg truncate max-w-full'>{title}</h2>
+        <Box onClick={handleManage} className='flex flex-col gap-10 border-b border-white/40 py-3 place-items-center cursor-pointer hover-scale-101 transition-all duration-200'>
+            <Box className='md:gap-4 w-full h-[70px] flex gap-2 place-items-center ml-7 mr-7 glass-dark p-5 rounded-xl shadow-modern'>
+                    <h2 className='text-lg font-semibold truncate max-w-full text-white'>{title}</h2>
                 <Box className='md:gap-3 w-full flex flex-1 flex-row-reverse place-items-center gap-2'>
                     {page !== 0? (
                         <>
@@ -126,7 +126,7 @@ const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0
                                 handleRemove(remove_key);
                                 e.stopPropagation();
                             }}
-                            className={`bg-red-600 ${IconBg} hover-scale-110`}>
+                            className={`bg-gradient-to-r from-red-500 to-red-600 ${IconBg} hover-scale-110 shadow-modern transition-all duration-200`}>
                             <CloseIcon sx={{color:'white'}}/>
                         </button>
 
@@ -134,7 +134,7 @@ const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0
                                 handleEdit();
                                 e.stopPropagation();
                             }} 
-                            className={`bg-green-500 ${IconBg} hover-scale-110`}>
+                            className={`bg-gradient-to-r from-green-500 to-green-600 ${IconBg} hover-scale-110 shadow-modern transition-all duration-200`}>
 
                             <EditIcon sx={{color: 'white'}}/>
                         </button>
@@ -144,7 +144,7 @@ const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0
                               setVisChart(true)
                               e.stopPropagation();
                            }} 
-                              className={`bg-yellow-500 ${IconBg} hover-scale-110`}>
+                              className={`bg-gradient-to-r from-yellow-500 to-yellow-600 ${IconBg} hover-scale-110 shadow-modern transition-all duration-200`}>
 
                               <TrendingUpIcon sx={{color: 'white'}}/>
                            </button>

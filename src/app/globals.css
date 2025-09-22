@@ -33,20 +33,30 @@ body {
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: linear-gradient(45deg, #42a5f5 0%, #1976d2 100%);
+  background: linear-gradient(45deg, #4c6981 0%, #355474 100%);
   border-radius: 10px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(45deg, #1e88e5 0%, #1565c0 100%);
+  background: linear-gradient(45deg, #84aacc 0%, #436c9b 100%);
 }
 
 /* Modern hover effects */
+
 .hover-scale-105 {
    transition: all 200ms ease-out;
 }
+
 .hover-scale-105:hover {
    transform: scale(1.05);
+}
+
+.hover-scale-101 {
+   transition: all 200ms ease-out;
+}
+
+.hover-scale-101:hover {
+   transform: scale(1.01);
 }
 
 .hover-scale-110 {
@@ -78,6 +88,12 @@ body {
   backdrop-filter: blur(15px);
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
+
+.glass-blue {
+   background: rgba(0, 57, 122, 0.2);
+   backdrop-filter: blur(15px);
+ }
+ 
 
 /* Modern gradient backgrounds */
 .gradient-primary {
@@ -161,4 +177,45 @@ body {
   box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
   background: rgba(255, 255, 255, 0.15);
   border-color: rgba(66, 165, 245, 0.5);
+}
+
+/* Modern Calendar workout indicators */
+.workout-day::after {
+  content: '';
+  position: absolute;
+  bottom: -21px;
+  right: 4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff6b35 0%, #ff8a65 100%);
+  box-shadow: 0 0 8px rgba(255, 107, 53, 0.8), 0 0 16px rgba(255, 107, 53, 0.4);
+  z-index: 100;
+  animation: pulse-glow 2s infinite;
+}
+
+@media (min-width: 768px) {
+  .workout-day::after {
+    bottom: -26px;
+    right: 4px;
+    width: 10px;
+    height: 10px;
+    box-shadow: 0 0 12px rgba(255, 107, 53, 0.8), 0 0 24px rgba(255, 107, 53, 0.4);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.8;
+  }
+}
+
+/* Ensure workout indicators are always visible on selected days */
+.Mui-selected.workout-day::after {
+  z-index: 1000 !important;
 }

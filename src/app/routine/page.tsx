@@ -5,7 +5,7 @@ import { redirect } from 'next/navigation'
 // Supabase
 import { createClient } from '@/src/supabase/server'
 // Component
-import RoutineClient from './RoutineClient'
+import ClientRoutine from './ClientRoutine'
 
 export default async function ProtectedRoute() {
 
@@ -21,6 +21,6 @@ export default async function ProtectedRoute() {
    const userId = user?.id || ''
 
    return (
-      <RoutineClient user_id={userId} email={userEmail}/>
+      <ClientRoutine user_id={userId} email={userEmail}/>
    )
 }

@@ -119,10 +119,10 @@ const Page = ({ user_id, email }: any ) => {
                transition={{ duration: 0.5 }}
             >
 
-            <h1 className='md:text-[2rem] text-[1.6rem]  font-bold mb-2'>Routine</h1>
+            <h1 className='md:text-[2rem] text-[1.6rem] font-bold mb-2 text-white'>Routine</h1>
 
-            <Box className='relative h-full min-h-0 bg-gray-800 rounded-xl'>
-               <Box className='md:p-4 h-full flex flex-col gap-2 overflow-auto scrollbar-hide pb-36 p-2'>
+            <Box className='relative h-full min-h-0 rounded-2xl bg-gray-800 shadow-modern'>
+               <Box className='md:p-4 h-full flex flex-col gap-3 overflow-auto custom-scrollbar pb-36 p-3'>
                   {isLoading?(
                   <Box className='flex h-full justify-center place-items-center'>
                      <CircularProgress sx={{fontSize:'60'}}/>

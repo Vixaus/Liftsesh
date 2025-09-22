@@ -37,23 +37,23 @@ const ExerciseHistory = ({ removeList,  upDateList, exercise_id, rep, weight, da
   return (
     <>
       {date? (
-        <h4 className='md:text-xl ml-1 mb-2'>{date}</h4>
+        <h4 className='md:text-xl ml-1 mb-2 text-white font-semibold'>{date}</h4>
       ) : null}
-      <Box className={`md:text-xl md:px-5 md:py-3 flex place-items-center bg-gray-700/50 rounded-t-lg py-2 px-3`}>
-          <span>{time}</span>
+      <Box className={`md:text-xl md:px-5 md:py-3 flex place-items-center glass-dark rounded-t-lg py-2 px-3 shadow-modern`}>
+          <span className='text-white'>{time}</span>
           <Box component='form' onSubmit={(e) => handleEdit(e)} className='md:gap-10 flex flex-1 flex-row-reverse place-items-center font-bold'>
               <Box className='flex gap-2'>
                 {openEdit? (
-                  <button type='submit' className={`bg-green-500 size-[30px] rounded-lg flex place-items-center justify-center hover-scale-110`}>
+                  <button type='submit' className={`bg-gradient-to-r from-green-500 to-green-600 size-[30px] rounded-lg flex place-items-center justify-center hover-scale-110 shadow-modern transition-all duration-200`}>
                   <CheckIcon sx={{color:'white'}}/>
                 </button>
                 ):(
-                  <Box onClick={() => {setOpenEdit(true)}} className={`bg-yellow-500 size-[30px] rounded-lg flex place-items-center justify-center cursor-pointer hover-scale-110`}>
+                  <Box onClick={() => {setOpenEdit(true)}} className={`bg-gradient-to-r from-yellow-500 to-yellow-600 size-[30px] rounded-lg flex place-items-center justify-center cursor-pointer hover-scale-110 shadow-modern transition-all duration-200`}>
                   <EditIcon sx={{color:'white'}}/>
                 </Box>
                 )  
                 }
-                <Box onClick={() => removeList(exercise_id)} className={`bg-red-600 size-[30px] rounded-lg flex place-items-center justify-center cursor-pointer hover-scale-110`}>
+                <Box onClick={() => removeList(exercise_id)} className={`bg-gradient-to-r from-red-500 to-red-600 size-[30px] rounded-lg flex place-items-center justify-center cursor-pointer hover-scale-110 shadow-modern transition-all duration-200`}>
                   <CloseIcon sx={{color:'white'}}/>
                 </Box>
               </Box>
@@ -116,21 +116,21 @@ const ExerciseHistory = ({ removeList,  upDateList, exercise_id, rep, weight, da
             ):(
               <>
               <Box className='flex gap-1'>
-                <span>{weight}</span>
-                <span className='mr-3'>kg</span>
+                <span className='text-white'>{weight}</span>
+                <span className='mr-3 text-white/70'>kg</span>
               </Box>
               <Box className='flex gap-1'>
-                <span>{rep}</span>
-                <span className='mr-2'>rep</span>
+                <span className='text-white'>{rep}</span>
+                <span className='mr-2 text-white/70'>rep</span>
               </Box>
               </>
             )}
           </Box>
       </Box>
-      <Box className={`bg-gray-700/50 rounded-b-lg flex flex-row-reverse border-b-2 border-white/20`}>
+      <Box className={`glass-dark rounded-b-lg flex flex-row-reverse border-b border-white/10`}>
       {openEdit? (
         <TextField
-          id='editWeight'
+          id='editNote'
           onChange={(e) => setNewNote(e.target.value)}
           placeholder='Edit note'
           slotProps={{
@@ -146,7 +146,7 @@ const ExerciseHistory = ({ removeList,  upDateList, exercise_id, rep, weight, da
               xs:'14px',
               md: '20px'
             },
-            marginBottom: '10px',
+            margin: '10px',
             width:{
               xs: '205px',
               md: '525px'

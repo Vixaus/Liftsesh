@@ -164,14 +164,17 @@ useEffect(()=>{
           exit={{ x: 0, opacity: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <h1 className='md:text-[2rem] text-[1.6rem] font-bold mb-2'>Setting</h1>
-          <Box className='flex flex-col h-full w-full bg-gray-800 rounded-xl p-3 overflow-auto scrollbar-hide'>
-            <Box className={`md:h-[200px] md:justify-start flex place-items-center justify-center bg-gray-900 h-[150px] w-full ${moreDetail? "rounded-t-xl" : "rounded-xl"}`}>
+          <h1 className='md:text-[2rem] text-[1.6rem] font-bold mb-2 text-white'>Setting</h1>
+          <Box className='flex flex-col h-full w-full glass-blue rounded-2xl p-3 overflow-auto custom-scrollbar shadow-modern'>
+            <Box className={`md:h-[200px] md:justify-start flex place-items-center justify-center glass h-[150px] w-full ${moreDetail? "rounded-t-xl" : "rounded-xl"}`}>
 
                 <Box className='md:ml-[50px] relative'>
-                  <Image priority width='150' height='500' className='md:size-[150px] md:border-4 size-[100px] border-2 border-gray-700 rounded-[50%] z-10 object-cover' src={`${imageUrl}`} alt="pfp" />
-                  <Box component='label' htmlFor='uploadPfp' className='md:right-2 absolute bottom-0 right-0 bg-yellow-500 rounded-[50%] p-[2px] z-20 cursor-pointer'>
-                    <EditIcon/>
+                  <Box className='rounded-[50%] bg-gradient-to-r from-primary-200 to-secondary-100 p-1'>
+                     <Image priority width='150' height='500' className='md:size-[150px] size-[100px] rounded-[50%] z-10 object-cover shadow-modern' src={`${imageUrl}`} alt="pfp" />
+                  </Box>
+                  
+                  <Box component='label' htmlFor='uploadPfp' className='md:right-2 absolute bottom-0 right-0 bg-gradient-to-r from-primary-500 to-secondary-500 rounded-[50%] p-[2px] z-20 cursor-pointer hover-scale-105 transition-all duration-200'>
+                    <EditIcon sx={{ color: 'white' }}/>
                   </Box>
 
                   <Box 
@@ -187,9 +190,9 @@ useEffect(()=>{
                   />
                 </Box>
                 <Box className='md:ml-10 md:gap-3 flex flex-col ml-7 gap-2'>
-                  <h2 className='md:text-3xl text-2xl font-bold'>{oldUsername}</h2>
-                    <button onClick={() => setMoreDetail(!moreDetail)} className='flex gap-1'>
-                      <span className='md:text-lg text-md text-white/50'>See more detail</span>
+                  <h2 className='md:text-3xl text-2xl font-bold bg-gradient-to-r from-primary-200 to-secondary-100 bg-clip-text text-transparent'>{oldUsername}</h2>
+                    <button onClick={() => setMoreDetail(!moreDetail)} className='flex gap-1 hover-scale-105 transition-all duration-200'>
+                      <span className='md:text-lg text-md text-white/70'>See more detail</span>
                       <motion.div
                           className='z-20'
                           animate={{ rotate: moreDetail ? 0 : -90 }}
@@ -206,7 +209,7 @@ useEffect(()=>{
             <AnimatePresence>
               {moreDetail && (
                 <motion.div
-                    className={`bg-gray-900 w-full rounded-b-xl px-3 flex flex-col gap-3`}
+                    className={`pt-5 glass w-full rounded-b-xl px-3 flex flex-col gap-3`}
                     key='detailDropDown'
                     initial={{ y: -20, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}

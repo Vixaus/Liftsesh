@@ -102,22 +102,22 @@ const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
    return (
      <AnimatePresence onExitComplete={onClose}>
          {visible && (
-               <Box onClick={() => setVisible(false)} className={`fixed inset-0 z-50 min-h-screen grid place-items-center bg-black/30 backdrop-blur-sm`}>
+               <Box onClick={() => setVisible(false)} className="fixed inset-0 z-50 w-screen h-screen flex place-items-center justify-center bg-black/5 backdrop-blur-sm">
                   <motion.div
                      layout
                      onClick={(e) => {e.stopPropagation()}}
-                     className='md:size-[500px] w-[325px] h-[440px] p-3 rounded-xl bg-gray-800 flex flex-col text-white shadow-md shadow-gray-700' 
-                     key='New'
-                     initial={{ y: 40, opacity: 0 }}
-                     animate={{ y: 0, opacity: 1 }}
-                     exit={{ y: 40, opacity: 0 }}
-                     transition={{ duration: 0.25 }}
+                     className='md:w-[700px] md:h-[600px] w-[380px] h-[550px] p-6 rounded-2xl bg-gray-800 flex flex-col text-white shadow-modern' 
+                     key='chart'
+                     initial={{ y: 100, opacity: 0, scale: 0.95 }}
+                     animate={{ y: 0, opacity: 1, scale: 1 }}
+                     exit={{ y: 100, opacity: 0, scale: 0.95 }}
+                     transition={{ duration: 0.3, ease: "easeOut" }}
                   >
-                     <Box className='md:my-7 gap-3 text-xl m-5 ml-5 flex place-items-center'>
-                        <button onClick={() => setVisible(false)}>
-                           <ArrowBackIosIcon sx={{fontSize:28}}/>
+                     <Box className='flex gap-3 mb-4 place-items-center'>
+                        <button onClick={() => setVisible(false)} className='p-2 rounded-full hover:bg-white/10 transition-all duration-200 hover-scale-105'>
+                           <ArrowBackIosIcon sx={{fontSize:28, color: 'white'}}/>
                         </button>
-                        <h2 className='md:text-[2rem] text-2xl font-bold '>{exerciseName}</h2>
+                        <h2 className='md:text-[2rem] text-2xl font-bold text-white'>{exerciseName}</h2>
                      </Box>
 
                      <Box className='flex flex-col place-items-center gap-5'>
@@ -127,35 +127,68 @@ const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
                            exclusive
                            onChange={handleChangeTime}
                            aria-label="timestamp"
+                           sx={{
+                              '& .MuiToggleButton-root': {
+                                 color: 'white',
+                                 borderColor: 'rgba(255, 255, 255, 0.2)',
+                                 backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                                 borderRadius: '12px',
+                                 margin: '0 4px',
+                                 padding: '8px 16px',
+                                 fontWeight: '600',
+                                 transition: 'all 0.3s ease',
+                                 '&:hover': {
+                                    backgroundColor: 'rgba(66, 165, 245, 0.2)',
+                                    borderColor: 'rgba(66, 165, 245, 0.5)',
+                                    transform: 'translateY(-2px)',
+                                    boxShadow: '0 4px 12px rgba(66, 165, 245, 0.3)'
+                                 },
+                                 '&.Mui-selected': {
+                                    backgroundColor: 'linear-gradient(135deg, #42a5f5 0%, #1976d2 100%)',
+                                    borderColor: '#42a5f5',
+                                    color: 'white',
+                                    boxShadow: '0 4px 12px rgba(66, 165, 245, 0.4)',
+                                    '&:hover': {
+                                       backgroundColor: 'linear-gradient(135deg, #1976d2 0%, #1565c0 100%)'
+                                    }
+                                 }
+                              }
+                           }}
                         >
-                           <ToggleButton sx={{ color: 'white', borderColor: 'white', textWrap: 'nowrap', width: {xs: 60, md: 100}, py: {xs: 0.2, md: 0.5} }} value={1}> 
-                              1M 
-                           </ToggleButton>
-                           <ToggleButton sx={{ color: 'white', borderColor: 'white', textWrap: 'nowrap', width: {xs: 60, md: 100}, py: {xs: 0.2, md: 0.5} }} value={3}> 
-                              3M 
-                           </ToggleButton>
-                           <ToggleButton sx={{ color: 'white', borderColor: 'white', textWrap: 'nowrap', width: {xs: 60, md: 100}, py: {xs: 0.2, md: 0.5} }} value={6}> 
-                              6M 
-                           </ToggleButton>
-                           <ToggleButton sx={{ color: 'white', borderColor: 'white', textWrap: 'nowrap', width: {xs: 60, md: 100}, py: {xs: 0.2, md: 0.5} }} value={12}> 
-                              1Y 
-                           </ToggleButton>
+                           <ToggleButton value={1}>1M</ToggleButton>
+                           <ToggleButton value={3}>3M</ToggleButton>
+                           <ToggleButton value={6}>6M</ToggleButton>
+                           <ToggleButton value={12}>1Y</ToggleButton>
                         </ToggleButtonGroup>
 
-                        <Box className=' md:h-[270px] w-full flex justify-center rounded-xl h-[200px] bg-gray-500/20'>
+                        <Box className='md:h-[380px] md:py-4 w-full flex justify-center rounded-2xl h-[280px] py-2 glass-dark shadow-modern'>
                            {chartType === 'repNweight' && !loading ? (
                               <LineChart
                                  dataset={chartData}
                                  xAxis={[{
                                     scaleType: 'time',
                                     dataKey: 'created_at',
-                                    tickNumber: 0,
+                                    tickNumber: 6,
                                     valueFormatter: (v) => format(v as Date, 'd MMM yy'),
+                                    tickLabelStyle: { fontSize: 12, fill: 'rgba(255, 255, 255, 0.8)' }
                                  }]}
 
                                  yAxis={[
-                                    { id: 'weight', min: 0, label: 'Weight (kg)'},       
-                                    { id: 'reps',   min: 0, label: 'Reps', position: 'right'}
+                                    { 
+                                       id: 'weight', 
+                                       min: 0, 
+                                       label: 'Weight (kg)',
+                                       labelStyle: { fontSize: 14, fill: 'white', fontWeight: '700' },
+                                       tickLabelStyle: { fontSize: 12, fill: 'rgba(255, 255, 255, 0.8)' }
+                                    },       
+                                    { 
+                                       id: 'reps',   
+                                       min: 0, 
+                                       label: 'Reps', 
+                                       position: 'right',
+                                       labelStyle: { fontSize: 14, fill: 'white', fontWeight: '700' },
+                                       tickLabelStyle: { fontSize: 12, fill: 'rgba(255, 255, 255, 0.8)' }
+                                    }
                                  ]}
 
                                  series={[
@@ -164,7 +197,7 @@ const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
                                        dataKey: 'weight',
                                        yAxisId: 'weight',
                                        label: 'Weight (kg)',
-                                       color: '#7aa2ff',
+                                       color: '#42a5f5',
                                        valueFormatter: (v) => `${v} kg`,
                                        showMark: true,
                                     },
@@ -173,22 +206,38 @@ const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
                                        dataKey: 'rep',
                                        yAxisId: 'reps',
                                        label: 'Reps',
-                                       color: '#ffb74d',
+                                       color: '#66bb6a',
                                        valueFormatter: (v) => `${v} reps`,
                                        showMark: true,
                                     },
                                  ]}
 
                                  sx={{
-                                    '& .MuiChartsAxis-line':      { stroke: 'white !important' },
-                                    '& .MuiChartsAxis-tick':      { stroke: 'white !important' },
-                                    '& .MuiChartsAxis-tickLabel': { fill:   'white !important' },
-                                    '& .MuiChartsAxis-label':     { fill:   'white !important' },
-                                    '& .MuiChartsGrid-line':      { stroke: 'white !important' },
-                                    '& .MuiChartsLegend-root':    { color:  'white !important' },
+                                    width: '100%',
+                                    height: '100%',
+                                    '& .MuiChartsAxis-line':      { stroke: 'rgba(255, 255, 255, 0.4) !important', strokeWidth: 2 },
+                                    '& .MuiChartsAxis-tick':      { stroke: 'rgba(255, 255, 255, 0.4) !important', strokeWidth: 1.5 },
+                                    '& .MuiChartsAxis-tickLabel': { fill: 'rgba(255, 255, 255, 0.9) !important', fontSize: '13px', fontWeight: '500' },
+                                    '& .MuiChartsAxis-label':     { fill: 'white !important', fontSize: '16px', fontWeight: '700' },
+                                    '& .MuiChartsGrid-line':      { stroke: 'rgba(255, 255, 255, 0.15) !important', strokeWidth: 1 },
+                                    '& .MuiChartsLegend-root':    { color: 'white !important', fontSize: '14px', fontWeight: '600' },
+                                    '& .MuiChartsTooltip-root':   { 
+                                       backgroundColor: 'rgba(0, 0, 0, 0.9) !important', 
+                                       border: '1px solid rgba(255, 255, 255, 0.3) !important', 
+                                       borderRadius: '12px !important',
+                                       backdropFilter: 'blur(10px) !important',
+                                       boxShadow: '0 8px 32px rgba(0, 0, 0, 0.5) !important'
+                                    },
+                                    '& .MuiChartsLine-root':      { strokeWidth: 3 },
+                                    '& .MuiChartsMark-root':      { 
+                                       fill: 'white !important',
+                                       stroke: 'white !important',
+                                       strokeWidth: 2,
+                                       r: 6
+                                    }
                                  }}
 
-                                 height={260}
+                                 height={350}
                               />
 
                            ) : chartType === 'volume' && !loading ? (
@@ -198,33 +247,55 @@ const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
                                  xAxis={[{
                                     scaleType: 'time',
                                     dataKey: 'created_at',
-                                    tickNumber: 0,
+                                    tickNumber: 6,
                                     valueFormatter: (v) => format(v as Date, 'd MMM yy'),
+                                    tickLabelStyle: { fontSize: 12, fill: 'rgba(255, 255, 255, 0.8)' }
                                  }]}
 
                                  yAxis={[
-                                    { min: 0, label: 'Volume' },       
+                                    { 
+                                       min: 0, 
+                                       label: 'Volume',
+                                       labelStyle: { fontSize: 14, fill: 'white', fontWeight: '700' },
+                                       tickLabelStyle: { fontSize: 12, fill: 'rgba(255, 255, 255, 0.8)' }
+                                    },       
                                  ]}
 
                                  series={[
                                     {
                                        dataKey: 'volume',
                                        label: 'Volume',
-                                       color: '#7aa2ff',
+                                       color: '#42a5f5',
                                        showMark: true,
                                     },
                                  ]}
 
                                  sx={{
-                                    '& .MuiChartsAxis-line':      { stroke: 'white !important' },
-                                    '& .MuiChartsAxis-tick':      { stroke: 'white !important' },
-                                    '& .MuiChartsAxis-tickLabel': { fill:   'white !important' },
-                                    '& .MuiChartsAxis-label':     { fill:   'white !important' },
-                                    '& .MuiChartsGrid-line':      { stroke: 'white !important' },
-                                    '& .MuiChartsLegend-root':    { color:  'white !important' },
+                                    width: '100%',
+                                    height: '100%',
+                                    '& .MuiChartsAxis-line':      { stroke: 'rgba(255, 255, 255, 0.4) !important', strokeWidth: 2 },
+                                    '& .MuiChartsAxis-tick':      { stroke: 'rgba(255, 255, 255, 0.4) !important', strokeWidth: 1.5 },
+                                    '& .MuiChartsAxis-tickLabel': { fill: 'rgba(255, 255, 255, 0.9) !important', fontSize: '13px', fontWeight: '500' },
+                                    '& .MuiChartsAxis-label':     { fill: 'white !important', fontSize: '16px', fontWeight: '700' },
+                                    '& .MuiChartsGrid-line':      { stroke: 'rgba(255, 255, 255, 0.15) !important', strokeWidth: 1 },
+                                    '& .MuiChartsLegend-root':    { color: 'white !important', fontSize: '14px', fontWeight: '600' },
+                                    '& .MuiChartsTooltip-root':   { 
+                                       backgroundColor: 'rgba(0, 0, 0, 0.9) !important', 
+                                       border: '1px solid rgba(255, 255, 255, 0.3) !important', 
+                                       borderRadius: '12px !important',
+                                       backdropFilter: 'blur(10px) !important',
+                                       boxShadow: '0 8px 32px rgba(0, 0, 0, 0.5) !important'
+                                    },
+                                    '& .MuiChartsLine-root':      { strokeWidth: 3 },
+                                    '& .MuiChartsMark-root':      { 
+                                       fill: 'white !important',
+                                       stroke: 'white !important',
+                                       strokeWidth: 2,
+                                       r: 6
+                                    }
                                  }}
 
-                                 height={260}
+                                 height={350}
                               />
 
                            ) : (
@@ -240,13 +311,37 @@ const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
                            exclusive
                            onChange={handleChangeChart}
                            aria-label="chartType"
+                           sx={{
+                              '& .MuiToggleButton-root': {
+                                 color: 'white',
+                                 borderColor: 'rgba(255, 255, 255, 0.2)',
+                                 backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                                 borderRadius: '12px',
+                                 margin: '0 8px',
+                                 padding: '10px 20px',
+                                 fontWeight: '600',
+                                 minWidth: { xs: '120px', md: '150px' },
+                                 transition: 'all 0.3s ease',
+                                 '&:hover': {
+                                    backgroundColor: 'rgba(66, 165, 245, 0.2)',
+                                    borderColor: 'rgba(66, 165, 245, 0.5)',
+                                    transform: 'translateY(-2px)',
+                                    boxShadow: '0 4px 12px rgba(66, 165, 245, 0.3)'
+                                 },
+                                 '&.Mui-selected': {
+                                    background: 'linear-gradient(135deg, #42a5f5 0%, #1976d2 100%)',
+                                    borderColor: '#42a5f5',
+                                    color: 'white',
+                                    boxShadow: '0 4px 12px rgba(66, 165, 245, 0.4)',
+                                    '&:hover': {
+                                       background: 'linear-gradient(135deg, #1976d2 0%, #1565c0 100%)'
+                                    }
+                                 }
+                              }
+                           }}
                         >
-                           <ToggleButton sx={{ color: 'white', borderColor: 'white', textWrap: 'nowrap', width: {xs: 130, md: 200}, py: {xs: 0.2, md: 0.5} }} value="repNweight"> 
-                              Rep & Weight 
-                           </ToggleButton>
-                           <ToggleButton sx={{ color: 'white', borderColor: 'white', textWrap: 'nowrap', width: {xs: 130, md: 200}, py: {xs: 0.2, md: 0.5} }} value="volume"> 
-                              Volume
-                           </ToggleButton>
+                           <ToggleButton value="repNweight">Rep & Weight</ToggleButton>
+                           <ToggleButton value="volume">Volume</ToggleButton>
                         </ToggleButtonGroup>
 
                      </Box>

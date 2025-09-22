@@ -117,7 +117,7 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
    return(
       <AnimatePresence onExitComplete={onClose}>
          {visible && (
-               <Box onClick={() => {setVisible(false)}} className={`fixed inset-0 z-50 min-h-screen grid place-items-center bg-black/5 backdrop-blur-md`}>
+               <Box onClick={() => {setVisible(false)}} className={`fixed inset-0 z-50 min-h-screen grid place-items-center bg-black/5 backdrop-blur-sm`}>
                   <motion.div
                      layout
                      onClick={(e) => {e.stopPropagation()}}
@@ -138,7 +138,7 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
                         <h2 className='md:text-[2rem] text-2xl font-bold bg-gradient-to-r from-primary-100 to-secondary-100 bg-clip-text text-transparent'>{title}</h2>
                      </Box>
                      <Box component='form' onSubmit={(e) => {handleSubmit(e)}} className='md:gap-6 mt-6 gap-3 px-3 flex flex-col'>
-                        {title === "Manage Exercise" || title === "Edit Exercise Name" ? (
+                        {title === "Add New Exercise" || title === "Edit Exercise Name" ? (
                            <>
                               <Box component='label' htmlFor='exerciseName' className='md:text-[1.5rem] md:mb-2 ml-1 text-lg font-semibold text-white/90'>{section}</Box>
                               <Autocomplete
