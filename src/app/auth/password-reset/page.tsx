@@ -1,7 +1,7 @@
 'use client'
 
 // React
-import { useEffect, useState } from "react";
+import { useEffect, useState, useLayoutEffect } from "react";
 // Supabase
 import { supabase } from "@/src/supabase/client";
 // Next
@@ -17,8 +17,6 @@ import { muiTextArea } from "@/src/lib/muiTextArea";
 import { hoverMui } from "@/src/lib/hoverMui";
 // Component
 import NotiPopup from "@/src/components/Popup/NotiPopup";
-
-
 
 const PasswordReset = () => {
 
@@ -114,6 +112,15 @@ const PasswordReset = () => {
       fetchSession()
    }, [router])
 
+   useLayoutEffect(() => {
+      document.title = "Liftsesh - Password Reset"
+      
+      const metaDescription = document.querySelector('meta[name="description"]')
+      if (metaDescription) {
+        metaDescription.setAttribute('content', 'Reset your password with our password reset page.')
+      }
+   }, [])
+
   if(isLoading){
      return (
         <Box className='bg-gray-900 w-screen h-screen flex'>
@@ -125,8 +132,8 @@ const PasswordReset = () => {
       return (
          <>
             <Box className='w-screen h-screen bg-gray-900 flex place-items-center justify-center'>
-               <Box component='form' onSubmit={(e) => setNewPassword(e)} className='md:p-10 md:size-[520px] md:bg-gray-800 md:rounded-lg flex flex-col w-full p-[50px]'>
-                  <h1 className="md:text-3xl md:mx-auto max-md:mb-10 text-xl font-bold text-white">The System - Password Reset</h1>
+               <Box component='form' onSubmit={(e) => setNewPassword(e)} className='md:p-10 md:size-[520px] md:bg-gray-800 md:rounded-lg flex flex-col w-full p-[50px] md:shadow-modern'>
+                  <h1 className="md:text-3xl md:mx-auto max-md:mb-10 text-xl font-bold text-white">Liftsesh - Password Reset</h1>
                   <Box className='flex flex-col md:my-[85px]'>
                      <label htmlFor="newPass" className="md:text-xl md:mb-3 text-lg text-white mb-2">Enter New Password</label>
                      <TextField

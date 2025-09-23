@@ -111,7 +111,7 @@ const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
                      initial={{ y: 100, opacity: 0, scale: 0.95 }}
                      animate={{ y: 0, opacity: 1, scale: 1 }}
                      exit={{ y: 100, opacity: 0, scale: 0.95 }}
-                     transition={{ duration: 0.3, ease: "easeOut" }}
+                     transition={{ duration: 0.1, ease: "easeOut" }}
                   >
                      <Box className='flex gap-3 mb-4 place-items-center'>
                         <button onClick={() => setVisible(false)} className='p-2 rounded-full hover:bg-white/10 transition-all duration-200 hover-scale-105'>

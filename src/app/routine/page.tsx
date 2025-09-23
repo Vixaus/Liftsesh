@@ -2,10 +2,16 @@
 import React from 'react'
 // Next.js
 import { redirect } from 'next/navigation'
+import { Metadata } from 'next'
 // Supabase
 import { createClient } from '@/src/supabase/server'
 // Component
 import ClientRoutine from './ClientRoutine'
+
+export const metadata: Metadata = {
+   title: "Liftsesh - Routine",
+   description: "Start tracking your routine with our routine page."
+ };
 
 export default async function ProtectedRoute() {
 

@@ -312,7 +312,7 @@ const Page = ( { session }: any) => {
       }
       {forgotPassword &&
          <AddNew onClose={() => setForgotPassword(false)} vis={forgotPassword} handleAddNew={handleForgotPassword} 
-         section='Enter an email ' title='Reset Password' placeholder='send request to this email'/>
+         section='Enter an email ' title='Reset Password' placeholder='send request to this email' buttonTitle='Send Request'/>
       }
    </>
    )

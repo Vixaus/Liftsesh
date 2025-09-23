@@ -186,7 +186,7 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
                 initial={{ y: 40, opacity: 0, scale: 0.95}}
                 animate={{ y: 0, opacity: 1, scale: 1}}
                 exit={{ y: 40, opacity: 0, scale: 0.95}}
-                transition={{ duration: 0.3, ease: "easeOut" }}
+                transition={{ duration: 0.1, ease: "easeOut" }}
             >
                 <Box className='flex gap-3 m-5 place-items-center'>
                     <button onClick={() => {setVisible(false)}}>

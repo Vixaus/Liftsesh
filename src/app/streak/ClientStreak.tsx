@@ -19,6 +19,7 @@ import NavBar from '../../components/NavBar'
 // Hooks
 import { useAuthListener } from '../hooks/useAuthListener'
 
+
 const Page = () => {
 
   useAuthListener()

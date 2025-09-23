@@ -117,7 +117,7 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
    return(
       <AnimatePresence onExitComplete={onClose}>
          {visible && (
-               <Box onClick={() => {setVisible(false)}} className={`fixed inset-0 z-50 min-h-screen grid place-items-center bg-black/5 backdrop-blur-sm`}>
+               <Box onClick={() => {setVisible(false)}} className={`fixed inset-0 z-50 min-h-screen grid place-items-center bg-black/5 backdrop-blur-md`}>
                   <motion.div
                      layout
                      onClick={(e) => {e.stopPropagation()}}
@@ -126,7 +126,7 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
                      initial={{ y: 40, opacity: 0, scale: 0.95}}
                      animate={{ y: 0, opacity: 1, scale: 1}}
                      exit={{ y: 40, opacity: 0, scale: 0.95}}
-                     transition={{ duration: 0.3, ease: "easeOut" }}
+                     transition={{ duration: 0.1, ease: "easeOut" }}
                   >
                      <Box className='md:my-7 gap-4 text-xl mb-7 mt-2 ml-2 flex place-items-center'>
                         <button 

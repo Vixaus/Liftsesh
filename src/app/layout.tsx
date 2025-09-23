@@ -13,7 +13,7 @@ const roboto = Roboto({
 
 export const metadata = {
    title: 'Liftsesh',
-   description: 'Workout Tracker',
+   description: 'Liftsesh is a free workout tracker to help you with your fitness journey. Everything in our platform is free.',
    themeColor: [
      { media: "(prefers-color-scheme: light)", color: "#ffffff" },
      { media: "(prefers-color-scheme: dark)", color: "#111827" },

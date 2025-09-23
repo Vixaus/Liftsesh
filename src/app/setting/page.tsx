@@ -2,11 +2,17 @@
 import React from 'react'
 // Next.js
 import { redirect } from 'next/navigation'
+import { Metadata } from 'next'
 // Supabase
 import { createClient } from '@/src/supabase/server'
 // Component
 import ClientSetting from './ClientSetting'
 import { userData } from '../../lib/userData'
+
+export const metadata: Metadata = {
+   title: "Liftsesh - Setting",
+   description: "Customize your experience with our setting page."
+ };
 
 export default async function ProtectedRoute() {
 
