@@ -25,41 +25,59 @@ const Page = () => {
 
   // Mock data for streak
   const [streakData] = useState({
-    currentStreak: 7,
+    currentStreak: 5,
     longestStreak: 15,
     totalWorkouts: 42,
-    thisWeek: 4,
-    lastWorkout: '2024-01-15'
+    thisWeek: 3,
   })
 
   const [selectedDate, setSelectedDate] = useState(new Date())
+  const [currentViewDate, setCurrentViewDate] = useState(new Date())
   
   // Add workout indicators to calendar days
   useEffect(() => {
-    // Mock workout data for calendar
+    // Mock workout data for calendar - เปลี่ยนวันที่ตรงนี้
     const workoutDates = [
-      new Date(2024, 0, 15), // Jan 15
-      new Date(2024, 0, 17), // Jan 17
-      new Date(2024, 0, 18), // Jan 18
-      new Date(2024, 0, 19), // Jan 19
+      new Date(2025, 8, 15), // Jan 15, 2024
+      new Date(2025, 8, 22), // Jan 17, 2024
+      new Date(2025, 8, 29), // Jan 18, 2024
+      new Date(2025, 9, 19), // Jan 19, 2024
     ]
 
     const addWorkoutIndicators = () => {
-      workoutDates.forEach(workoutDate => {
-        const dayElements = document.querySelectorAll('.MuiPickersDay-root')
-        dayElements.forEach(dayElement => {
-          const dayText = dayElement.textContent
-          if (dayText && parseInt(dayText) === workoutDate.getDate()) {
+      // Clear existing workout indicators first
+      const existingIndicators = document.querySelectorAll('.workout-day')
+      existingIndicators.forEach(indicator => {
+        indicator.classList.remove('workout-day')
+      })
+
+      const dayElements = document.querySelectorAll('.MuiPickersDay-root')
+      dayElements.forEach(dayElement => {
+        const dayText = dayElement.textContent
+        const dayNumber = parseInt(dayText || '0')
+        
+          if (dayNumber > 0) {
+            // Create date for current calendar month/year with this day
+            const currentCalendarDate = new Date(currentViewDate.getFullYear(), currentViewDate.getMonth(), dayNumber)
+          
+          // Check if this date matches any workout date
+          const isWorkoutDay = workoutDates.some(workoutDate => {
+            return currentCalendarDate.getFullYear() === workoutDate.getFullYear() &&
+                   currentCalendarDate.getMonth() === workoutDate.getMonth() &&
+                   currentCalendarDate.getDate() === workoutDate.getDate()
+          })
+          
+          if (isWorkoutDay) {
             dayElement.classList.add('workout-day')
           }
-        })
+        }
       })
     }
 
     // Add indicators after calendar renders
     const timer = setTimeout(addWorkoutIndicators, 100)
     return () => clearTimeout(timer)
-  }, [])
+  }, [currentViewDate])
 
   return (
     <>
@@ -161,7 +179,7 @@ const Page = () => {
                  This Week
                </Typography>
                <Typography variant='caption' className='text-green-400'>
-                 4/7 days
+                 {streakData.thisWeek}/7 days
                </Typography>
              </motion.div>
            </Box>
@@ -172,6 +190,7 @@ const Page = () => {
                <DateCalendar
                  value={selectedDate}
                  onChange={(newValue) => setSelectedDate(newValue || new Date())}
+                 onMonthChange={(newValue) => setCurrentViewDate(newValue || new Date())}
                  sx={{
                    width: '100%',
                    height: '100%',

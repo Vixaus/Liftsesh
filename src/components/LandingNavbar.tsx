@@ -107,7 +107,7 @@ const Page = ( { isScrolling, home }: check) => {
                      initial={{ y: 0, opacity: 0 }}
                      animate={{ y: 0, opacity: 1 }}
                      exit={{ y: 0, opacity: 0 }}
-                     transition={{ duration: 0.25 }}
+                     transition={{ duration: 0.2 }}
                   >
                      <Box component='ul' className='flex flex-col'>
                      <li className='p-3 border-t-[1px] border-b-[1px] border-white/20 bg-gray-900/90'>
