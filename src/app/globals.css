@@ -219,3 +219,7 @@ body {
 .Mui-selected.workout-day::after {
   z-index: 1000 !important;
 }
+
+.fade-in {
+  transition: all 0.5s ease-in-out;
+}
