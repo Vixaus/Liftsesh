@@ -14,6 +14,10 @@ const roboto = Roboto({
 export const metadata = {
   title: 'Liftsesh',
   description: 'Workout Tracker',
+  themeColor: '#111827',
+  appleWebApp: {
+      statusBarStyle: 'black-translucent'
+  }
 }
 
 export default function RootLayout({children}: {children: React.ReactNode}) {
