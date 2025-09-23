@@ -12,17 +12,27 @@ const roboto = Roboto({
 })
 
 export const metadata = {
-  title: 'Liftsesh',
-  description: 'Workout Tracker',
-  themeColor: '#111827',
-  appleWebApp: {
-      statusBarStyle: 'black-translucent'
-  }
-}
+   title: 'Liftsesh',
+   description: 'Workout Tracker',
+   themeColor: [
+     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+     { media: "(prefers-color-scheme: dark)", color: "#111827" },
+   ],
+   appleWebApp: {
+     capable: true,
+     statusBarStyle: 'black-translucent',
+   },
+ };
+ 
 
 export default function RootLayout({children}: {children: React.ReactNode}) {
   return (
     <html lang="en" className={`${roboto.variable} scroll-smooth`}>
+       <head>
+         <meta name="theme-color" content="#111827" />
+         <meta name="apple-mobile-web-app-capable" content="yes" />
+         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+      </head>
       <body>
          <Providers>
             {children}
