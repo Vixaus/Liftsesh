@@ -331,7 +331,7 @@ const Page = () => {
                  This Week
                </Typography>
                <Typography variant='caption' className='text-green-400 group-hover:text-green-300 transition-colors duration-300'>
-                 {streakData?.thisWeek}/7 days
+                 {streakData?.thisWeek}/{7 - Number(restDay)} days
                </Typography>
              </motion.div>
            </Box>
