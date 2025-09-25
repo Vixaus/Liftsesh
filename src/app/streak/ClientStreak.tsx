@@ -192,7 +192,7 @@ const Page = () => {
                    />
                  </motion.div>
                  <Typography variant='h2' className='text-2xl md:text-4xl font-bold text-white group-hover:text-orange-200 transition-colors duration-300'>
-                   {streakData?.currentStreak}
+                   {streakData?.currentStreak ?? 0}
                  </Typography>
                </Box>
                <Typography variant='body2' className='text-white/70 group-hover:text-white/90 transition-colors duration-300'>
@@ -236,7 +236,7 @@ const Page = () => {
                    />
                  </motion.div>
                  <Typography variant='h2' className='text-2xl md:text-4xl font-bold text-white group-hover:text-yellow-200 transition-colors duration-300'>
-                   {streakData?.longestStreak}
+                   {streakData?.longestStreak ?? 0}
                  </Typography>
                </Box>
                <Typography variant='body2' className='text-white/70 group-hover:text-white/90 transition-colors duration-300'>
@@ -280,7 +280,7 @@ const Page = () => {
                    />
                  </motion.div>
                  <Typography variant='h2' className='text-2xl md:text-4xl font-bold text-white group-hover:text-blue-200 transition-colors duration-300'>
-                   {streakData?.totalWorkouts}
+                   {streakData?.totalWorkouts ?? 0}
                  </Typography>
                </Box>
                <Typography variant='body2' className='text-white/70 group-hover:text-white/90 transition-colors duration-300'>
@@ -324,14 +324,14 @@ const Page = () => {
                    />
                  </motion.div>
                  <Typography variant='h2' className='text-2xl md:text-4xl font-bold text-white group-hover:text-green-200 transition-colors duration-300'>
-                   {streakData?.thisWeek}
+                   {streakData?.thisWeek ?? 0}
                  </Typography>
                </Box>
                <Typography variant='body2' className='text-white/70 group-hover:text-white/90 transition-colors duration-300'>
                  This Week
                </Typography>
                <Typography variant='caption' className='text-green-400 group-hover:text-green-300 transition-colors duration-300'>
-                 {streakData?.thisWeek}/{7 - Number(restDay)} days
+                 {streakData?.thisWeek ?? 0}/{7 - Number(restDay)} days
                </Typography>
              </motion.div>
            </Box>
