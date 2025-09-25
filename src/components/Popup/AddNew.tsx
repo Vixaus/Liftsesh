@@ -232,7 +232,7 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
                            <>
                               <Box className='flex gap-2'>
                                  <Box className='flex flex-col gap-1'>
-                                    <Box component='label' htmlFor='rep' className='md:text-xl ml-1 text-md font-semibold text-white/90'>Enter Rep</Box>
+                                    <Box component='label' htmlFor='rep' className='md:text-xl ml-1 text-sm font-semibold text-white/90'>Enter Rep</Box>
                                     <TextField
                                        onChange={(e) => {setEnterRep(Number(e.target.value))}}
                                        id='rep'
@@ -257,7 +257,7 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
                                     />
                                  </Box>
                                  <Box className='flex flex-col gap-1'>
-                                    <Box component='label' htmlFor='weight' className='md:text-xl ml-1 text-md font-semibold text-white/90'>Enter Weight (kg)</Box>
+                                    <Box component='label' htmlFor='weight' className='md:text-xl ml-1 text-sm font-semibold text-white/90'>Enter Weight (kg)</Box>
                                     <TextField
                                        onChange={(e) => {setEnterWeight(Number(e.target.value))}}
                                        id='weight'

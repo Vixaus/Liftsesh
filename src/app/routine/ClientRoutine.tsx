@@ -71,8 +71,6 @@ const Page = ({ user_id, email }: any ) => {
       setOpenAddNew(true)
    }
 
-
-
    const handleAddNew =  async (routine_name: string) => {
       const error = await insert("routine", {user_id, email, routine_name})
       if(error){

@@ -9,18 +9,18 @@ import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
 // Framer Motion
 import { motion, AnimatePresence, useInView } from 'framer-motion'
 // Date-fns
-import { format } from 'date-fns';
+import { format, startOfDay, isEqual, isSameDay, subDays, eachDayOfInterval } from 'date-fns';
 // Component
 import { AddNewButton } from '../AddNewButton'
 import ExerciseHistory from '../ExerciseHistory'
 import AddNew from './AddNew';
 import AlertPopup from './AlertPopup';
 // Hook
-import { useFetchData } from '@/src/app/hooks/useFetchData';
+import { useFetchData, useFetchStreak } from '@/src/app/hooks/useFetchData';
 // Lib
 import { Timestamp } from 'next/dist/server/lib/cache-handlers/types';
 // Server Action
-import { insert, remove } from '@/src/app/action/supabaseAction';
+import { insert, remove, upsert } from '@/src/app/action/supabaseAction';
 // Context 
 import { useUIDContext } from '@/src/app/routine/ClientRoutine';
 // React Query
@@ -50,6 +50,18 @@ interface checkRecordList {
     time: string
 }
 
+interface checkStreak {
+   created_at: any
+   currentStreak: number
+   longestStreak: number
+   totalWorkouts: number
+   thisWeek: number
+   restDay: number
+   dateStreak: string[]
+}
+
+type checkStreakKey = 'currentStreak' | 'longestStreak' | 'totalWorkouts' | 'thisWeek' | 'restDay'
+
 export default function ManageExercise({exerciseName, exercise_id, vis, onClose}: check) {
 
    const [visAddNew, setVisAddNew] = useState<boolean>(false)
@@ -68,6 +80,7 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
       isFetchingNextPage,
    } = useFetchData<checkRecordList>({table: 'exercise_log', eqTo: 'exercise_id', eq: exercise_id, ascending: false})
 
+   
    const bottomRef = useRef<HTMLDivElement | null>(null)
    const inView = useInView(bottomRef, { margin: '0px', amount: 0.5 })
 
@@ -87,6 +100,88 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
       return(converted)
    }
 
+   const { data: FetchedStreak} = useFetchStreak<checkStreak>()
+
+   const getDateStreak = () => {
+      const existingDateStreak = FetchedStreak?.dateStreak ?? []
+      const currentDate = new Date()
+
+      return [...existingDateStreak, currentDate]
+
+   }
+
+   const calculateRestDay = () => {
+      let restCounter = 0
+      const restDay = FetchedStreak?.restDay ?? 2
+      const dateStreak = FetchedStreak?.dateStreak?.map((date) => startOfDay(new Date(date)).toISOString()) ?? []
+      const today = new Date()
+      const startAt = FetchedStreak?.created_at ?? startOfDay(new Date().toISOString())
+      const previousDay = eachDayOfInterval({
+         start: startAt,
+         end: subDays(today, 1)
+      })
+
+      previousDay.forEach((date) => {
+         console.log(date.toISOString(), dateStreak)
+         if(!dateStreak.includes(date.toISOString())) restCounter++
+      })
+
+      console.log(restCounter)
+
+      if(restCounter > restDay) return false
+
+      return true
+   }
+
+   const getStreak = (arg: checkStreakKey) => {
+
+      const data = FetchedStreak?.[arg] ?? 0
+
+      if(arg === 'currentStreak'){
+         const yesterday = subDays(new Date(), 1).toISOString()
+         const lastSessionLength = FetchedStreak?.dateStreak?.length ?? 0
+         const lastSession = new Date(FetchedStreak?.dateStreak[lastSessionLength - 1] ?? new Date())
+
+         if ( calculateRestDay() && isSameDay(startOfDay(lastSession), yesterday) ) return data + 1
+         return 1
+      }
+      else if(arg === 'longestStreak'){
+         if(!calculateRestDay()) return FetchedStreak?.longestStreak ?? 1
+         if(FetchedStreak?.longestStreak > FetchedStreak?.currentStreak) return FetchedStreak?.longestStreak
+      }
+      else if(arg === 'thisWeek'){
+         const today = new Date()
+         const dayName = format(today, 'EEE')
+         const startAt = FetchedStreak?.created_at ?? startOfDay(new Date().toISOString())
+         if(dayName === format(startAt, 'EEE')) return 1
+      }
+      else if(arg === 'restDay'){
+         return FetchedStreak?.restDay ?? 2
+      }
+
+      return data + 1
+   }
+
+   const upsertStreak = async () => {
+      // const lastSessionLength = FetchedStreak?.dateStreak?.length ?? 0
+      // const lastSession = new Date(FetchedStreak?.dateStreak[lastSessionLength - 1] ?? subDays(new Date(), 1))
+
+      // if(isSameDay(lastSession, new Date().toISOString())) return
+
+      const error = await upsert('streak', 
+         {  currentStreak: getStreak('currentStreak'), 
+            longestStreak: getStreak('longestStreak'), 
+            totalWorkouts: getStreak('totalWorkouts'), 
+            thisWeek: getStreak('thisWeek'), 
+            dateStreak: getDateStreak(),
+            restDay: getStreak('restDay')
+         }, 'user_id')
+
+      if(error) throw error
+
+      await queryClient.invalidateQueries({ queryKey: ['streak'] });
+   }
+
    const handleNewLogs = async (rep: number, weight: number, note: string) => {
 
       if (!rep && !weight) return
@@ -97,10 +192,17 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
          setAlertTable((e) => [...e, {id: Date.now(), message: 'Failed to create a new record', alertType: 'error'}])
       }
       else{
+         const lastSessionLength = FetchedStreak?.dateStreak?.length ?? 0
+          const lastSession = new Date(FetchedStreak?.dateStreak[lastSessionLength - 1] ?? new Date())
+         if( isEqual(startOfDay(lastSession), startOfDay(new Date())) ){
+            upsertStreak()
+         }
+         else{
+            upsertStreak()
+         }
          setAlertTable((e) => [...e, {id: Date.now(), message: 'Successfully created a new record', alertType: 'success'}])
          await queryClient.invalidateQueries({ queryKey });
       }
-
       setStartInterval(true)
    }
 

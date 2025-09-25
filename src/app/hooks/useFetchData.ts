@@ -3,9 +3,11 @@
 // React
 import { useEffect, useMemo } from "react"
 // React Query
-import { useInfiniteQuery, useQueryClient } from "@tanstack/react-query"
+import { useInfiniteQuery, useQueryClient, useQuery } from "@tanstack/react-query"
 // Supabase
 import { supabase } from '@/src/supabase/client'
+// Date-fns
+import { startOfDay } from 'date-fns'
 
 interface check {
    table: string
@@ -51,10 +53,10 @@ export function useFetchData <T extends object | undefined> ({table, eq, eqTo, a
          return lastPage.data && lastPage.data.length === 10 ? allPages.length : undefined
       },
       enabled: !!eq,
-      refetchInterval: 30000,
       retry: 2,
-      staleTime: 2 * 60 * 1000,
-      
+      staleTime: 60 * 60 * 1000,
+      refetchOnWindowFocus: false,
+      refetchOnReconnect: false,
    })
 
    useEffect(()=>{
@@ -62,7 +64,7 @@ export function useFetchData <T extends object | undefined> ({table, eq, eqTo, a
       channel
       .on(
          "postgres_changes", 
-         {event: "*", schema: "public", table: "routine"}, 
+         {event: "*", schema: "public", table: table}, 
          () => {
             queryClient.invalidateQueries({queryKey})
          }
@@ -84,4 +86,39 @@ export function useFetchData <T extends object | undefined> ({table, eq, eqTo, a
       isFetchingNextPage,
       error  
    }
+}
+
+export function useFetchStreak<T extends object | undefined>(){
+
+   const msUntilMidnight = () => {
+      const now = new Date();
+      const tomorrow = new Date(now);
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const midnight = startOfDay(tomorrow);
+    
+      return midnight.getTime() - now.getTime();
+    }
+
+    
+   const { data } = useQuery({
+      queryKey: ['streak'],
+      queryFn: async () => {
+         const { data, error } = await supabase
+         .from('streak')
+         .select('*')
+         .single()
+
+         if(error){
+            throw error
+         }
+
+         return data
+      },
+      staleTime: msUntilMidnight(),
+      gcTime: msUntilMidnight(),
+      refetchOnWindowFocus: false,
+      refetchOnReconnect: false,
+   })
+
+   return { data: data as T }
 }
