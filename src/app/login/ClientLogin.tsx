@@ -34,7 +34,7 @@ interface checkAlert {
    alertType: alert
 }
 
-const Page = ( { session }: any) => {
+const Page = ( { user }: any) => {
 
    const [AuthCheck, setAuthCheck] = useState<boolean>(true)
    const [email, setEmail] = useState<string>("")
@@ -157,16 +157,16 @@ const Page = ( { session }: any) => {
 
    useEffect(() => {
       const fetchSession = async () => {
-         if(session?.user && fetchSes){
+         if(user && fetchSes){
             router.push('/home')
          }
-         else if(!session?.user){
+         else if(!user){
             setIsLoading(false)
          }
       }
       fetchSession()
       setFetchSes(false)
-   }, [fetchSes, router, session])
+   }, [fetchSes, router, user])
   
   if(isLoading){
    return (

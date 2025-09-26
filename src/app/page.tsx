@@ -119,8 +119,8 @@ const Page = () => {
                priority 
                className='2xl:ml-[150px] lg:mt-[190px] mt-[100px] fade-in fade opacity-0 hover:scale-110 hover:brightness-125' 
                width='500' 
-               height='100' 
-               src='/images/demo.svg' 
+               height='500' 
+               src='/images/demo.svg'
                alt='demo'
             />
          </Box>
@@ -178,7 +178,13 @@ const Page = () => {
             <h2 className='lg:text-[50px] text-[40px] text-white mx-auto font-bold select-none mb-16 text-center fade-in opacity-0 fade'>Keep up your <br className='max-lg:inline hidden'/>Progress</h2>
             <Box className='flex flex-col place-items-center fade-in opacity-0 fade'>
                <Box className='2xl:w-[50%] lg:flex-row flex-col-reverse flex px-10 p-3 gap-5'>
-                  <Image className='rounded-2xl select-none object-cover border-2 border-blue-500/30 fade-in hover:scale-105 hover:shadow-glow' width='500' height='100' src='/images/tutorial_1.svg' alt='demo'></Image>
+                  <Image 
+                     className='rounded-2xl select-none object-cover border-2 border-blue-500/30 fade-in hover:scale-105 hover:shadow-glow' 
+                     width='500' 
+                     height='100' 
+                     src='/images/tutorial_1.svg' 
+                     alt='tutorial_1'>
+                  </Image>
                   <Box className='lg:ml-14 lg:mt-20 flex flex-col'>
                      <h3 className='lg:text-[60px] text-[50px] text-white '>1</h3>
                      <h4 className='lg:text-[40px] text-[35px] text-white mb-2'>Create your own routine</h4>
@@ -196,11 +202,23 @@ const Page = () => {
                         Easily add any exercise to your routine from our extensive library, so you always have the right moves for your training.
                      </p>
                   </Box>
-                  <Image className='rounded-2xl select-none object-cover border-2 border-blue-500/30 fade-in hover:scale-105 hover:shadow-glow' width='500' height='100' src='/images/tutorial_2.svg' alt='demo'></Image>
+                  <Image 
+                     className='rounded-2xl select-none object-cover border-2 border-blue-500/30 fade-in hover:scale-105 hover:shadow-glow' 
+                     width='500' 
+                     height='100' 
+                     src='/images/tutorial_2.svg' 
+                     alt='tutorial_2'>
+                  </Image>
                </Box>
 
                <Box className='2xl:w-[50%]  lg:flex-row flex-col-reverse flex px-10 p-3 gap-5 fade-in opacity-0 fade'>
-                  <Image className='rounded-2xl select-none object-cover border-2 border-blue-500/30 fade-in hover:scale-105 hover:shadow-glow' width='500' height='100' src='/images/tutorial_3.svg' alt='demo'></Image>
+                  <Image 
+                     className='rounded-2xl select-none object-cover border-2 border-blue-500/30 fade-in hover:scale-105 hover:shadow-glow' 
+                     width='500' 
+                     height='100' 
+                     src='/images/tutorial_3.svg' 
+                     alt='tutorial_3'>
+                  </Image>
                   <Box className='lg:ml-14 lg:mt-20 flex flex-col'>
                      <h3 className='lg:text-[60px] text-[50px] text-white'>3</h3>
                      <h4 className='lg:text-[40px] text-[35px] text-white mb-2'>Record your exercise</h4>

@@ -9,7 +9,7 @@ import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
 // Framer Motion
 import { motion, AnimatePresence, useInView } from 'framer-motion'
 // Date-fns
-import { format, startOfDay, isEqual, isSameDay, subDays, eachDayOfInterval } from 'date-fns';
+import { format, startOfDay, isEqual, isSameDay, subDays, eachDayOfInterval, startOfWeek } from 'date-fns';
 // Component
 import { AddNewButton } from '../AddNewButton'
 import ExerciseHistory from '../ExerciseHistory'
@@ -111,27 +111,37 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
    }
 
    const calculateRestDay = () => {
-      let restCounter = 0
       const restDay = FetchedStreak?.restDay ?? 2
-      const dateStreak = FetchedStreak?.dateStreak?.map((date) => startOfDay(new Date(date)).toISOString()) ?? []
-      const today = new Date()
-      const startAt = FetchedStreak?.created_at ?? startOfDay(new Date().toISOString())
-      const previousDay = eachDayOfInterval({
-         start: startAt,
-         end: subDays(today, 1)
-      })
-
-      previousDay.forEach((date) => {
-         console.log(date.toISOString(), dateStreak)
-         if(!dateStreak.includes(date.toISOString())) restCounter++
-      })
-
-      console.log(restCounter)
-
-      if(restCounter > restDay) return false
-
+    
+      const convertedDateStreak =
+        FetchedStreak?.dateStreak?.map(d => startOfDay(new Date(d)).getTime()) ?? []
+    
+      const today = startOfDay(new Date())
+    
+      if (convertedDateStreak.length === 0) return true
+    
+      const firstWorkoutMilli = Math.min(...convertedDateStreak)
+      const firstWorkout = new Date(firstWorkoutMilli)
+    
+      const weekStart = startOfDay(startOfWeek(today, { weekStartsOn: 1 }))
+    
+      const countStart = new Date(Math.max(weekStart.getTime(), firstWorkout.getTime()))
+    
+      const end = subDays(today, 1)
+    
+      if (end.getTime() < countStart.getTime()) return true
+    
+      let missed = 0
+      for (const day of eachDayOfInterval({ start: countStart, end })) {
+        if (!convertedDateStreak.includes(day.getTime())) {
+          missed++
+          if (missed > restDay) return false
+        }
+      }
+    
       return true
-   }
+    }
+    
 
    const getStreak = (arg: checkStreakKey) => {
 
@@ -152,8 +162,7 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
       else if(arg === 'thisWeek'){
          const today = new Date()
          const dayName = format(today, 'EEE')
-         const startAt = FetchedStreak?.created_at ?? startOfDay(new Date().toISOString())
-         if(dayName === format(startAt, 'EEE')) return 1
+         if(dayName === 'Mon' || !calculateRestDay()) return 1
       }
       else if(arg === 'restDay'){
          return FetchedStreak?.restDay ?? 2

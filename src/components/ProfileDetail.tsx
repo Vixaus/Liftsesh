@@ -17,6 +17,9 @@ interface check {
 }
 
 const ProfileDetail = ({editUsername, oldUsername, userEmail, joinDate, setNewUsername, handleEditUser, setEditUsername} : check) => {
+
+
+
   return (
     <Box className='md:gap-6 flex flex-col gap-4'>
         <Box className='md:text-lg md:ml-8 ml-3'>

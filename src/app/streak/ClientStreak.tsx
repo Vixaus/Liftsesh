@@ -199,7 +199,7 @@ const Page = () => {
                  Current Streak
                </Typography>
                <Typography variant='caption' className='text-green-400 group-hover:text-green-300 transition-colors duration-300'>
-                 +2 days this week
+                 +{streakData?.thisWeek ?? 0} days this week
                </Typography>
              </motion.div>
 

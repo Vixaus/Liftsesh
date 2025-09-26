@@ -15,9 +15,9 @@ export const metadata: Metadata = {
 export default async function ProtectedRoute() {
 
    const supabase = await createClient()
-   const { data: { session }} = await supabase.auth.getSession()
+   const { data: { user }} = await supabase.auth.getUser()
 
   return (
-    <ClientLogin session={session}/>
+    <ClientLogin session={user}/>
   )
 }

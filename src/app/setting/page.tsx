@@ -7,30 +7,31 @@ import { Metadata } from 'next'
 import { createClient } from '@/src/supabase/server'
 // Component
 import ClientSetting from './ClientSetting'
-import { userData } from '../../lib/userData'
 
 export const metadata: Metadata = {
    title: "Liftsesh - Setting",
    description: "Customize your experience with our setting page."
  };
 
+export const dynamic = 'force-dynamic'
+export const revalidate = 0
+export const fetchCache = 'default-no-store'
+ 
+
 export default async function ProtectedRoute() {
 
-  const supabase = await createClient()
-  const { data: { session }} = await supabase.auth.getSession()
-  
-  if(!session){
-    redirect('/login')
-  }
+   const supabase = await createClient()
+   const { data: { user }} = await supabase.auth.getUser()
 
-  const userId = session.user?.id || ''
-  const userEmail = session.user?.email || ''
+   if(!user){
+      redirect('/login')
+    }
 
-  const userInfo = await userData({userId, userEmail})
+   const currentUserId = user.id
+   const currentUserEmail = user.email
+   const createdAt = user.created_at
 
   return (
-    <ClientSetting uId={userId} uEmail={userEmail} joinD={userInfo?.joinDate} newUser={userInfo?.newUsername} oldUser={userInfo?.oldUsername}
-                    image={userInfo?.imageUrl}
-    />
+      <ClientSetting currentUserId={currentUserId} currentUserEmail={currentUserEmail} createdAt={createdAt}/>
   )
 }

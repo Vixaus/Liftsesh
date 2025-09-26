@@ -7,7 +7,7 @@ import { useInfiniteQuery, useQueryClient, useQuery } from "@tanstack/react-quer
 // Supabase
 import { supabase } from '@/src/supabase/client'
 // Date-fns
-import { startOfDay } from 'date-fns'
+import { startOfDay, format} from 'date-fns'
 
 interface check {
    table: string
@@ -121,4 +121,52 @@ export function useFetchStreak<T extends object | undefined>(){
    })
 
    return { data: data as T }
+}
+
+
+export function useFetchUserProfile<T extends object | undefined>({currentUserId, currentUserEmail, createdAt}: {currentUserId: string, currentUserEmail: string, createdAt?: string}){
+
+   const fetchUserData = async () => {
+         
+
+      // Fetch username
+      const { data: usernameData } = await supabase
+         .from('user_profile')
+         .select('username')
+         .eq('user_id', currentUserId)
+         .single()
+      
+      const username = await usernameData?.username || currentUserEmail.split("@")[0]
+      const oldUsername = await username
+      
+      // Fetch profile image
+      const { data: publicUrlData } = await supabase.storage
+         .from('the-system-storage')
+         .getPublicUrl(`profile/${currentUserId}`)
+      
+      const { data: listData } = await supabase.storage
+         .from('the-system-storage')
+         .list('profile')
+      
+      const fileExists = await listData?.some(file => file.name === currentUserId)
+      
+      const imageUrl = await fileExists ? `${publicUrlData.publicUrl}?t=${Date.now()}` : 'https://static.vecteezy.com/system/resources/thumbnails/035/857/753/small_2x/people-face-avatar-icon-cartoon-character-png.png'
+      
+      // Fetch join date
+      const formattedDate = await format(new Date(createdAt || new Date()), 'd MMMM yyyy')
+
+      return { currentUserId, currentUserEmail, username, oldUsername, imageUrl, formattedDate }
+   }
+   
+
+   const { data, isLoading } = useQuery({
+      queryKey: ['user_profile'],
+      queryFn: fetchUserData,
+      staleTime: 60 * 60 * 1000,
+      gcTime: 60 * 60 * 1000,
+      refetchOnWindowFocus: false,
+      refetchOnReconnect: false,
+   })
+
+   return { data: data as T, isLoading }
 }

@@ -13,20 +13,24 @@ export const metadata: Metadata = {
    description: "Start tracking your routine with our routine page."
  };
 
+export const dynamic = 'force-dynamic'
+export const revalidate = 0
+export const fetchCache = 'default-no-store'
+
+
 export default async function ProtectedRoute() {
 
    const supabase = await createClient()
-   const { data: { session }} = await supabase.auth.getSession()
-      
-   if(!session){
-      redirect('/login')
-   }
-
    const { data: { user }} = await supabase.auth.getUser()
-   const userEmail = user?.email || ''
-   const userId = user?.id || ''
 
+   if(!user){
+      redirect('/login')
+    }
+
+   const currentUserId = user.id
+   const currentUserEmail = user.email
+   
    return (
-      <ClientRoutine user_id={userId} email={userEmail}/>
+      <ClientRoutine user_id={currentUserId} email={currentUserEmail}/>
    )
 }
