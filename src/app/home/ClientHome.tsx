@@ -9,6 +9,14 @@ import { AnimatePresence, motion, useInView } from 'framer-motion'
 // Mui
 import { Box, CircularProgress, Skeleton} from '@mui/material'
 import LocalFireDepartmentIcon from '@mui/icons-material/LocalFireDepartment';
+import FitnessCenterIcon from '@mui/icons-material/FitnessCenter';
+import RestaurantIcon from '@mui/icons-material/Restaurant';
+import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
+// Swiper
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Autoplay, Pagination } from 'swiper/modules';
+import 'swiper/css';
+import 'swiper/css/pagination';
 // Components
 import NavBar from '../../components/NavBar'
 import WorkoutList from '../../components/WorkoutList'
@@ -36,10 +44,51 @@ interface checkStreak {
   restDay: number
 }
 
+interface AdItem {
+  id: number
+  title: string
+  description: string
+  description2: string
+  icon: React.ReactNode
+  gradient: string
+  action: string
+}
+
 const Page = ({ currentUserId, currentUserEmail }: any) => {
 
    const [username, setUsername] = useState<string>('')
    const [streakProgress, setStreakProgress] = useState<number>(0)
+
+   // Mock ads data
+   const adsData: AdItem[] = [
+      {
+         id: 1,
+         title: "Placeholder",
+         description: "For any bussiness inquiries, please contact us at",
+         description2: "liftsesh0@gmail.com",
+         icon: <FitnessCenterIcon sx={{ fontSize: {xs: 26, md: 45}, color: 'white' }} />,
+         gradient: "from-blue-900 to-purple-800",
+         action: "Buy Now"
+      },
+      {
+         id: 2,
+         title: "Placeholder",
+         description: "For any bussiness inquiries, please contact us at",
+         description2: "liftsesh0@gmail.com",
+         icon: <RestaurantIcon sx={{ fontSize: {xs: 26, md: 45}, color: 'white' }} />,
+         gradient: "from-green-800 to-blue-900",
+         action: "Buy Now"
+      },
+      {
+         id: 3,
+         title: "Placeholder",
+         description: "For any bussiness inquiries, please contact us at",
+         description2: "liftsesh0@gmail.com",
+         icon: <ShoppingCartIcon sx={{ fontSize: {xs: 26, md: 45}, color: 'white' }} />,
+         gradient: "from-gray-800 to-purple-900",
+         action: "Buy now"
+      }
+   ]
 
    const { data: userData, 
             isLoading: isLoadingUser 
@@ -128,8 +177,8 @@ const Page = ({ currentUserId, currentUserEmail }: any) => {
                </Box>
             )}
 
-            <Box className='h-[calc(100vh-280px)] text-white grid grid-cols-2 grid-rows-10 px-5 gap-6
-                            md:h-[100vh-100px] md:px-7'>
+            <Box className='h-[calc(100vh-280px)] text-white grid grid-cols-2 grid-rows-10 px-3 gap-3
+                            sm:px-4 sm:gap-4 md:h-[100vh-100px] md:px-7 md:gap-6'>
               <Box className='md:mb-10 relative glass-blue col-span-2 row-span-5 rounded-2xl mb-5 flex flex-col shadow-modern'>
                 <h1 className={`${title} text-white font-bold`}>Routine Preview</h1>
 
@@ -161,20 +210,20 @@ const Page = ({ currentUserId, currentUserEmail }: any) => {
                 </Box>
               </Box>
 
-              <Box className='flex flex-col glass-blue col-span-1 row-span-4 rounded-2xl shadow-modern relative'>
-                  <h2 className={`${title} text-white font-bold`}>Streak</h2>
+               <Box className='flex flex-col bg-gradient-to-br from-blue-900 to-slate-800 col-span-1 row-span-4 rounded-2xl shadow-modern relative'>
+                   <h2 className={`${title} text-white font-bold`}>Streak</h2>
 
-                <Box className='flex flex-col w-full h-full justify-center place-items-center p-4'> 
+                   <Box className='flex flex-col w-full h-full justify-center place-items-center p-2 sm:p-3 md:p-4'>
                   {/* Streak Counter */}
                   <motion.div
-                     className='relative mb-4'
+                     className='relative mb-2 sm:mb-3 md:mb-4'
                      initial={{ scale: 0.8, opacity: 0 }}
                      animate={{ scale: 1, opacity: 1 }}
                      transition={{ duration: 0.6, ease: "easeOut" }}
                   >
-                     <Box className='relative'>
+                     <Box className='flex flex-row relative justify-center items-center'>
                         <motion.div
-                           className='absolute inset-0 rounded-full bg-gradient-to-r from-orange-400/20 to-red-500/20 blur-xl'
+                           className='rounded-full bg-gradient-to-r from-orange-400/20 to-red-500/20 blur-xl'
                            animate={{ 
                               scale: [1, 1.2, 1],
                               opacity: [0.3, 0.6, 0.3]
@@ -187,47 +236,38 @@ const Page = ({ currentUserId, currentUserEmail }: any) => {
                         />
                         <LocalFireDepartmentIcon 
                            sx={{ 
-                              fontSize: { xs: 40, md: 56 }, 
+                              fontSize: { xs: 30, sm: 36, md: 56 }, 
                               color: '#ff6b35',
                               filter: 'drop-shadow(0 4px 12px rgba(255, 107, 53, 0.6))',
                               transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)'
                            }} 
                         />
+                        <span className='ml-2 text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-orange-400 to-red-500 bg-clip-text text-transparent'>
+                           {streakData?.currentStreak || 0}
+                        </span>
                      </Box>
                   </motion.div>
 
-                   {/* Streak Number */}
-                   <motion.div
-                      className='text-center mb-2'
-                      initial={{ y: 20, opacity: 0 }}
-                      animate={{ y: 0, opacity: 1 }}
-                      transition={{ duration: 0.6, delay: 0.2 }}
-                   >
-                        <span className='text-3xl md:text-4xl font-bold bg-gradient-to-r from-orange-400 to-red-500 bg-clip-text text-transparent'>
-                           {streakData?.currentStreak || 0}
-                        </span>
-                   </motion.div>
-
                    {/* Streak Label */}
                    <motion.div
-                      className='text-center'
+                      className='text-center mb-1 sm:mb-3'
                       initial={{ y: 20, opacity: 0 }}
                       animate={{ y: 0, opacity: 1 }}
                       transition={{ duration: 0.6, delay: 0.3 }}
                    >
-                        <span className='text-sm md:text-base text-white/70 font-medium'>
+                        <span className='text-xs md:text-xl text-white/90 font-medium'>
                            This Week Streak
                         </span>
                    </motion.div>
 
                    {/* Progress Bar */}
                    <motion.div
-                      className='w-full mt-4'
+                      className='w-full mt-2 sm:mt-3 md:mt-4'
                       initial={{ width: 0, opacity: 0 }}
                       animate={{ width: '100%', opacity: 1 }}
                       transition={{ duration: 0.8, delay: 0.4 }}
                    >
-                      <Box className='w-full bg-white/10 rounded-full h-2 overflow-hidden'>
+                      <Box className='w-full bg-white/20 rounded-full h-1.5 sm:h-2 overflow-hidden'>
                          <motion.div
                             className='h-full bg-gradient-to-r from-orange-400 to-red-500 rounded-full'
                             initial={{ width: '0%' }}
@@ -235,12 +275,12 @@ const Page = ({ currentUserId, currentUserEmail }: any) => {
                             transition={{ duration: 1, delay: 0.6 }}
                          />
                       </Box>
-                        <Box className='flex justify-between mt-1'>
-                           <span className='text-xs text-white/50'>{streakData?.currentStreak || 0}</span>
-                           <span className='text-xs text-white/50'>{streakData ? (7 - streakData.restDay || 0) : 7}</span>
+                        <Box className='flex justify-between mt-2'>
+                           <span className='md:text-[14px] text-xs text-white/80'>{streakData?.currentStreak || 0}</span>
+                           <span className='md:text-[14px] text-xs text-white/80'>{streakData ? (7 - streakData.restDay || 0) : 7}</span>
                         </Box>
-                      <Box className='text-center mt-1'>
-                         <span className='text-xs text-white/60'>
+                      <Box className='text-center'>
+                         <span className='md:text-[16px] text-xs text-white/80'>
                             {Math.round(streakProgress)}% Complete
                          </span>
                       </Box>
@@ -249,10 +289,64 @@ const Page = ({ currentUserId, currentUserEmail }: any) => {
                 </Box>
                 
               </Box>
-              <Box className='flex glass-blue col-span-1 row-span-4 rounded-2xl shadow-modern'>
-                  <h2 className={`${title} text-white font-bold`}>Ads</h2>
-                  <p className='md:text-[40px] mx-auto my-auto text-[20px] text-white/50'>Need some</p>
-              </Box>
+               <Box className='flex flex-col bg-transparent col-span-1 row-span-4 rounded-2xl shadow-modern relative'>
+                   <h2 className={`${title} text-white font-bold`}>Featured</h2>
+                   
+                   <Box className='w-full h-full'>
+                      <Swiper
+                         modules={[Autoplay, Pagination]}
+                         spaceBetween={10}
+                         slidesPerView={1}
+                         autoplay={{
+                            delay: 3000,
+                            disableOnInteraction: false,
+                         }}
+                         pagination={{
+                            clickable: true,
+                            bulletClass: 'swiper-pagination-bullet !bg-white/30 !w-1.5 !h-1.5',
+                            bulletActiveClass: 'swiper-pagination-bullet-active !bg-white/80',
+                         }}
+                         className="h-full w-full"
+                      >
+                         {adsData.map((ad) => (
+                            <SwiperSlide key={ad.id}>
+                               <motion.div
+                                  className={`h-full bg-gradient-to-br ${ad.gradient} rounded-xl p-2 sm:p-3 md:p-8 flex flex-col justify-between cursor-pointer relative overflow-hidden`}
+                               >
+                                  {/* Background Pattern */}
+                                  <div className="absolute inset-0 opacity-10">
+                                     <div className="absolute top-1 right-1 sm:top-2 sm:right-2 w-8 h-8 sm:w-12 sm:h-12 md:w-16 md:h-16 rounded-full bg-white/20"></div>
+                                     <div className="absolute bottom-1 left-1 sm:bottom-2 sm:left-2 w-4 h-4 sm:w-6 sm:h-6 md:w-8 md:h-8 rounded-full bg-white/20"></div>
+                                  </div>
+                                  
+                                  {/* Content */}
+                                  <Box className="relative z-10">
+                                     <Box className="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-3">
+                                        {ad.icon}
+                                        <h3 className="text-sm sm:text-base md:text-2xl text-white font-bold">{ad.title}</h3>
+                                     </Box>
+                                     <p className="text-[10px] sm:text-xs md:text-lg text-white/90 mb-2 sm:mb-3 md:mb-4 leading-relaxed">
+                                        {ad.description}
+                                     </p>
+                                     <p className="text-[10px] sm:text-xs md:text-lg text-white/90 font-bold mb-2 sm:mb-3 md:mb-4 leading-relaxed">
+                                        {ad.description2}
+                                     </p>
+                                  </Box>
+                                  
+                                  {/* Action Button */}
+                                  <motion.button
+                                     className="bg-white/20 backdrop-blur-sm text-white px-2 py-1 sm:px-3 sm:py-1.5 md:px-4 md:py-2 mb-2 sm:mb-3 md:mb-5 rounded-lg text-[10px] sm:text-xs md:text-sm font-medium hover:bg-white/30 transition-colors duration-200 self-start"
+                                     whileHover={{ scale: 1.05 }}
+                                     whileTap={{ scale: 0.95 }}
+                                  >
+                                     {ad.action}
+                                  </motion.button>
+                               </motion.div>
+                            </SwiperSlide>
+                         ))}
+                      </Swiper>
+                   </Box>
+               </Box>
             </Box>
           </motion.div >
         </AnimatePresence>
