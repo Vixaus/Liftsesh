@@ -88,7 +88,7 @@ const Page = () => {
                   <p className='2xl:text-xl text-lg text-white/80 mb-10 leading-relaxed fade-in opacity-0 fade'>
                   Liftsesh is the best free workout tracker app to log your workouts and track your progress so you can reach your fitness goals.
                   <br className='hidden lg:block' />
-                  No paywalls or subscriptions – just powerful workout logging at no cost. 
+                  No paywalls or subscriptions. Just powerful workout logging at no cost. 
                   </p>
 
                   <Link href='/login' className='w-fit fade-in opacity-0 fade'>
@@ -179,7 +179,7 @@ const Page = () => {
                         </h3>
                      </Box>
                      <p className='text-sm text-white/70 leading-relaxed group-hover:text-white/80 transition-colors'>
-                        See your workout progress update instantly as you log each set and rep. No more waiting or manual refreshes – 
+                        See your workout progress update instantly as you log each set and rep. No more waiting or manual refreshes. 
                         watch your strength gains, volume progression, and personal records appear instantly in your workout log, 
                         synced across all your devices. Stay motivated with live feedback celebrating every milestone of your fitness journey.
                      </p>
@@ -207,8 +207,8 @@ const Page = () => {
                      <p className='text-sm text-white/70 leading-relaxed group-hover:text-white/80 transition-colors'>
                         Access our full-featured workout tracking platform without spending a penny. 
                         Log unlimited workouts, track your progress with detailed analytics, 
-                        explore a comprehensive exercise library, and join a supportive community – 
-                        all completely free. No hidden fees, no paywalls, just pure fitness tracking power for everyone.
+                        explore a comprehensive exercise library, all completely free. 
+                        No hidden fees, no paywalls, just pure fitness tracking power for everyone.
                      </p>
                   </Box>
                </Box>
