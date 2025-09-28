@@ -34,7 +34,7 @@ export const metadata = {
  
  export const viewport: Viewport = {
    themeColor: [
-      { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+      { media: "(prefers-color-scheme: light)", color: "#111827" },
       { media: "(prefers-color-scheme: dark)", color: "#111827" },
    ],
  }
@@ -43,12 +43,7 @@ export const metadata = {
 export default function RootLayout({children}: {children: React.ReactNode}) {
   return (
     <html lang="en" className={`${roboto.variable} scroll-smooth`}>
-       <head>
-         <meta name="theme-color" content="#111827" />
-         <meta name="mobile-web-app-capable" content="yes" />
-         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-      </head>
-      <body>
+      <body className='min-h-dvh bg-[#111827]'>
          <Providers>
             {children}
          </Providers>
