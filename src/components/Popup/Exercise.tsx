@@ -123,7 +123,7 @@ export default function Exercise({routine_id, routineName, vis, onClose}: check)
                   </button>
                   <h2 className='text-[2rem] mb-2 font-bold mt-2'>{routineName}</h2>
                </Box>
-               <Box className='bg-transparent rounded-xl w-full h-full flex flex-col overflow-auto scrollbar-hide pb-28 px-4'>
+               <Box className='bg-transparent rounded-xl w-full h-full flex flex-col overflow-y-auto custom-scrollbar pb-28 px-4'>
                   {isLoading?(
                      <Box className='flex h-full justify-center place-items-center'>
                         <CircularProgress sx={{fontSize:'60'}}/>

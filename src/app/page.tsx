@@ -68,7 +68,7 @@ const Page = () => {
   return (
     <React.Fragment>
       <LandingNavbar isScrolling={isScrolling} home={true}/>
-       <Box className='w-full min-h-screen bg-gradient-to-br from-gray-900 via-gray-900 to-blue-900/20'>
+       <Box className='w-full h-screen bg-gradient-to-br from-gray-900 via-gray-900 to-blue-900/20 overflow-y-auto custom-scrollbar'>
          <Box id='about' className='min-h-screen flex items-center justify-center relative overflow-hidden'>
             
             <Box className='lg:flex-row flex 2xl:gap-16 flex-col justify-center items-center relative z-10 px-6 2xl:px-16 py-28'>

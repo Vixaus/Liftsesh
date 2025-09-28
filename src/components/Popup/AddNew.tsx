@@ -249,6 +249,7 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
                                  listbox: {
                                     onScroll: handleScroll,
                                     style: { maxHeight: 210, overflow: 'auto' },
+                                    className: 'custom-scrollbar',
                                     sx: {
                                        '& .MuiAutocomplete-option': {
                                           color: 'white',

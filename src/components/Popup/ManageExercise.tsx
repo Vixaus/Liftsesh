@@ -311,7 +311,7 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
                         <AddNewButton handleClick={handleOpenNewRecord} buttonTitle='New Record'/>
                     </Box>
                 </Box>               
-                <Box className='bg-transparent rounded-xl w-full h-full flex flex-col overflow-auto custom-scrollbar pb-28 px-4'>
+                <Box className='bg-transparent rounded-xl w-full h-full flex flex-col overflow-y-auto custom-scrollbar pb-28 px-4'>
                     <Box className='flex flex-col h-full w-full overflow-auto custom-scrollbar gap-3'>
                         {isLoading?(
                            <Box className='flex h-full justify-center place-items-center'>
