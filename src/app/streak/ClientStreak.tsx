@@ -54,7 +54,6 @@ const Page = () => {
   useEffect(() => {
 
    if(!streakData?.dateStreak) return
-    // Mock workout data for calendar - เปลี่ยนวันที่ตรงนี้
     const workoutDates = streakData?.dateStreak?.flatMap(date => new Date(date))
 
     const addWorkoutIndicators = () => {
@@ -149,9 +148,9 @@ const Page = () => {
          >
            {/* Header */}
            <Box className='mb-4 md:mb-6'>
-             <Typography variant='h3' className='text-3xl md:text-5xl font-bold mb-2 text-white'>
+            <h3 className='md:text-[2rem] text-[1.6rem] font-bold text-white'>
                Workout Streak
-             </Typography>
+             </h3>
              <Typography variant='body1' className='text-white/70 text-base md:text-xl'>
                Keep grinding! 🔥
              </Typography>

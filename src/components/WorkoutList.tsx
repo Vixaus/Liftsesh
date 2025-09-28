@@ -36,7 +36,7 @@ interface workout{
     setStartInterval?: (arg: any) => void
 }
 
-const IconBg = "size-[30px] rounded-lg flex place-items-center justify-center"
+const IconBg = "md:size-[30px] size-[28px] rounded-lg flex place-items-center justify-center"
 
 const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0, title='Leg day', page=1, time, setStartInterval, setAlertTable}: workout) => {
 
@@ -104,8 +104,8 @@ const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0
   return (
     <>
         <Box onClick={handleManage} className='flex flex-col gap-10 border-b border-white/40 py-3 place-items-center cursor-pointer hover-scale-101 transition-all duration-200'>
-            <Box className='md:gap-4 w-full h-[70px] flex gap-2 place-items-center ml-7 mr-7 glass-dark p-5 rounded-xl shadow-modern'>
-                    <h2 className='text-lg font-semibold truncate max-w-full text-white'>{title}</h2>
+            <Box className='md:gap-4 md:h-[70px] w-full h-[50px] flex gap-2 place-items-center ml-7 mr-7 glass-dark p-5 rounded-xl shadow-modern'>
+                    <h2 className='md:text-lg text-base font-semibold truncate max-w-full text-white'>{title}</h2>
                 <Box className='md:gap-3 w-full flex flex-1 flex-row-reverse place-items-center gap-2'>
                     {page !== 0? (
                         <>
@@ -115,7 +115,7 @@ const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0
                                     color:'white', 
                                     opacity: 0.8,
                                     fontSize: {
-                                        xs: 26,
+                                        xs: 24,
                                         md: 30
                                     }
                                 }}
@@ -127,7 +127,16 @@ const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0
                                 e.stopPropagation();
                             }}
                             className={`bg-gradient-to-r from-red-500 to-red-600 ${IconBg} hover-scale-110 shadow-modern transition-all duration-200`}>
-                            <CloseIcon sx={{color:'white'}}/>
+                            <CloseIcon 
+                              sx={{
+                                 color:'white', 
+                                 opacity: 0.8,
+                                 fontSize: {
+                                    xs: 22,
+                                    md: 26
+                                 }
+                              }}
+                           />
                         </button>
 
                        <button onClick={(e) => {
@@ -136,7 +145,15 @@ const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0
                             }} 
                             className={`bg-gradient-to-r from-green-500 to-green-600 ${IconBg} hover-scale-110 shadow-modern transition-all duration-200`}>
 
-                            <EditIcon sx={{color: 'white'}}/>
+                            <EditIcon 
+                              sx={{
+                                 color:'white', 
+                                 opacity: 0.8,
+                                 fontSize: {
+                                    xs: 22,
+                                    md: 26
+                                 }
+                              }}/>
                         </button>
 
                         {page === 2? (
@@ -146,7 +163,16 @@ const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0
                            }} 
                               className={`bg-gradient-to-r from-yellow-500 to-yellow-600 ${IconBg} hover-scale-110 shadow-modern transition-all duration-200`}>
 
-                              <TrendingUpIcon sx={{color: 'white'}}/>
+                              <TrendingUpIcon 
+                                 sx={{
+                                    color:'white', 
+                                    opacity: 0.8,
+                                    fontSize: {
+                                       xs: 22,
+                                       md: 26
+                                    }
+                                 }}
+                              />
                            </button>
                         ):(
                            null

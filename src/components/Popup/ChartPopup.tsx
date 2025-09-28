@@ -106,14 +106,14 @@ const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
                   <motion.div
                      layout
                      onClick={(e) => {e.stopPropagation()}}
-                     className='md:w-[700px] md:h-[600px] w-[380px] h-[550px] p-6 rounded-2xl bg-gray-800 flex flex-col text-white shadow-modern' 
+                     className='2xl:w-[750px] md:w-[700px] md:p-8 md:h-[620px] w-[350px] h-[520px] py-6 px-4 rounded-2xl bg-gray-800 flex flex-col text-white shadow-modern' 
                      key='chart'
                      initial={{ y: 100, opacity: 0, scale: 0.95 }}
                      animate={{ y: 0, opacity: 1, scale: 1 }}
                      exit={{ y: 100, opacity: 0, scale: 0.95 }}
                      transition={{ duration: 0.1, ease: "easeOut" }}
                   >
-                     <Box className='flex gap-3 mb-4 place-items-center'>
+                     <Box className='flex mb-4 place-items-center'>
                         <button onClick={() => setVisible(false)} className='p-2 rounded-full hover:bg-white/10 transition-all duration-200 hover-scale-105'>
                            <ArrowBackIosIcon sx={{fontSize:28, color: 'white'}}/>
                         </button>
@@ -199,7 +199,7 @@ const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
                                        label: 'Weight (kg)',
                                        color: '#42a5f5',
                                        valueFormatter: (v) => `${v} kg`,
-                                       showMark: true,
+                                       showMark: false,
                                     },
                                     {
                                        id: 'series-reps',
@@ -208,9 +208,16 @@ const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
                                        label: 'Reps',
                                        color: '#66bb6a',
                                        valueFormatter: (v) => `${v} reps`,
-                                       showMark: true,
+                                       showMark: false,
                                     },
                                  ]}
+
+                                 margin={{
+                                    left: 20,
+                                    right: 20,
+                                    top: 20,
+                                    bottom: 0,
+                                 }}
 
                                  sx={{
                                     width: '100%',
@@ -236,8 +243,6 @@ const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
                                        r: 6
                                     }
                                  }}
-
-                                 height={350}
                               />
 
                            ) : chartType === 'volume' && !loading ? (
@@ -266,9 +271,16 @@ const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
                                        dataKey: 'volume',
                                        label: 'Volume',
                                        color: '#42a5f5',
-                                       showMark: true,
+                                       showMark: false,
                                     },
                                  ]}
+
+                                 margin={{
+                                    left: 20,
+                                    right: 40,
+                                    top: 20,
+                                    bottom: 0,
+                                 }}
 
                                  sx={{
                                     width: '100%',
@@ -294,8 +306,6 @@ const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
                                        r: 6
                                     }
                                  }}
-
-                                 height={350}
                               />
 
                            ) : (
@@ -303,7 +313,7 @@ const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
                            )
                         }  
                            
-                           </Box>
+                     </Box>
 
                         <ToggleButtonGroup
                            color="primary"
@@ -317,8 +327,8 @@ const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
                                  borderColor: 'rgba(255, 255, 255, 0.2)',
                                  backgroundColor: 'rgba(255, 255, 255, 0.05)',
                                  borderRadius: '12px',
-                                 margin: '0 8px',
-                                 padding: '10px 20px',
+                                 margin: { xs: '0 4px', md: '0 8px' },
+                                 padding: { xs: '8px 16px', md: '10px 20px' },
                                  fontWeight: '600',
                                  minWidth: { xs: '120px', md: '150px' },
                                  transition: 'all 0.3s ease',

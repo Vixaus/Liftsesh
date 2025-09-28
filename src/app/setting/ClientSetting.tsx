@@ -174,7 +174,7 @@ useEffect(()=>{
         <AnimatePresence>
           <motion.div
             className='md:ml-[75px] h-[calc(100vh-130px)] px-7 py-2 text-white
-                        md:h-[calc(100vh-100px)] select-none'
+                        md:h-[calc(100vh-70px)] select-none'
             key='loading'
             initial={{ x: 0, opacity: 0, transition: { duration: 0.5 } }}
             animate={{ x: 0, opacity: 1 }}

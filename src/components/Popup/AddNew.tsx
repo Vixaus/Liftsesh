@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 // Framer Motion
 import { motion, AnimatePresence } from 'framer-motion'
 // Mui
-import { Autocomplete, Box } from '@mui/material'
+import { Box, Autocomplete } from '@mui/material'
 import { muiTextArea } from '../../lib/muiTextArea'
 import TextField from '@mui/material/TextField';
 import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
@@ -34,17 +34,18 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
    const [visible, setVisible] = useState<boolean>(vis)
    const [selectedExercise, setSelectedExercise] = useState<string>("")
    const [selectList, setSelectList] = useState<fetchAPI[]>([])
-   const [visibleList, setVisibleList] = useState<fetchAPI[]>([])
-   const [selectPage, setSelectPage] = useState<number>(10)
+   const [displayedCount, setDisplayedCount] = useState<number>(10)
    const [searchQuery, setSearchQuery] = useState("")
    const [enterRep, setEnterRep] = useState<number>(0)
    const [enterWeight, setEnterWeight] = useState<number>(0)
    const [note, setNote] = useState<string>("")
    const [validatedEmail, setValidatedEmail] = useState<boolean>(true)
+   const [scrollPosition, setScrollPosition] = useState<number>(0)
 
    const filteredList = selectList
       .filter((ex) => ex.name.toLowerCase().includes(searchQuery.toLowerCase()))
-      .slice(0, selectPage)
+
+   const displayedList = filteredList.slice(0, displayedCount)
 
    const handleSubmit = (e: any) => {
       e.preventDefault()
@@ -64,18 +65,15 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
       }
    }
 
-   const fetchMore = () => {
-      const oldLength = visibleList.length
-      setVisibleList((prev) => [...prev, ...selectList.slice(oldLength, selectPage)])
-   }
-
    const handleScroll = (e: React.UIEvent<HTMLElement>) => {
       const list = e.currentTarget
       const isBottom = list.scrollTop + list.clientHeight >= list.scrollHeight - 10
 
-      if(isBottom){
-         setSelectPage((prev) => prev + 10)
-         fetchMore()
+      // Save current scroll position
+      setScrollPosition(list.scrollTop)
+
+      if(isBottom && displayedCount < filteredList.length){
+         setDisplayedCount((prev) => Math.min(prev + 20, filteredList.length))
       }
    }
 
@@ -103,7 +101,6 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
                return
             }
             setSelectList(data)
-            setVisibleList((prev) => [...prev, ...data.slice(0, selectPage)])
          }
 
          catch(error) {
@@ -112,7 +109,26 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
          }
       }
       fetchData()
-   },[selectPage])
+   },[])
+
+   // Reset displayedCount when search query changes
+   useEffect(() => {
+      setDisplayedCount(10)
+      setScrollPosition(0)
+   }, [searchQuery])
+
+   // Restore scroll position after displayedCount changes
+   useEffect(() => {
+      if (scrollPosition > 0) {
+         // Use setTimeout to ensure DOM is updated
+         setTimeout(() => {
+            const listElement = document.querySelector('.MuiAutocomplete-listbox')
+            if (listElement) {
+               listElement.scrollTop = scrollPosition
+            }
+         }, 0)
+      }
+   }, [displayedCount, scrollPosition])
 
    return(
       <AnimatePresence onExitComplete={onClose}>
@@ -121,37 +137,34 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
                   <motion.div
                      layout
                      onClick={(e) => {e.stopPropagation()}}
-                     className='md:size-[500px] w-[325px] h-[400px] p-6 rounded-2xl bg-gray-800 flex flex-col text-white shadow-modern select-none' 
+                     className='md:size-[500px] w-[325px] h-[400px] p-6 rounded-2xl bg-gray-800 flex flex-col text-white shadow-glow select-none' 
                      key='New'
                      initial={{ y: 40, opacity: 0, scale: 0.95}}
                      animate={{ y: 0, opacity: 1, scale: 1}}
                      exit={{ y: 40, opacity: 0, scale: 0.95}}
                      transition={{ duration: 0.1, ease: "easeOut" }}
                   >
-                     <Box className='md:my-7 gap-4 text-xl mb-7 mt-2 ml-2 flex place-items-center'>
+                     <Box className='md:my-7 gap-2 text-xl mb-7 mt-2 ml-2 flex place-items-center'>
                         <button 
                            onClick={() => {setVisible(false)}}
                            className='p-2 rounded-full hover:bg-white/10 transition-all duration-200 hover-scale-105'
                         >
                            <ArrowBackIosIcon sx={{fontSize:28, color: 'lightblue'}}/>
                         </button>
-                        <h2 className='md:text-[2rem] text-2xl font-bold bg-gradient-to-r from-primary-100 to-secondary-100 bg-clip-text text-transparent'>{title}</h2>
+                        <h2 className='md:text-[2rem] text-2xl font-bold text-white'>{title}</h2>
                      </Box>
                      <Box component='form' onSubmit={(e) => {handleSubmit(e)}} className='md:gap-6 mt-6 gap-3 px-3 flex flex-col'>
                         {title === "Add New Exercise" || title === "Edit Exercise Name" ? (
                            <>
                               <Box component='label' htmlFor='exerciseName' className='md:text-[1.5rem] md:mb-2 ml-1 text-lg font-semibold text-white/90'>{section}</Box>
                               <Autocomplete
-                                 options={filteredList}
+                                 options={displayedList}
                                  getOptionLabel={(option) =>  option.name}
                                  onChange={(e, value) => setSelectedExercise(value?.name || "")}
-                                 ListboxProps={{
-                                       onScroll: handleScroll,
-                                       style: { maxHeight: 210, overflow: 'auto' }
-                                 }}
+                                 noOptionsText="No Exercise"
                                  renderOption={(props, option, { index }) => (
                                  <li {...props} key={`${option.id}-${index}`}>
-                                       {option.name}
+                                      <span style={{ color: 'white' }}>{option.name}</span>
                                  </li>
                                  )}
                                  renderInput={(params) => (
@@ -161,25 +174,109 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
                                     placeholder='Select An Exercise'
                                     onChange={(e) => setSearchQuery(e.target.value)}
                                     sx={{
-                                       color: 'white',
-                                    '& .MuiOutlinedInput-root': {
+                                       '& .MuiOutlinedInput-root': {
+                                          backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                                          borderRadius: '16px',
+                                          border: '1px solid rgba(255, 255, 255, 0.1)',
+                                          backdropFilter: 'blur(10px)',
                                           color: 'white',
-                                          '& .MuiOutlinedInput-notchedOutline': {
-                                                borderColor: 'white',
+                                          fontSize: { xs: '1rem', md: '1.1rem' },
+                                          fontWeight: '600',
+                                          padding: { md: '10px' },
+                                          transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                                          '&:hover': {
+                                             backgroundColor: 'rgba(255, 255, 255, 0.08)',
+                                             borderColor: 'rgba(66, 165, 245, 0.3)',
+                                             transform: 'translateY(-2px)',
+                                             boxShadow: '0 8px 25px rgba(66, 165, 245, 0.2)',
                                           },
-                                          '&:hover .MuiOutlinedInput-notchedOutline': {
-                                                borderColor: 'white',
+                                          '&.Mui-focused': {
+                                             backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                                             borderColor: '#42a5f5',
+                                             boxShadow: '0 8px 25px rgba(66, 165, 245, 0.4)',
+                                             transform: 'translateY(-2px)',
                                           },
-                                          '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-                                                borderColor: 'white',
+                                          '& fieldset': {
+                                             border: 'none',
                                           },
+                                          '& input': {
+                                             color: 'white',
+                                             padding: { xs: '12px', md: '20px' },
+                                             '&::placeholder': {
+                                                color: 'rgba(255, 255, 255, 0.7)',
+                                                opacity: 1,
+                                             }
+                                          }
                                        },
                                        '& .MuiAutocomplete-endAdornment svg': {
-                                          color: 'white'
+                                          color: 'rgba(255, 255, 255, 0.7)',
+                                          fontSize: { xs: '1.5rem', md: '1.8rem' },
+                                          right: '12px',
+                                          transition: 'all 0.3s ease',
+                                       },
+                                       '&:hover .MuiAutocomplete-endAdornment svg': {
+                                          color: '#42a5f5',
+                                          transform: 'scale(1.1)',
+                                       },
+                                       '& .MuiAutocomplete-noOptions': {
+                                          color: '#42a5f5 !important',
+                                          fontSize: { xs: '1rem', md: '1.1rem' },
+                                          fontWeight: '500',
+                                          padding: { xs: '8px 16px', md: '12px 20px' },
+                                          textAlign: 'center'
                                        }
                                     }}
                                  />
                               )}
+                              slotProps={{
+                                 paper: {
+                                    component: ({ children, ...other }) => (
+                                       <div
+                                          {...other}
+                                          style={{
+                                             backgroundColor: 'rgba(30, 30, 30, 0.95)',
+                                             backdropFilter: 'blur(20px)',
+                                             borderRadius: '16px',
+                                             border: '1px solid rgba(255, 255, 255, 0.1)',
+                                             boxShadow: '0 20px 40px rgba(0, 0, 0, 0.3)',
+                                             marginTop: '8px',
+                                          }}
+                                       >
+                                          {children}
+                                       </div>
+                                    )
+                                 },
+                                 listbox: {
+                                    onScroll: handleScroll,
+                                    style: { maxHeight: 210, overflow: 'auto' },
+                                    sx: {
+                                       '& .MuiAutocomplete-option': {
+                                          color: 'white',
+                                          fontSize: { xs: '1rem', md: '1.1rem' },
+                                          fontWeight: '500',
+                                          padding: { xs: '8px 16px', md: '12px 20px' },
+                                          borderRadius: '12px',
+                                          margin: '4px 8px',
+                                          transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                                          '&:hover': {
+                                             backgroundColor: 'rgba(66, 165, 245, 0.15)',
+                                             boxShadow: '0 4px 12px rgba(66, 165, 245, 0.2)',
+                                          },
+                                          '&.Mui-focused': {
+                                             backgroundColor: 'rgba(66, 165, 245, 0.2)',
+                                             color: '#42a5f5',
+                                             fontWeight: '600',
+                                          },
+                                          '& .MuiAutocomplete-noOptions': {
+                                             color: '#42a5f5',
+                                             fontWeight: 600,
+                                             textAlign: 'center',
+                                             padding: '12px',
+                                          },
+                                       },
+                                    }
+                                 }
+                              }}
                               />
                            </>
                         ): title == 'Add New Routine' || title === "Edit Routine Name" ? (
@@ -248,7 +345,7 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
                                        sx={{
                                              '& input': {
                                                 padding: {
-                                                   xs: "8px",
+                                                   xs: "10px",
                                                    md: "16px"
                                                 }
                                              },
@@ -273,7 +370,7 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
                                        sx={{
                                              '& input': {
                                                 padding: {
-                                                   xs: "8px",
+                                                   xs: "10px",
                                                    md: "16px"
                                                 }
                                              },
@@ -295,7 +392,7 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
                                     sx={{
                                        '& input': {
                                              padding: {
-                                                xs: "8px",
+                                                xs: "10px",
                                                 md: "16px"
                                              }
                                        },
@@ -305,7 +402,7 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
                            </Box>
                            </>
                         )}
-                        <Box className={` ${title == 'Set New Record' ? 'my-8 md:my-10' : 'my-16 md:my-20'}`}>
+                        <Box className={` ${title == 'Set New Record' ? 'my-8 md:my-10' : 'my-20 md:my-24'}`}>
                            <AddNewButton handleClick={handleSubmit} buttonTitle={buttonTitle}/>
                         </Box>
                      </Box>

@@ -129,7 +129,7 @@ const Page = () => {
             <h2 className='lg:text-[50px] lg:pt-[150px] pt-[100px] text-[40px] mx-auto font-bold mb-16 text-white select-none fade-in opacity-0 fade'>Why choose us</h2>
             <Box className='lg:flex-row lg:gap-5 flex-col flex justify-center gap-10 pb-10 fade-in opacity-0 fade'>
                
-               <Box className='glass-blue p-2 rounded-2xl w-[300px] hover-scale-105 shadow-modern'>
+               <Box className='2xl:w-[350px] glass-blue p-2 rounded-2xl w-[300px] hover-scale-105 shadow-modern'>
                   <Box className='lg:pb-10 flex flex-col p-5 pt-10 rounded-xl glass-dark backdrop-blur-sm
                         hover:bg-white/5 transition-all duration-200'>
                      <QueryBuilderOutlinedIcon sx={{fontSize: 60, color: 'white'}}/>
@@ -143,7 +143,7 @@ const Page = () => {
                   </Box>
                </Box>
 
-               <Box className='glass-blue p-2 rounded-2xl w-[300px] hover-scale-105 shadow-modern'>
+               <Box className='2xl:w-[350px] glass-blue p-2 rounded-2xl w-[300px] hover-scale-105 shadow-modern'>
                   <Box className='lg:pb-10 flex flex-col p-5 pt-10 rounded-xl glass-dark backdrop-blur-sm
                         hover:bg-white/5 transition-all duration-200'>
                      <EmojiEventsOutlinedIcon sx={{fontSize: 60, color: 'white'}}/>
@@ -157,7 +157,7 @@ const Page = () => {
                   </Box>
                </Box>
 
-                  <Box className='glass-blue p-2 rounded-2xl w-[300px] hover-scale-105 shadow-modern'>
+                  <Box className='2xl:w-[350px] glass-blue p-2 rounded-2xl w-[300px] hover-scale-105 shadow-modern'>
                      <Box className='lg:pb-10 flex flex-col p-5 pt-10 rounded-xl glass-dark backdrop-blur-sm
                            hover:bg-white/5 transition-all duration-200'>
                         <QueryStatsIcon sx={{fontSize: 60, color: 'white'}}/>
@@ -231,7 +231,7 @@ const Page = () => {
          </Box>
 
          {/* Footer */}
-         <Box component='footer' className='max-lg:gap-10 lg:flex-row lg:px-20 flex flex-col justify-between px-10 py-12 select-none bg-zinc-900'>
+         <Box component='footer' className='max-lg:gap-10 lg:flex-row lg:px-20 flex flex-col justify-between px-10 py-12 bg-zinc-900 select-none'>
             <Box className='flex flex-col gap-5'>
                <a href="#home">
                   <Image width={110} height={50} src="/images/logo.svg" alt="logo image" className='cursor-pointer'/>
@@ -241,14 +241,35 @@ const Page = () => {
 
             <Box className='flex gap-20 cursor-pointer'>
                <Box className='flex flex-col gap-3'>
-                  <a href="#home"><span className='text-white/60'>Home</span></a>
-                  <a href="#features"><span className='text-white/60'>Features</span></a>
-                  <a href="#tutorial"><span className='text-white/60'>Tutorial</span></a>
+                  <a href="#about" className='text-white/60 hover:text-white transition-colors cursor-pointer'>About</a>
+                  <a href="#features" className='text-white/60 hover:text-white transition-colors cursor-pointer'>Features</a>
+                  <a href="#tutorial" className='text-white/60 hover:text-white transition-colors cursor-pointer'>Tutorial</a>
                </Box>
                <Box className='flex flex-col gap-3'>
-                  <span className='text-white/60'>Youtube</span>
-                  <span className='text-white/60'>Instagram</span>
-                  <span className='text-white/60'>Twitter</span>
+                  <a 
+                     target='_blank' 
+                     rel="noopener noreferrer" 
+                     href="https://www.youtube.com/@liftsesh" 
+                     className='text-white/60 hover:text-white transition-colors cursor-pointer'
+                  >
+                     Youtube
+                  </a>
+                  <a 
+                     target='_blank' 
+                     rel="noopener noreferrer" 
+                     href="https://www.instagram.com/liftsesh0/" 
+                     className='text-white/60 hover:text-white transition-colors cursor-pointer'
+                  >
+                     Instagram
+                  </a>
+                  <a 
+                     target='_blank' 
+                     rel="noopener noreferrer" 
+                     href="https://www.tiktok.com/@liftsesh" 
+                     className='text-white/60 hover:text-white transition-colors cursor-pointer'
+                  >
+                     Tiktok
+                  </a>
                </Box>
             </Box>
          </Box>

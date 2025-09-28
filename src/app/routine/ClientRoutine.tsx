@@ -109,7 +109,7 @@ const Page = ({ user_id, email }: any ) => {
             <motion.div
                layout
                className='md:ml-[75px] h-[calc(100vh-130px)] px-7 py-2 text-white
-                           md:h-[calc(100vh-100px)] select-none'
+                           md:h-[calc(100vh-70px)] select-none'
                key='page'
                initial={{ x: 0, opacity: 0}}
                animate={{ x: 0, opacity: 1 }}
