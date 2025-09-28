@@ -72,7 +72,7 @@ const Page = () => {
        <Box className='w-full h-screen bg-gray-900 overflow-auto custom-scrollbar scroll-smooth'>
          <Box id='about' className='lg:flex-row flex lg:pt-10 flex-col justify-center place-items-center pt-28 px-10'>
             <Box className='flex flex-col'>
-               <h1 className='lg:text-[60px] text-[45px] text-white font-bold fade-in opacity-0 fade'>Record your workout <br /> seamlessly</h1>
+               <h1 className='lg:text-[45px] text-[30px] text-white font-bold fade-in opacity-0 fade'>Workouts Made Simple <br /> <span className='text-blue-400/80'> with our free workout tracker</span></h1>
                <p className='lg:text-[24px] text-[18px] text-white/80 mb-8 leading-relaxed fade-in opacity-0 fade'>The best free workout tracking web application, <br /> 
                   never worry about paying to track your workout again.
                </p>

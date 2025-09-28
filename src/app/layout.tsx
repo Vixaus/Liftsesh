@@ -14,11 +14,11 @@ const roboto = Roboto({
 })
 
 export const metadata = {
-   title: 'Liftsesh',
-   description: 'Liftsesh is a free workout tracker to help you with your fitness journey. Everything in our platform is free.',
+   title: 'Liftsesh – Free Workout Tracker',
+   description: 'Liftsesh is a free online workout tracker and fitness app to log workouts, track progress, and reach your fitness goals. Analyze stats and see results — all for free.',
    openGraph: {
-      title: 'Liftsesh',
-      description: 'Liftsesh is a free workout tracker to help you with your fitness journey. Everything in our platform is free.',
+      title: 'Liftsesh – Free Workout Tracker',
+      description: 'Liftsesh is a free online workout tracker and fitness app to log workouts, track progress, and reach your fitness goals. Analyze stats and see results — all for free.',
       url: 'https://liftsesh.com',
       siteName: 'Liftsesh',
       images: [
