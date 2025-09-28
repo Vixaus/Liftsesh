@@ -73,6 +73,13 @@ body {
    transform: scale(1.15);
 }
 
+/* Responsive hover scale variants */
+@media (min-width: 768px) {
+  .md\:hover-scale-115:hover {
+    transform: scale(1.15);
+  }
+}
+
 
 .hover-white-text {
    transition: color 200ms ease-out;

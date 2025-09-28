@@ -190,7 +190,7 @@ const Page = () => {
                <Box className='group relative w-[320px] h-[400px] rounded-2xl overflow-hidden 
                               bg-gradient-to-br from-cyan-400/25 via-blue-400/15 to-transparent
                               border-2 border-cyan-400/40 backdrop-blur-xl
-                              md:scale-110 hover-scale-115 hover:border-cyan-300/60 
+                              md:scale-110 hover-scale-105 md:hover-scale-115 hover:border-cyan-300/60 
                               ease-out shadow-xl hover:shadow-2xl hover:shadow-cyan-400/25
                            md:border-cyan-400/50'>
                   <Box className='absolute inset-0 bg-gradient-to-br from-cyan-400/10 to-blue-400/5 opacity-0 group-hover:opacity-100 transition-opacity' />
