@@ -29,7 +29,7 @@ const Page = ( { isScrolling, home }: check) => {
 
   return (
     <>
-      <Box component='nav' className={`lg:block hidden fixed top-0 left-0 right-0 z-50 p-5 transition-all duration-300 ${isScrolling? '2xl:px-96 lg:px-40' : '2xl:px-32 lg:px-10'}`} >
+      <Box component='nav' className={`lg:block hidden fixed top-0 left-0 right-0 z-50 p-5 transition-all duration-300 ${isScrolling? '2xl:px-96 lg:px-40' : '2xl:px-32 lg:px-10'} select-none`} >
          <Box className={`h-16 flex text-white rounded-xl backdrop-blur-sm ${isScrolling? 'bg-slate-900/80 shadow-gray-800/80 shadow-sm' : 'bg-transparent'}`}>
          <Box className={`w-full flex place-items-center`}>
                <Link href='/' className=' ml-[50px] text-2xl font-bold cursor-pointer hover:text-white/80'>
@@ -57,8 +57,8 @@ const Page = ( { isScrolling, home }: check) => {
                         </Link>
                         </li>
                      <li>
-                        <Link href='#tutorial' className='bg-transparent py-[6px] px-[15px] rounded-lg hover:bg-white/5 active:bg-white/10 transition duration-100 ease-in-out text-white font-medium'>
-                              Tutorial
+                        <Link href='#HowItWorks' className='bg-transparent py-[6px] px-[15px] rounded-lg hover:bg-white/5 active:bg-white/10 transition duration-100 ease-in-out text-white font-medium'>
+                           How It Works
                         </Link>
                      </li>
                      <li>
@@ -68,7 +68,7 @@ const Page = ( { isScrolling, home }: check) => {
                      </li>
                      <li>
                         <a href='#about' className='bg-transparent py-[6px] px-[15px] rounded-lg hover:bg-white/5 active:bg-white/10 transition duration-100 ease-in-out text-white font-medium'>
-                              About
+                           About Us
                         </a>
                      </li>
                   </Box>
@@ -77,7 +77,7 @@ const Page = ( { isScrolling, home }: check) => {
          </Box>
       </Box>
 
-      <Box component='nav' className={`max-lg:block hidden fixed top-0 left-0 right-0 z-50 p-5 transition-all duration-300`} >
+      <Box component='nav' className={`max-lg:block hidden fixed top-0 left-0 right-0 z-50 p-5 transition-all duration-300 select-none`} >
          <Box className={`relative bg-slate-900/90 backdrop-blur-sm h-14 flex text-white place-items-center rounded-lg 
             ${isScrolling? 'shadow-gray-800/80 shadow-sm' : ''} ${menu? 'rounded-b-none' : ''}`}>
             <Box className='mx-[20px] w-full flex place-items-center gap-5'>
@@ -111,13 +111,13 @@ const Page = ( { isScrolling, home }: check) => {
                   >
                      <Box component='ul' className='flex flex-col'>
                      <li className='p-3 border-t-[1px] border-b-[1px] border-white/20 bg-gray-900/90'>
-                        <a href='#about' className='hover-white-text  bg-gray-900/90'>About</a>
+                        <a href='#about' className='hover-white-text  bg-gray-900/90'>About us</a>
                      </li>
                      <li className='p-3 border-b-[1px] border-white/20  bg-gray-900/90'>
                         <a href='#features' className='hover-white-text'>Features</a>
                      </li>
                      <li className='p-3 border-b-[1px] border-white/20  bg-gray-900/90'>
-                        <a href='#tutorial' className='hover-white-text'>Tutorial</a>
+                        <a href='#HowItWorks' className='hover-white-text'>How It Works</a>
                      </li>
                      <li className={`p-3 border-b-[1px] border-white/20  bg-gray-900/90 ${menu? 'rounded-b-xl' : ''}`}>
                         <Link href='/login' className='hover-white-text'>Get Started</Link>

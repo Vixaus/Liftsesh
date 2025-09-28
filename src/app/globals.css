@@ -66,6 +66,14 @@ body {
    transform: scale(1.1);
 }
 
+.hover-scale-115 {
+   transition: all 200ms ease-out;
+}
+.hover-scale-115:hover {
+   transform: scale(1.15);
+}
+
+
 .hover-white-text {
    transition: color 200ms ease-out;
 }
