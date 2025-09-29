@@ -3,14 +3,7 @@ function stripTrailingSlash(u: string) {
  }
  
  export function getBaseUrl(): string {
-   // Priority 1: Explicit environment variable
-   const fromEnv = process.env.NEXT_PUBLIC_SITE_URL
-   if (fromEnv) {
-      console.log('Using NEXT_PUBLIC_SITE_URL:', fromEnv)
-      return stripTrailingSlash(fromEnv)
-   }
 
-   // Priority 2: Vercel URL (for production)
    const vercel = process.env.VERCEL_URL
    if (vercel) {
       const url = `https://${stripTrailingSlash(vercel)}`
@@ -18,13 +11,17 @@ function stripTrailingSlash(u: string) {
       return url
    }
 
-   // Priority 3: Client-side origin (fallback)
+   const fromEnv = process.env.NEXT_PUBLIC_SITE_URL
+   if (fromEnv) {
+      console.log('Using NEXT_PUBLIC_SITE_URL:', fromEnv)
+      return stripTrailingSlash(fromEnv)
+   }
+
    if (typeof window !== 'undefined' && window.location?.origin) {
       console.log('Using window.location.origin:', window.location.origin)
       return stripTrailingSlash(window.location.origin)
    }
 
-   // Priority 4: Default localhost
    console.log('Using default localhost')
    return 'http://localhost:3000'
  }

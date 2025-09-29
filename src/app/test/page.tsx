@@ -1,13 +1,9 @@
-'use client'
 import React from 'react'
 
-const Page = () => {
-
+const page = () => {
   return (
-   <>
-      <p id='test' className='mt-[2000px]'>sasdsad</p>
-   </>
+    <div>page</div>
   )
 }
 
-export default Page
+export default page
