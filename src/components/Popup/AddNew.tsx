@@ -137,7 +137,7 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
                   <motion.div
                      layout
                      onClick={(e) => {e.stopPropagation()}}
-                     className='md:size-[500px] w-[325px] h-[400px] p-6 rounded-2xl bg-gray-800 flex flex-col text-white shadow-glow select-none' 
+                     className='md:size-[500px] w-[325px] h-[400px] p-6 rounded-2xl bg-[#0E1E37] flex flex-col text-white shadow-glow select-none' 
                      key='New'
                      initial={{ y: 40, opacity: 0, scale: 0.95}}
                      animate={{ y: 0, opacity: 1, scale: 1}}

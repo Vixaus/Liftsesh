@@ -130,7 +130,7 @@ export default function Exercise({routine_id, routineName, vis, onClose}: check)
                   </Box>
                </Box>
 
-               <Box className='md:pb-28 bg-transparent rounded-xl w-full h-full flex flex-col overflow-y-auto custom-scrollbar pb-24 px-4'>
+               <Box className='md:pb-28 bg-transparent rounded-xl w-full h-full flex flex-col overflow-y-auto custom-scrollbar pb-20 px-4'>
                   <Box className='md:px-4 px-2 flex flex-col h-full w-full overflow-y-auto overflow-x-hidden custom-scrollbar gap-3'>
                      {isLoading?(
                         <Box className='flex h-full justify-center place-items-center'>
