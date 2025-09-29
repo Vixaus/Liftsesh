@@ -9,6 +9,8 @@ import { getBaseUrl } from '@/src/utils/getBaseUrl'
 export const googleLogin = async () => {
 
     const baseUrl = getBaseUrl()
+    console.log('Google OAuth - Base URL:', baseUrl)
+    console.log('Google OAuth - Redirect URL:', `${baseUrl}/auth/callback`)
 
    const supabase = await createClient()
 
@@ -19,11 +21,15 @@ export const googleLogin = async () => {
    }
    })
 
+   console.log('Google OAuth - Response:', { data: !!data, error: error?.message })
+
    if(error) {
+      console.error('Google OAuth Error:', error)
       return('Failed to login with google')
    }
 
    if (data.url) {
+      console.log('Google OAuth - Redirecting to:', data.url)
       redirect(data.url)
    }
 }
