@@ -179,7 +179,7 @@ const Page = ( { user }: any) => {
    return (
    <>
       <LandingNavBar/>
-      <Box className="flex flex-col justify-center place-items-center bg-gray-900 select-none h-screen w-screen">
+      <Box className="flex flex-col justify-center place-items-center bg-[#111827] select-none h-screen w-screen">
          <AlertPopup setAlertTable={setAlertTable} alertTable={alertTable} startInterval={startInterval} setStartInterval={setStartInterval} intervalDelay={7500}/>
          <AnimatePresence>
             <motion.div
@@ -191,7 +191,7 @@ const Page = ( { user }: any) => {
                transition={{ duration: 0.25 }}
                className='will-change-transform'
             >
-               <Box className='md:w-[600px] md:h-[650px] md:mt-16 md:px-10 md:py-0 md:backdrop-blur-xl md:bg-gray-800/70 md:shadow-xl md:shadow-gray-800 md:border-2 md:border-gray-600
+               <Box className='md:w-[600px] md:h-[650px] md:mt-16 md:px-10 md:py-0 md:bg-[#0E1E37] md:backdrop-blur-xl md:shadow-xl md:shadow-gray-800 md:border-2 md:border-gray-200/10
                         p-10 w-screen flex flex-col rounded-xl overflow-hidden text-white'>
                   <Box className="my-10">
                      <h1 className='md:mb-2 text-[2rem] md:text-[40px] font-semibold bg-customBlue'>{AuthCheck? "Sign Up":"Login"}</h1>

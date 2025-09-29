@@ -123,7 +123,7 @@ const PasswordReset = () => {
 
   if(isLoading){
      return (
-        <Box className='bg-gray-900 w-screen h-screen flex'>
+        <Box className='bg-[#111827] w-screen h-screen flex'>
            <h1 className='md:text-[5rem] mx-auto my-auto text-[2rem] text-white/30 '>Loading...</h1>
         </Box>
      )
@@ -131,8 +131,8 @@ const PasswordReset = () => {
     else{
       return (
          <>
-            <Box className='w-screen h-screen bg-gray-900 flex place-items-center justify-center'>
-               <Box component='form' onSubmit={(e) => setNewPassword(e)} className='md:p-10 md:size-[520px] md:bg-gray-800 md:rounded-lg flex flex-col w-full p-[50px] md:shadow-modern'>
+            <Box className='w-screen h-screen bg-[#111827] flex place-items-center justify-center'>
+               <Box component='form' onSubmit={(e) => setNewPassword(e)} className='md:border-gray-200/10 md:border-2 md:p-10 md:size-[520px] md:bg-[#0E1E37] md:rounded-xl flex flex-col w-full p-[50px] md:shadow-modern'>
                   <h1 className="md:text-3xl md:mx-auto max-md:mb-10 text-xl font-bold text-white">Liftsesh - Password Reset</h1>
                   <Box className='flex flex-col md:my-[85px]'>
                      <label htmlFor="newPass" className="md:text-xl md:mb-3 text-lg text-white mb-2">Enter New Password</label>
