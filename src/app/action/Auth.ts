@@ -52,18 +52,6 @@ export const signIn = async (email: string, password: string) => {
 
 export const resetPassword = async (email: string) => {
 
-   const getBaseUrl = () => {
-      if (process.env.VERCEL_ENV === 'production' && process.env.VERCEL_PROJECT_PRODUCTION_URL) {
-         return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      }
-      
-      if (process.env.NEXT_PUBLIC_SITE_URL) {
-         return process.env.NEXT_PUBLIC_SITE_URL
-      }
-      
-      return 'http://localhost:3000'
-   }
-
    const baseUrl = getBaseUrl()
 
    const supabase = await createClient()
