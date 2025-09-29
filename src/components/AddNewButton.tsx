@@ -14,7 +14,7 @@ export const AddNewButton = ({ buttonTitle='Add New', handleClick }: check) => {
                onClick={(e) => handleClick(e)}
                variant="contained"
                type="submit"
-               className="btn-modern w-full"
+               className="btn-modern w-full hover:shadow-glow"
                sx={{
                   fontSize: {
                      xs: '14px',
@@ -33,7 +33,7 @@ export const AddNewButton = ({ buttonTitle='Add New', handleClick }: check) => {
                   '&:hover': {
                      background: '#f5f5f5',
                      transform: 'translateY(-2px)',
-                     boxShadow: '0 8px 25px rgba(0, 0, 0, 0.15)',
+                     boxShadow: '0 0 5px rgba(66, 165, 245, 0.4), 0 0 40px rgba(25, 118, 210, 0.5)',
                   },
                   '&:active': {
                      transform: 'translateY(0)',

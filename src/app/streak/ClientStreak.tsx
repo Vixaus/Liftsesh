@@ -160,7 +160,7 @@ const Page = () => {
            <Box className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-4 md:mb-6'>
              {/* Current Streak */}
              <motion.div 
-               className='glass-blue p-4 md:p-8 rounded-2xl shadow-modern group relative overflow-hidden'
+               className='bg-[#0E1E37] p-4 md:p-8 rounded-2xl shadow-modern group relative overflow-hidden'
                transition={{ duration: 0.3, ease: "easeOut" }}
              >
                <Box className='flex items-center justify-between mb-3 md:mb-6'>
@@ -204,7 +204,7 @@ const Page = () => {
 
              {/* Longest Streak */}
              <motion.div 
-               className='glass-blue p-4 md:p-8 rounded-2xl shadow-modern group relative overflow-hidden'
+               className='bg-[#0E1E37] p-4 md:p-8 rounded-2xl shadow-modern group relative overflow-hidden'
                transition={{ duration: 0.3, ease: "easeOut" }}
              >
                <Box className='flex items-center justify-between mb-3 md:mb-6'>
@@ -248,7 +248,7 @@ const Page = () => {
 
              {/* Total Workouts */}
              <motion.div 
-               className='glass-blue p-4 md:p-8 rounded-2xl shadow-modern group relative overflow-hidden'
+               className='bg-[#0E1E37] p-4 md:p-8 rounded-2xl shadow-modern group relative overflow-hidden'
                transition={{ duration: 0.3, ease: "easeOut" }}
              >
                <Box className='flex items-center justify-between mb-3 md:mb-6'>
@@ -292,7 +292,7 @@ const Page = () => {
 
              {/* This Week */}
              <motion.div 
-               className='glass-blue p-4 md:p-8 rounded-2xl shadow-modern group relative overflow-hidden'
+               className='bg-[#0E1E37] p-4 md:p-8 rounded-2xl shadow-modern group relative overflow-hidden'
                transition={{ duration: 0.3, ease: "easeOut" }}
              >
                <Box className='flex items-center justify-between mb-3 md:mb-6'>
@@ -339,7 +339,7 @@ const Page = () => {
            <Box className='md:flex-row md:h-full flex gap-5 flex-col'>
             {/* Select Rest Date */}
             <Box>
-               <Box className='2xl:py-10 md:w-[300px] w-full h-full p-5 glass-blue rounded-2xl shadow-modern flex-1 flex flex-col'>
+               <Box className='2xl:py-10 md:w-[300px] w-full h-full p-5 bg-[#0E1E37] rounded-2xl shadow-modern flex-1 flex flex-col'>
                  <h5 className='md:mx-auto text-white text-2xl font-bold mb-6'>
                    Select Rest Day
                  </h5>
@@ -465,7 +465,7 @@ const Page = () => {
                </Box>
             </Box>
             {/* Calendar */}
-               <Box className='2xl:p-10 p-5 h-full glass-blue rounded-2xl shadow-modern flex-1'>
+               <Box className='2xl:p-10 p-5 h-full bg-[#0E1E37] rounded-2xl shadow-modern flex-1'>
                   <LocalizationProvider dateAdapter={AdapterDateFns}>
                      <DateCalendar
                      value={selectedDate}

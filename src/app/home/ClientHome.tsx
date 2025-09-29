@@ -179,7 +179,7 @@ const Page = ({ currentUserId, currentUserEmail }: any) => {
 
             <Box className='h-[calc(100vh-280px)] text-white grid grid-cols-2 grid-rows-10 px-3 gap-3
                             sm:px-4 sm:gap-4 md:h-[100vh-100px] md:px-7 md:gap-6 md:pb-5 pb-2'>
-              <Box className='md:mb-10 relative glass-blue col-span-2 row-span-6 rounded-2xl mb-8 flex flex-col shadow-modern'>
+              <Box className='md:mb-10 relative bg-[#0E1E37] col-span-2 row-span-6 rounded-2xl mb-8 flex flex-col shadow-modern'>
                 <h1 className={`${title} text-white font-bold`}>Routine Preview</h1>
 
                 <Box className='w-full h-full mx-auto overflow-y-auto scrollbar-hide p-4 mb-5'>

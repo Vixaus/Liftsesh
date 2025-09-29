@@ -292,7 +292,7 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
             <motion.div
                 layout
                 onClick={(e) => {e.stopPropagation()}}
-                className="md:h-[90%] relative bg-gray-800 rounded-xl w-[90%] h-[85%] flex flex-col shadow-md shadow-gray-700"
+                className="md:h-[90%] relative bg-[#0E1E37] rounded-xl w-[90%] h-[85%] flex flex-col shadow-md shadow-gray-700"
                 key='manage'
                 initial={{ y: 40, opacity: 0, scale: 0.95}}
                 animate={{ y: 0, opacity: 1, scale: 1}}
@@ -305,13 +305,14 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
                     </button>
                     <h2 className='text-[2rem] mb-2 font-bold mt-2'>{exerciseName}</h2>
                 </Box>
-                <Box className='md:justify-center flex gap-5 px-5'>
-                    
-                    <Box className='md:w-[50%] w-[60%] absolute bottom-[1rem] md:bottom-[2rem] left-1/2 -translate-x-1/2 py-5'>
+
+                  <Box className='md:justify-center flex gap-5 px-5'>
+                    <Box className='md:py-5 py-2 md:w-[50%] w-[60%] absolute bottom-[1rem] md:bottom-[0.5rem] left-1/2 -translate-x-1/2'>
                         <AddNewButton handleClick={handleOpenNewRecord} buttonTitle='New Record'/>
                     </Box>
-                </Box>               
-                <Box className='bg-transparent rounded-xl w-full h-full flex flex-col overflow-y-auto custom-scrollbar pb-28 px-4'>
+                </Box>   
+                            
+                <Box className='md:pb-28 bg-transparent rounded-xl w-full h-full flex flex-col overflow-y-auto custom-scrollbar pb-24 px-4'>
                     <Box className='flex flex-col h-full w-full overflow-auto custom-scrollbar gap-3'>
                         {isLoading?(
                            <Box className='flex h-full justify-center place-items-center'>

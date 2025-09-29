@@ -25,6 +25,7 @@ import { useAuthListener } from '../hooks/useAuthListener';
 import { useFetchUserProfile } from '../hooks/useFetchData';
 // Server Action
 import { upload, upsert } from '@/src/app/action/supabaseAction';
+import { format } from 'date-fns';
 
 // const muiSelectSetting = {
 //   color: 'white',
@@ -63,7 +64,6 @@ interface userData {
    username: string
    oldUsername: string
    imageUrl: string
-   formattedDate: string
 }
 
 const Page = ({currentUserId, currentUserEmail, createdAt}: any) => {
@@ -266,7 +266,7 @@ useEffect(()=>{
                      transition={{ duration: 0.15 }}
                   >
 
-                  <ProfileDetail editUsername={editUsername} oldUsername={oldUsername} userEmail={userData?.currentUserEmail} joinDate={userData?.formattedDate}
+                  <ProfileDetail editUsername={editUsername} oldUsername={oldUsername} userEmail={userData?.currentUserEmail} joinDate={format(createdAt, 'd MMMM yyyy')}
                   setNewUsername={setNewUsername} handleEditUser={handleEditUser} setEditUsername={setEditUsername}
                   />
                      

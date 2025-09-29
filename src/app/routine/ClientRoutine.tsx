@@ -119,35 +119,37 @@ const Page = ({ user_id, email }: any ) => {
 
             <h1 className='md:text-[2rem] text-[1.6rem] font-bold mb-2 text-white'>Routine</h1>
 
-            <Box className='relative h-full min-h-0 rounded-2xl bg-gray-800 shadow-modern'>
-               <Box className='md:p-4 h-full flex flex-col gap-3 overflow-y-auto custom-scrollbar pb-36 p-3'>
-                  {isLoading?(
-                  <Box className='flex h-full justify-center place-items-center'>
-                     <CircularProgress sx={{fontSize:'60'}}/>
-                  </Box>
-                  ):(
-                     <AnimatePresence>
-                        {routineList?.map((list) => (
-                           <motion.div
-                              layout
-                              key={list.id}
-                              initial={{ opacity: 0, y: -10 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              exit={{ opacity: 0, y: 10 }}
-                              transition={{ duration: 0.25 }}
-                           >
-                              <WorkoutList key={list.id} remove_key={list.id} handleRemove={handleRemoveRoutine} title={list.routine_name} page={1} setAlertTable={setAlertTable}
-                              setStartInterval={setStartInterval}
-                              />
-                           </motion.div>
-                        ))}
-                     </AnimatePresence>
-                  )}
-                  <Box ref={bottomRef} className='flex justify-center'>
-                     {isFetchingNextPage && <CircularProgress size={50} />}
+            <Box className='relative h-full min-h-0 rounded-2xl bg-[#0E1E37] shadow-modern'>
+               <Box className='md:p-4 p-2 h-full flex flex-col'>
+                  <Box className='md:mb-24 md:px-4 px-2 mb-16 flex flex-col flex-1 w-full overflow-y-auto overflow-x-hidden custom-scrollbar gap-3 '>
+                     {isLoading?(
+                     <Box className='flex h-full justify-center place-items-center'>
+                        <CircularProgress sx={{fontSize:'60'}}/>
+                     </Box>
+                     ):(
+                        <AnimatePresence>
+                           {routineList?.map((list) => (
+                              <motion.div
+                                 layout
+                                 key={list.id}
+                                 initial={{ opacity: 0, y: -10 }}
+                                 animate={{ opacity: 1, y: 0 }}
+                                 exit={{ opacity: 0, y: 10 }}
+                                 transition={{ duration: 0.25 }}
+                              >
+                                 <WorkoutList key={list.id} remove_key={list.id} handleRemove={handleRemoveRoutine} title={list.routine_name} page={1} setAlertTable={setAlertTable}
+                                 setStartInterval={setStartInterval}
+                                 />
+                              </motion.div>
+                           ))}
+                        </AnimatePresence>
+                     )}
+                     <Box ref={bottomRef} className='flex justify-center'>
+                        {isFetchingNextPage && <CircularProgress size={50} />}
+                     </Box>
                   </Box>
                </Box>
-               <Box className='absolute bottom-[1rem] md:bottom-[2rem] left-1/2 -translate-x-1/2 w-[80%] py-5'>
+               <Box className='md:w-[50%] md:py-5 py-2 absolute bottom-[0.5rem] left-1/2 -translate-x-1/2 w-[60%]'>
                   <AddNewButton handleClick={handleOpenNewRoutine} buttonTitle='New Routine'/>
                </Box>
             </Box>

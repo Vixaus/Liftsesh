@@ -110,7 +110,7 @@ export default function Exercise({routine_id, routineName, vis, onClose}: check)
             <motion.div
                layout
                onClick={(e) => {e.stopPropagation()}}
-               className="md:h-[90%] relative bg-gray-800 rounded-xl w-[90%] h-[85%] flex flex-col shadow-md shadow-gray-700"
+               className="md:h-[90%] relative bg-[#0E1E37] rounded-xl w-[90%] h-[85%] flex flex-col shadow-md shadow-gray-700"
                key='exercise'
                initial={{ y: 40, opacity: 0, scale: 0.95}}
                animate={{ y: 0, opacity: 1, scale: 1}}
@@ -123,34 +123,40 @@ export default function Exercise({routine_id, routineName, vis, onClose}: check)
                   </button>
                   <h2 className='text-[2rem] mb-2 font-bold mt-2'>{routineName}</h2>
                </Box>
-               <Box className='bg-transparent rounded-xl w-full h-full flex flex-col overflow-y-auto custom-scrollbar pb-28 px-4'>
-                  {isLoading?(
-                     <Box className='flex h-full justify-center place-items-center'>
-                        <CircularProgress sx={{fontSize:'60'}}/>
-                     </Box>
-                  ):(
-                     <AnimatePresence>
-                        {exerciseList?.map((list) => (
-                           <motion.div
-                              layout
-                              key={list.id}
-                              initial={{ opacity: 0, y: -10 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              exit={{ opacity: 0, y: 10 }}
-                              transition={{ duration: 0.25 }}
-                           >
-                              <WorkoutList handleRemove={handleRemove} exercise_id={list.id} remove_key={list.id} key={list.id} title={list.exercise_name} page={2}
-                              setAlertTable={setAlertTable} setStartInterval={setStartInterval}/>
-                           </motion.div>
-                           ))}
-                     </AnimatePresence>
-                  )}
-                  <Box ref={bottomRef} className='flex justify-center'>
-                     {isFetchingNextPage && <CircularProgress size={50} />}
+
+               <Box className='md:justify-center flex gap-5 px-5'>
+                  <Box className='md:py-5 py-2 md:w-[50%] w-[60%] absolute bottom-[1rem] md:bottom-[0.5rem] left-1/2 -translate-x-1/2'>
+                     <AddNewButton handleClick={handleOpenNewExercise} buttonTitle='New Exercise'/>
                   </Box>
                </Box>
-                <Box className='absolute bottom-[1rem] md:bottom-[2rem] left-1/2 -translate-x-1/2 w-[80%] py-5'>
-                  <AddNewButton handleClick={handleOpenNewExercise} buttonTitle='New Exercise'/>
+
+               <Box className='md:pb-28 bg-transparent rounded-xl w-full h-full flex flex-col overflow-y-auto custom-scrollbar pb-24 px-4'>
+                  <Box className='md:px-4 px-2 flex flex-col h-full w-full overflow-y-auto overflow-x-hidden custom-scrollbar gap-3'>
+                     {isLoading?(
+                        <Box className='flex h-full justify-center place-items-center'>
+                           <CircularProgress sx={{fontSize:'60'}}/>
+                        </Box>
+                     ):(
+                        <AnimatePresence>
+                           {exerciseList?.map((list) => (
+                              <motion.div
+                                 layout
+                                 key={list.id}
+                                 initial={{ opacity: 0, y: -10 }}
+                                 animate={{ opacity: 1, y: 0 }}
+                                 exit={{ opacity: 0, y: 10 }}
+                                 transition={{ duration: 0.25 }}
+                              >
+                                 <WorkoutList handleRemove={handleRemove} exercise_id={list.id} remove_key={list.id} key={list.id} title={list.exercise_name} page={2}
+                                 setAlertTable={setAlertTable} setStartInterval={setStartInterval}/>
+                              </motion.div>
+                              ))}
+                        </AnimatePresence>
+                     )}
+                     <Box ref={bottomRef} className='flex justify-center'>
+                        {isFetchingNextPage && <CircularProgress size={50} />}
+                     </Box>
+                  </Box>
                </Box>
             </motion.div>
          </Box>

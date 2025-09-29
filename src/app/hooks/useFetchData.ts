@@ -7,7 +7,7 @@ import { useInfiniteQuery, useQueryClient, useQuery } from "@tanstack/react-quer
 // Supabase
 import { supabase } from '@/src/supabase/client'
 // Date-fns
-import { startOfDay, format} from 'date-fns'
+import { startOfDay} from 'date-fns'
 
 interface check {
    table: string
@@ -124,7 +124,7 @@ export function useFetchStreak<T extends object | undefined>(){
 }
 
 
-export function useFetchUserProfile<T extends object | undefined>({currentUserId, currentUserEmail, createdAt}: {currentUserId: string, currentUserEmail: string, createdAt?: string}){
+export function useFetchUserProfile<T extends object | undefined>({currentUserId, currentUserEmail}: {currentUserId: string, currentUserEmail: string, createdAt?: string}){
 
    const fetchUserData = async () => {
          
@@ -151,11 +151,8 @@ export function useFetchUserProfile<T extends object | undefined>({currentUserId
       const fileExists = await listData?.some(file => file.name === currentUserId)
       
       const imageUrl = await fileExists ? `${publicUrlData.publicUrl}?t=${Date.now()}` : 'https://static.vecteezy.com/system/resources/thumbnails/035/857/753/small_2x/people-face-avatar-icon-cartoon-character-png.png'
-      
-      // Fetch join date
-      const formattedDate = await format(new Date(createdAt || new Date()), 'd MMMM yyyy')
 
-      return { currentUserId, currentUserEmail, username, oldUsername, imageUrl, formattedDate }
+      return { currentUserId, currentUserEmail, username, oldUsername, imageUrl }
    }
    
 
