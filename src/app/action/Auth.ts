@@ -3,20 +3,10 @@
 import { createClient } from "@/src/supabase/server"
 // Next
 import { redirect } from 'next/navigation'
+// utils
+import { getBaseUrl } from '@/src/utils/getBaseUrl'
 
 export const googleLogin = async () => {
-
-    const getBaseUrl = () => {
-      if (process.env.VERCEL_ENV === 'production' && process.env.VERCEL_PROJECT_PRODUCTION_URL) {
-         return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      }
-      
-      if (process.env.NEXT_PUBLIC_SITE_URL) {
-         return process.env.NEXT_PUBLIC_SITE_URL
-      }
-      
-      return 'http://localhost:3000'
-   }
 
     const baseUrl = getBaseUrl()
 

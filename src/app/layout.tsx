@@ -3,8 +3,13 @@ import './globals.css'
 import { Roboto } from 'next/font/google'
 // Next
 import type { Viewport } from 'next'
+// Vercel
+import { Analytics } from "@vercel/analytics/next"
+import { SpeedInsights } from "@vercel/speed-insights/next"
 // React Query
 import Providers from './providers'
+// utils
+import { getBaseUrl } from '@/src/utils/getBaseUrl'
 
 // Import and configure the font
 const roboto = Roboto({
@@ -19,11 +24,11 @@ export const metadata = {
    openGraph: {
       title: 'Liftsesh – Free Workout Tracker',
       description: 'Liftsesh is a free online workout tracker and fitness app to log workouts, track progress, and reach your fitness goals. Analyze stats and see results — all for free.',
-      url: 'https://liftsesh.com',
+      url: `${getBaseUrl()}`,
       siteName: 'Liftsesh',
       images: [
          {
-            url: 'https://liftsesh.com/images/logo.png',
+            url: `${getBaseUrl()}/images/logo.png`,
             width: 1200,
             height: 630,
             alt: 'Liftsesh Logo',
@@ -41,6 +46,8 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
          <Providers>
             {children}
          </Providers>
+         <Analytics />
+         <SpeedInsights />
       </body>
     </html>
   )
