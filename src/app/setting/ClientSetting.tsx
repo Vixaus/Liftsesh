@@ -26,6 +26,7 @@ import { useFetchUserProfile } from '../hooks/useFetchData';
 // Server Action
 import { upload, upsert } from '@/src/app/action/supabaseAction';
 import { format } from 'date-fns';
+import { useQueryClient } from '@tanstack/react-query';
 
 // const muiSelectSetting = {
 //   color: 'white',
@@ -74,6 +75,7 @@ const Page = ({currentUserId, currentUserEmail, createdAt}: any) => {
    const [moreDetail, setMoreDetail] = useState<boolean>(false)
    const [startInterval, setStartInterval] = useState<boolean>(false)
    const [alertTable, setAlertTable] = useState<checkAlert[]>([])
+   const queryClient = useQueryClient()
 
 
    const { data: userData, isLoading } = useFetchUserProfile<userData>({currentUserId, currentUserEmail, createdAt})
@@ -110,7 +112,6 @@ const Page = ({currentUserId, currentUserEmail, createdAt}: any) => {
 }
 
 const ValidateUsername = (newUsername: string) => {
-   console.log(newUsername.length, !newUsername.includes(' '))
    if (oldUsername == newUsername) {
       setAlertTable((e) => [...e, {id: Date.now(), message: 'You cannot update the same username', alertType: 'error'}])
       setStartInterval(true)
@@ -139,6 +140,8 @@ const handleEditUser = async () => {
    else{
       setAlertTable((e) => [...e, {id: Date.now(), message: 'Successfully upadated a new username', alertType: 'success'}])
    }
+
+   queryClient.invalidateQueries({ queryKey: ['user_profile'] })
 
    setStartInterval(true)
    setOldUsername(newUsername)
