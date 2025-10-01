@@ -10,6 +10,7 @@ import TextField from '@mui/material/TextField';
 import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
 // Component
 import { AddNewButton } from '../AddNewButton';
+import InputComponent from '../InputComponent';
 
 interface check{
    onClose: () => void
@@ -33,7 +34,8 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
    const [resetPassEmail, setResetPassEmail] = useState<string>("")
    const [visible, setVisible] = useState<boolean>(vis)
    const [selectedExercise, setSelectedExercise] = useState<string>("")
-   const [selectList, setSelectList] = useState<fetchAPI[]>([])
+   const [selectList, setSelectList] = useState<fetchAPI[]>([{name: '🔴 Create My Own Exercise 🔴', id: 'createNewExercise'}])
+   const [createOwnExercise, setCreateOwnExercise] = useState<boolean>(false)
    const [displayedCount, setDisplayedCount] = useState<number>(10)
    const [searchQuery, setSearchQuery] = useState("")
    const [enterRep, setEnterRep] = useState<number>(0)
@@ -100,7 +102,7 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
             if (!Array.isArray(data)) {
                return
             }
-            setSelectList(data)
+            setSelectList((e) => [...e, ...data])
          }
 
          catch(error) {
@@ -130,6 +132,14 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
       }
    }, [displayedCount, scrollPosition])
 
+   const handleExerciseOnChange = (e: any, value: any) => {
+      setSelectedExercise(value?.name || "")
+      if(value?.id === 'createNewExercise'){
+         setCreateOwnExercise(true)
+      }
+      return
+   }
+
    return(
       <AnimatePresence onExitComplete={onClose}>
          {visible && (
@@ -155,178 +165,147 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
                      </Box>
                      <Box component='form' onSubmit={(e) => {handleSubmit(e)}} className='md:gap-6 mt-6 gap-3 px-3 flex flex-col'>
                         {title === "Add New Exercise" || title === "Edit Exercise Name" ? (
-                           <>
-                              <Box component='label' htmlFor='exerciseName' className='md:text-[1.5rem] md:mb-2 ml-1 text-lg font-semibold text-white/90'>{section}</Box>
-                              <Autocomplete
-                                 options={displayedList}
-                                 getOptionLabel={(option) =>  option.name}
-                                 onChange={(e, value) => setSelectedExercise(value?.name || "")}
-                                 noOptionsText="No Exercise"
-                                 renderOption={(props, option, { index }) => (
-                                 <li {...props} key={`${option.id}-${index}`}>
-                                      <span style={{ color: 'white' }}>{option.name}</span>
-                                 </li>
-                                 )}
-                                 renderInput={(params) => (
-                                 <TextField 
-                                    {...params}
-                                    variant="outlined"
-                                    placeholder='Select An Exercise'
-                                    onChange={(e) => setSearchQuery(e.target.value)}
-                                    sx={{
-                                       '& .MuiOutlinedInput-root': {
-                                          backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                                          borderRadius: '16px',
-                                          border: '1px solid rgba(255, 255, 255, 0.1)',
-                                          backdropFilter: 'blur(10px)',
-                                          color: 'white',
-                                          fontSize: { xs: '1rem', md: '1.1rem' },
-                                          fontWeight: '600',
-                                          padding: { md: '10px' },
-                                          transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                                          '&:hover': {
-                                             backgroundColor: 'rgba(255, 255, 255, 0.08)',
-                                             borderColor: 'rgba(66, 165, 245, 0.3)',
-                                             transform: 'translateY(-2px)',
-                                             boxShadow: '0 8px 25px rgba(66, 165, 245, 0.2)',
-                                          },
-                                          '&.Mui-focused': {
-                                             backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                                             borderColor: '#42a5f5',
-                                             boxShadow: '0 8px 25px rgba(66, 165, 245, 0.4)',
-                                             transform: 'translateY(-2px)',
-                                          },
-                                          '& fieldset': {
-                                             border: 'none',
-                                          },
-                                          '& input': {
-                                             color: 'white',
-                                             padding: { xs: '12px', md: '20px' },
-                                             '&::placeholder': {
-                                                color: 'rgba(255, 255, 255, 0.7)',
-                                                opacity: 1,
-                                             }
-                                          }
-                                       },
-                                       '& .MuiAutocomplete-endAdornment svg': {
-                                          color: 'rgba(255, 255, 255, 0.7)',
-                                          fontSize: { xs: '1.5rem', md: '1.8rem' },
-                                          right: '12px',
-                                          transition: 'all 0.3s ease',
-                                       },
-                                       '&:hover .MuiAutocomplete-endAdornment svg': {
-                                          color: '#42a5f5',
-                                          transform: 'scale(1.1)',
-                                       },
-                                       '& .MuiAutocomplete-noOptions': {
-                                          color: '#42a5f5 !important',
-                                          fontSize: { xs: '1rem', md: '1.1rem' },
-                                          fontWeight: '500',
-                                          padding: { xs: '8px 16px', md: '12px 20px' },
-                                          textAlign: 'center'
-                                       }
-                                    }}
-                                 />
-                              )}
-                              slotProps={{
-                                 paper: {
-                                    component: ({ children, ...other }) => (
-                                       <div
-                                          {...other}
-                                          style={{
-                                             backgroundColor: 'rgba(30, 30, 30, 0.95)',
-                                             backdropFilter: 'blur(20px)',
+                           createOwnExercise ? (
+                             <>
+                                 <InputComponent id='exerciseName' section='Create My Own Exercise' placeholder='Enter An Exercise Name' onChangeValue={setSelectedExercise} 
+                                 closeIcon={() => setCreateOwnExercise(false)} />
+                             </>
+                           ) : (
+                              <>
+                                 <Box component='label' htmlFor='exerciseName' className='md:text-[1.5rem] md:mb-2 ml-1 text-lg font-semibold text-white/90'>{section}</Box>
+                                 <Autocomplete
+                                    options={displayedList}
+                                    getOptionLabel={(option) =>  option.name}
+                                    onChange={(e, value) => handleExerciseOnChange(e, value)}
+                                    noOptionsText="No Exercise"
+                                    renderOption={(props, option, { index }) => (
+                                    <li {...props} key={`${option.id}-${index}`}>
+                                       <span style={{ color: 'white' }}>{option.name}</span>
+                                    </li>
+                                    )}
+                                    renderInput={(params) => (
+                                    <TextField 
+                                       {...params}
+                                       variant="outlined"
+                                       placeholder='Select An Exercise'
+                                       onChange={(e) => setSearchQuery(e.target.value)}
+                                       sx={{
+                                          '& .MuiOutlinedInput-root': {
+                                             backgroundColor: 'rgba(255, 255, 255, 0.05)',
                                              borderRadius: '16px',
                                              border: '1px solid rgba(255, 255, 255, 0.1)',
-                                             boxShadow: '0 20px 40px rgba(0, 0, 0, 0.3)',
-                                             marginTop: '8px',
-                                          }}
-                                       >
-                                          {children}
-                                       </div>
-                                    )
-                                 },
-                                 listbox: {
-                                    onScroll: handleScroll,
-                                    style: { maxHeight: 210, overflow: 'auto' },
-                                    className: 'custom-scrollbar',
-                                    sx: {
-                                       '& .MuiAutocomplete-option': {
-                                          color: 'white',
-                                          fontSize: { xs: '1rem', md: '1.1rem' },
-                                          fontWeight: '500',
-                                          padding: { xs: '8px 16px', md: '12px 20px' },
-                                          borderRadius: '12px',
-                                          margin: '4px 8px',
-                                          transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                                          '&:hover': {
-                                             backgroundColor: 'rgba(66, 165, 245, 0.15)',
-                                             boxShadow: '0 4px 12px rgba(66, 165, 245, 0.2)',
-                                          },
-                                          '&.Mui-focused': {
-                                             backgroundColor: 'rgba(66, 165, 245, 0.2)',
-                                             color: '#42a5f5',
+                                             backdropFilter: 'blur(10px)',
+                                             color: 'white',
+                                             fontSize: { xs: '1rem', md: '1.1rem' },
                                              fontWeight: '600',
+                                             padding: { md: '10px' },
+                                             transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                                             '&:hover': {
+                                                backgroundColor: 'rgba(255, 255, 255, 0.08)',
+                                                borderColor: 'rgba(66, 165, 245, 0.3)',
+                                                transform: 'translateY(-2px)',
+                                                boxShadow: '0 8px 25px rgba(66, 165, 245, 0.2)',
+                                             },
+                                             '&.Mui-focused': {
+                                                backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                                                borderColor: '#42a5f5',
+                                                boxShadow: '0 8px 25px rgba(66, 165, 245, 0.4)',
+                                                transform: 'translateY(-2px)',
+                                             },
+                                             '& fieldset': {
+                                                border: 'none',
+                                             },
+                                             '& input': {
+                                                color: 'white',
+                                                padding: { xs: '12px', md: '20px' },
+                                                '&::placeholder': {
+                                                   color: 'rgba(255, 255, 255, 0.7)',
+                                                   opacity: 1,
+                                                }
+                                             }
+                                          },
+                                          '& .MuiAutocomplete-endAdornment svg': {
+                                             color: 'rgba(255, 255, 255, 0.7)',
+                                             fontSize: { xs: '1.5rem', md: '1.8rem' },
+                                             right: '12px',
+                                             transition: 'all 0.3s ease',
+                                          },
+                                          '&:hover .MuiAutocomplete-endAdornment svg': {
+                                             color: '#42a5f5',
+                                             transform: 'scale(1.1)',
                                           },
                                           '& .MuiAutocomplete-noOptions': {
-                                             color: '#42a5f5',
-                                             fontWeight: 600,
-                                             textAlign: 'center',
-                                             padding: '12px',
-                                          },
-                                       },
-                                    }
-                                 }
-                              }}
-                              />
-                           </>
-                        ): title == 'Add New Routine' || title === "Edit Routine Name" ? (
-                           <>
-                              <Box component='label' htmlFor='exerciseName' className='md:text-[1.5rem] md:mb-2 ml-1 text-xl font-semibold text-white/90'>{section}</Box>
-                              <TextField
-                                 id='exerciseName'
-                                 placeholder={placeholder}
-                                 onChange={(e) => setRoutineName(e.target.value)}
-                                 slotProps={{
-                                 htmlInput:{
-                                    type:'text'}
-                                 }}
-                                 sx={{
-                                    '& input': {
-                                          padding: {
-                                             xs: "12px",
-                                             md: "16px"
+                                             color: '#42a5f5 !important',
+                                             fontSize: { xs: '1rem', md: '1.1rem' },
+                                             fontWeight: '500',
+                                             padding: { xs: '8px 16px', md: '12px 20px' },
+                                             textAlign: 'center'
                                           }
+                                       }}
+                                    />
+                                 )}
+                                 slotProps={{
+                                    paper: {
+                                       component: ({ children, ...other }) => (
+                                          <div
+                                             {...other}
+                                             style={{
+                                                backgroundColor: 'rgba(30, 30, 30, 0.95)',
+                                                backdropFilter: 'blur(20px)',
+                                                borderRadius: '16px',
+                                                border: '1px solid rgba(255, 255, 255, 0.1)',
+                                                boxShadow: '0 20px 40px rgba(0, 0, 0, 0.3)',
+                                                marginTop: '8px',
+                                             }}
+                                          >
+                                             {children}
+                                          </div>
+                                       )
                                     },
-                                    ...muiTextArea
+                                    listbox: {
+                                       onScroll: handleScroll,
+                                       style: { maxHeight: 210, overflow: 'auto' },
+                                       className: 'custom-scrollbar',
+                                       sx: {
+                                          '& .MuiAutocomplete-option': {
+                                             color: 'white',
+                                             fontSize: { xs: '1rem', md: '1.1rem' },
+                                             fontWeight: '500',
+                                             padding: { xs: '8px 16px', md: '12px 20px' },
+                                             borderRadius: '12px',
+                                             margin: '4px 8px',
+                                             transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                                             '&:hover': {
+                                                backgroundColor: 'rgba(66, 165, 245, 0.15)',
+                                                boxShadow: '0 4px 12px rgba(66, 165, 245, 0.2)',
+                                             },
+                                             '&.Mui-focused': {
+                                                backgroundColor: 'rgba(66, 165, 245, 0.2)',
+                                                color: '#42a5f5',
+                                                fontWeight: '600',
+                                             },
+                                             '& .MuiAutocomplete-noOptions': {
+                                                color: '#42a5f5',
+                                                fontWeight: 600,
+                                                textAlign: 'center',
+                                                padding: '12px',
+                                             },
+                                          },
+                                       }
+                                    }
                                  }}
-                              />
+                                 />
+                              </>
+                           )
+                        ) : title == 'Add New Routine' || title === "Edit Routine Name" ? (
+                           <>
+                             <InputComponent id='routineName' section="Create My Own Routine" placeholder={placeholder ?? ""} onChangeValue={setRoutineName} />
                            </>
                         ): title == 'Reset Password' ? (
                            <>
-                              <Box component='label' htmlFor='exerciseName' className='md:text-[1.5rem] md:mb-2 ml-1 text-xl font-semibold text-white/90'>{section}</Box>
-                              <TextField
-                                 error={validatedEmail? false : true}
-                                 helperText={validatedEmail? null : "Please enter a valid email address"}
-                                 id='exerciseName'
-                                 placeholder={placeholder}
-                                 onChange={(e) => emailValidation(e)}
-                                 slotProps={{
-                                 htmlInput:{
-                                    type:'text'}
-                                 }}
-                                 sx={{
-                                    '& input': {
-                                          padding: {
-                                             xs: "12px",
-                                             md: "16px"
-                                          }
-                                    },
-                                    ...muiTextArea
-                                 }}
-                              />
+                              <InputComponent id='resetPassword' section="Reset Password" placeholder={placeholder ?? ""} onChangeValue={(value) => emailValidation({target: {value}} as React.ChangeEvent<HTMLInputElement>)} validatedEmail={validatedEmail} />
                            </>
-                        ):(
+                        ) : (
                            <>
                               <Box className='flex gap-2'>
                                  <Box className='flex flex-col gap-1'>
@@ -379,8 +358,8 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
                                        }}
                                     />
                                  </Box>
-                           </Box>
-                           <Box className='flex flex-col mt-1'>
+                              </Box>
+                              <Box className='flex flex-col mt-1'>
                                  <Box component='label' htmlFor='weight' className='md:text-xl ml-1 text-md mb-1 font-semibold text-white/90'>Note</Box>
                                  <TextField
                                     id='note'
@@ -400,7 +379,7 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
                                        ...muiTextArea
                                     }}
                                  />
-                           </Box>
+                              </Box>
                            </>
                         )}
                         <Box className={` ${title == 'Set New Record' ? 'my-8 md:my-10' : 'my-20 md:my-24'}`}>

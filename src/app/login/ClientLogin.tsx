@@ -232,18 +232,20 @@ const Page = ( { user }: any) => {
                         onChange={(e) => handlePasswordOnChange(e)}
                         value={password}
                         sx={{...muiTextArea}}
-                        InputProps={{
-                           endAdornment: (
-                              <InputAdornment position="end">
-                                 <Box onClick={() => setShowPassword(!showPassword)} className='cursor-pointer'>
-                                    {showPassword? 
-                                       <VisibilityIcon sx={{color: 'white'}}/> 
-                                       : 
-                                       <VisibilityOffIcon sx={{color: 'white'}}/>
-                                    }
-                                 </Box>
-                              </InputAdornment>
-                           ),
+                        slotProps={{
+                           input: {
+                              endAdornment: (
+                                 <InputAdornment position="end">
+                                    <Box onClick={() => setShowPassword(!showPassword)} className='cursor-pointer'>
+                                       {showPassword? 
+                                          <VisibilityIcon sx={{color: 'white'}}/> 
+                                          : 
+                                          <VisibilityOffIcon sx={{color: 'white'}}/>
+                                       }
+                                    </Box>
+                                 </InputAdornment>
+                              ),
+                           }
                         }}
                      />
                   </Box>

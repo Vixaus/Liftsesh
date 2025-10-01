@@ -3,12 +3,9 @@
 import React from 'react'
 import { useState } from 'react'
 // Next
-import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import Logo from '@/public/images/logo.svg';
-// Supabase
-import { supabase } from '@/src/supabase/client';
 // Framer Motion
 import { AnimatePresence, motion } from 'framer-motion'
 // Mui
@@ -16,7 +13,6 @@ import { Box } from '@mui/material'
 import MenuIcon from '@mui/icons-material/Menu';
 import FitnessCenterIcon from '@mui/icons-material/FitnessCenter';
 import WhatshotIcon from '@mui/icons-material/Whatshot';
-import ExitToAppIcon from '@mui/icons-material/ExitToApp';
 import SettingsIcon from '@mui/icons-material/Settings';
 import HomeIcon from '@mui/icons-material/Home';
 // Component
@@ -24,7 +20,6 @@ import NavBarIcon from './NavBarIcon';
 
 const NavBar = () => {
 
-    const router = useRouter()
 
     const [menu, setMenu] = useState<boolean>(false)
 
@@ -32,11 +27,6 @@ const NavBar = () => {
       setMenu(!menu)
     }
 
-    const signOut = async (e: any) => {
-      e.preventDefault()
-        await supabase.auth.signOut()
-        router.push('/login')       
-    }
 
   return (
     <>
@@ -63,11 +53,6 @@ const NavBar = () => {
                <Link href='/setting'>
                   <NavBarIcon Icon={SettingsIcon} TextIcon='Setting'/>
                </Link>
-            </li>
-            <li>
-               <button onClick={(e) => {signOut(e)}}>
-                  <NavBarIcon Icon={ExitToAppIcon} TextIcon='Logout'/>
-               </button>
             </li>
           </Box>
         </Box>
@@ -105,9 +90,6 @@ const NavBar = () => {
               </li>
               <li className='p-3 border-b-[1px] border-white/20'>
                 <Link href='/setting' className='text-left hover-white-text'>Setting</Link>
-              </li>
-              <li className='p-3 border-b-[1px] border-white/20'>
-                <button onClick={(e) => signOut(e)} className='text-left hover-white-text'>Sign Out</button>
               </li>
             </Box>
 

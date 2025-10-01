@@ -11,12 +11,17 @@ import { AnimatePresence, motion } from 'framer-motion'
 // Mui
 import { Box, Skeleton } from '@mui/material'
 import EditIcon from '@mui/icons-material/Edit';
+import TipsAndUpdatesIcon from '@mui/icons-material/TipsAndUpdates';
+import FormatListNumberedIcon from '@mui/icons-material/FormatListNumbered';
+import RestartAltIcon from '@mui/icons-material/RestartAlt';
+import LogoutIcon from '@mui/icons-material/Logout';
 // import MonitorWeightIcon from '@mui/icons-material/MonitorWeight';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
-// import { Select } from '@mui/material';
-// import { MenuItem } from '@mui/material';
+import SettingsSuggestIcon from '@mui/icons-material/SettingsSuggest';
+import { Select } from '@mui/material';
+import { MenuItem } from '@mui/material';
 // // Component
-// import Setting from '../../components/Setting'
+import ConfirmPopup from '../../components/Popup/ConfirmPopup'
 import NavBar from '../../components/NavBar';
 import ProfileDetail from '../../components/ProfileDetail';
 import AlertPopup from '@/src/components/Popup/AlertPopup';
@@ -27,29 +32,6 @@ import { useFetchUserProfile } from '../hooks/useFetchData';
 import { upload, upsert } from '@/src/app/action/supabaseAction';
 import { format } from 'date-fns';
 import { useQueryClient } from '@tanstack/react-query';
-
-// const muiSelectSetting = {
-//   color: 'white',
-//   width: 150,
-//   '& .MuiSelect-select': {
-//     padding: {
-//         xs: "8px",
-//         md: "10px"
-//     }
-//   },
-//   '& .MuiOutlinedInput-notchedOutline': {
-//     borderColor: 'white',
-//   },
-//   '&:hover .MuiOutlinedInput-notchedOutline': {
-//     borderColor: 'white', 
-//   },
-//   '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-//     borderColor: 'white', 
-//   },
-//   '& .MuiSvgIcon-root': {
-//     color: 'white',
-//   },
-// }
 
 type alert = 'success' | 'info' | 'warning' | 'error'
 
@@ -75,8 +57,11 @@ const Page = ({currentUserId, currentUserEmail, createdAt}: any) => {
    const [moreDetail, setMoreDetail] = useState<boolean>(false)
    const [startInterval, setStartInterval] = useState<boolean>(false)
    const [alertTable, setAlertTable] = useState<checkAlert[]>([])
+   const [visibleConfirm, setVisibleConfirm] = useState<boolean>(false)
+   const [confirmTitle, setConfirmTitle] = useState<string>('')
+   const [confirmMessage, setConfirmMessage] = useState<string>('')
+   const [confirmButtonTitle, setConfirmButtonTitle] = useState<string>('')
    const queryClient = useQueryClient()
-
 
    const { data: userData, isLoading } = useFetchUserProfile<userData>({currentUserId, currentUserEmail, createdAt})
 
@@ -148,6 +133,28 @@ const handleEditUser = async () => {
    setEditUsername(false)
 }
 
+const handleLogout = async () => {
+   setConfirmTitle('Logout')
+   setConfirmMessage('Are you sure you want to logout?')
+   setConfirmButtonTitle('Logout')
+   setAlertTable([])
+   setVisibleConfirm(true) 
+}
+
+const handleRemoveAllRoutine = async () => {
+   setConfirmTitle('Delete All Routines')
+   setConfirmMessage('Are you sure you want to delete all your workout routines? This action cannot be undone and will permanently remove all your routine data.')
+   setConfirmButtonTitle('Delete All')
+   setVisibleConfirm(true) 
+}
+
+const handleResetStreak = async () => {
+   setConfirmTitle('Reset Streak')
+   setConfirmMessage('Are you sure you want to reset your streak? This action cannot be undone and will permanently reset your streak.')
+   setConfirmButtonTitle('Reset Streak')
+   setVisibleConfirm(true) 
+}
+
 useEffect(()=>{
    const channel = supabase.channel(`user-profile-channel`)
    channel
@@ -217,42 +224,45 @@ useEffect(()=>{
             exit={{ x: 0, opacity: 0, transition: { duration: 0.5 } }}
          >
             <h1 className='md:text-[2rem] text-[1.6rem] font-bold mb-2 text-white'>Setting</h1>
-            <Box className='flex flex-col h-full w-full glass-blue rounded-2xl p-3 overflow-auto custom-scrollbar shadow-modern'>
-               <Box className={`md:h-[200px] md:justify-start flex place-items-center justify-center glass h-[150px] w-full ${moreDetail? "rounded-t-xl" : "rounded-xl"}`}>
+            <Box className='flex flex-col h-full w-full glass-blue rounded-2xl p-3 overflow-auto custom-scrollbar shadow-modern '>
+               <Box className={`md:h-[200px] md:justify-start flex place-items-center justify-center glass h-[150px] w-full ${moreDetail? "rounded-t-xl" : "rounded-xl"} py-4`}>
 
                   <Box className='md:ml-[50px] relative'>
-                     <Box className='rounded-[50%] bg-gradient-to-r from-primary-200 to-secondary-100 p-1'>
+                     <Box className='rounded-[50%] bg-gradient-to-r from-blue-400 to-cyan-400 p-1 shadow-lg'>
                         <Image priority width='150' height='150' className='md:size-[150px] size-[100px] rounded-[50%] z-10 object-cover shadow-modern' src={imageUrl || transparent} alt="pfp" />
                      </Box>
                      
-                     <Box component='label' htmlFor='uploadPfp' className='md:right-2 absolute bottom-0 right-0 bg-gradient-to-r from-primary-500 to-secondary-500 rounded-[50%] p-[2px] z-20 cursor-pointer hover-scale-105 transition-all duration-200'>
-                        <EditIcon sx={{ color: 'white' }}/>
+                     <Box component='label' htmlFor='uploadPfp' className='md:right-2 absolute bottom-0 right-1 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-[50%] p-[4px] z-20 cursor-pointer hover-scale-105 transition-all duration-200 shadow-lg'>
+                        <EditIcon sx={{ color: 'white', fontSize: {xs: 20, md: 24} }}/>
                      </Box>
 
                      <Box 
-                     component='input'
-                     id='uploadPfp'
-                     type='file' 
-                     accept='image/*' 
-                     onChange={(e) => {
-                           const file = e.target.files?.[0]
-                           if (file) handleUploadPfp(file)
-                        }}
-                        className="hidden"
-                     />
-                  </Box>
+                        component='input'
+                        id='uploadPfp'
+                        type='file' 
+                        accept='image/*' 
+                        onChange={(e) => {
+                              const file = e.target.files?.[0]
+                              if (file) handleUploadPfp(file)
+                           }}
+                           className="hidden"
+                        />
+                     </Box>
                   <Box className='md:ml-10 md:gap-3 flex flex-col ml-7 gap-2'>
-                     <h2 className='md:text-3xl text-2xl font-bold bg-gradient-to-r from-primary-200 to-secondary-100 bg-clip-text text-transparent'>{oldUsername}</h2>
-                     <button onClick={() => setMoreDetail(!moreDetail)} className='flex gap-1 hover-scale-105 transition-all duration-200'>
-                        <span className='md:text-lg text-md text-white/70'>See more detail</span>
+                     <h2 className='md:text-3xl text-2xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent'>{oldUsername}</h2>
+                     <button 
+                        onClick={() => setMoreDetail(!moreDetail)} 
+                        className='group flex items-center gap-2 px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 transition-all duration-200 backdrop-blur-sm'
+                     >
+                        <span className='text-sm font-medium text-white/80 group-hover:text-white transition-colors'>
+                           {moreDetail ? 'Hide details' : 'View profile'}
+                        </span>
                         <motion.div
-                           className='z-20'
-                           animate={{ rotate: moreDetail ? 0 : -90 }}
-                           transition={{ duration: 0.15 }}
+                           className='flex items-center justify-center w-5 h-5 rounded-full bg-blue-500/20 group-hover:bg-blue-500/30 transition-colors'
+                           animate={{ rotate: moreDetail ? 180 : 0 }}
+                           transition={{ duration: 0.2, ease: "easeInOut" }}
                         >
-                           <Box className='text-white/70'>
-                           <KeyboardArrowDownIcon/>
-                           </Box>
+                           <KeyboardArrowDownIcon sx={{ fontSize: 16, color: 'white' }} />
                         </motion.div>
                      </button>
                   </Box>
@@ -261,53 +271,172 @@ useEffect(()=>{
                <AnimatePresence>
                {moreDetail && (
                   <motion.div
-                     className={`pt-5 glass w-full rounded-b-xl px-3 flex flex-col gap-3`}
+                     className='w-full'
                      key='detailDropDown'
-                     initial={{ y: -20, opacity: 0 }}
-                     animate={{ y: 0, opacity: 1 }}
-                     exit={{ y: -20, opacity: 0 }}
-                     transition={{ duration: 0.15 }}
+                     initial={{ height: 0, opacity: 0 }}
+                     animate={{ height: 'auto', opacity: 1 }}
+                     exit={{ height: 0, opacity: 0 }}
+                     transition={{ duration: 0.15, ease: "easeInOut" }}
                   >
-
-                  <ProfileDetail editUsername={editUsername} oldUsername={oldUsername} userEmail={userData?.currentUserEmail} joinDate={format(createdAt, 'd MMMM yyyy')}
-                  setNewUsername={setNewUsername} handleEditUser={handleEditUser} setEditUsername={setEditUsername}
-                  />
-                     
+                     <Box className='glass w-full rounded-b-xl px-4 py-4 flex flex-col gap-4 border-t border-white/10'>
+                        <Box className='flex items-center gap-2 mb-2'>
+                           <Box className='w-1 h-6 bg-gradient-to-b from-blue-400 to-cyan-400 rounded-full'></Box>
+                           <h3 className='text-lg font-semibold text-white'>Profile Information</h3>
+                        </Box>
+                        
+                        <ProfileDetail 
+                           editUsername={editUsername} 
+                           oldUsername={oldUsername} 
+                           userEmail={userData?.currentUserEmail} 
+                           joinDate={format(createdAt, 'd MMMM yyyy')}
+                           setNewUsername={setNewUsername} 
+                           handleEditUser={handleEditUser} 
+                           setEditUsername={setEditUsername}
+                        />
+                     </Box>
                   </motion.div>
                )}
                </AnimatePresence>
-            
-         { /*    <Setting toggle={setMeasureDD} toggleVar={MeasureDD} icon={MonitorWeightIcon} title='Units'>
-               <Box className='flex flex-col gap-5 ml-8'>
-                     <Box className='md:text-lg flex gap-10 place-items-center'>
-                     <h4>Weight Units</h4>
-                     <Select
-                        value={unitWeight}
-                        onChange={(e) => {setUnitWeight(e.target.value)}}
-                        variant="outlined"
-                        sx={{...muiSelectSetting}}
-                     >
-                        <MenuItem value="Kilograms">Kilograms</MenuItem>
-                        <MenuItem value="Pounds">Pounds</MenuItem>
-                     </Select>
+               
+               {/* Setting Menu */}
+               <Box className='flex flex-col w-full gap-4 mt-4'>
+                  
+                  {/* Account Settings */}
+                  <Box className='glass w-full rounded-xl px-4 py-4 flex flex-col gap-4 border border-white/10'>
+                     <Box className='flex items-center gap-2 mb-2'>
+                        <Box className='w-1 h-6 bg-gradient-to-b from-red-400 to-red-500 rounded-full'></Box>
+                        <h3 className='text-lg font-semibold text-white'>Account Management</h3>
                      </Box>
-                  <Box className='md:text-lg flex gap-7 place-items-center'>
-                     <h4>Distance Units</h4>
-                     <Select
-                        value={unitDistance}
-                        onChange={(e) => {setUnitDistance(e.target.value)}}
-                        variant="outlined"
-                        sx={{...muiSelectSetting}}
-                     >
-                        <MenuItem value="Kilograms">Meters</MenuItem>
-                        <MenuItem value="Pounds">Miles</MenuItem>
-                     </Select>
+                     <Box className='grid grid-cols-1 md:grid-cols-3 gap-3'>
+                        <button onClick={() => handleRemoveAllRoutine()} className='group flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-gradient-to-br from-red-500/10 to-red-600/10 hover:from-red-500/20 hover:to-red-600/20 border border-red-500/20 hover:border-red-500/40 transition-all duration-200 backdrop-blur-sm'>
+                           <FormatListNumberedIcon sx={{ fontSize: 20, color: '#ef4444' }} />
+                           <span className='text-sm font-medium text-white/90 group-hover:text-white transition-colors'>
+                              Remove All Routine
+                           </span>
+                        </button>
+                        <button onClick={() => handleResetStreak()} className='group flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-gradient-to-br from-yellow-500/10 to-yellow-600/10 hover:from-yellow-500/20 hover:to-yellow-600/20 border border-yellow-500/20 hover:border-yellow-500/40 transition-all duration-200 backdrop-blur-sm'>
+                           <RestartAltIcon sx={{ fontSize: 20, color: '#f59e0b' }} />
+                           <span className='text-sm font-medium text-white/90 group-hover:text-white transition-colors'>
+                              Reset Streak
+                           </span>
+                        </button>
+                        <button onClick={() => handleLogout()} className='group flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-gradient-to-br from-green-500/10 to-green-600/10 hover:from-green-500/20 hover:to-green-600/20 border border-green-500/20 hover:border-green-500/40 transition-all duration-200 backdrop-blur-sm'>
+                           <LogoutIcon sx={{ fontSize: 20, color: '#10b981' }} />
+                           <span className='text-sm font-medium text-white/90 group-hover:text-white transition-colors'>
+                              Sign Out
+                           </span>
+                        </button>
+                     </Box>
                   </Box>
+
+                  {/* Preferences */}
+                  <Box className='glass w-full rounded-xl px-4 py-4 flex flex-col gap-4 border border-white/10'>
+                     <Box className='flex items-center gap-2 mb-2'>
+                        <Box className='w-1 h-6 bg-gradient-to-b from-blue-400 to-cyan-400 rounded-full'></Box>
+                        <h3 className='text-lg font-semibold text-white'>Preferences</h3>
+                     </Box>
+                     <Box className='flex flex-col md:flex-row md:items-center gap-4'>
+                        <h5 className='text-white text-base font-medium'>Unit Measurement</h5>
+                        <Select
+                           sx={{
+                              backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                              borderRadius: '12px',
+                              border: '1px solid rgba(255, 255, 255, 0.1)',
+                              boxShadow: '0 8px 32px rgba(0, 0, 0, 0.2)',
+                              minWidth: 150,
+                              '& .MuiOutlinedInput-notchedOutline': {
+                                 borderColor: 'rgba(255, 255, 255, 0.2)',
+                              },
+                              '&:hover .MuiOutlinedInput-notchedOutline': {
+                                 borderColor: 'rgba(255, 255, 255, 0.3)',
+                              },
+                              '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+                                 borderColor: '#42a5f5',
+                              },
+                              '& .MuiSvgIcon-root': {
+                                 color: 'white',
+                              },
+                              '& .MuiSelect-select': {
+                                 padding: '12px 14px',
+                                 color: 'white',
+                                 fontSize: '14px',
+                                 fontWeight: '500'
+                              }
+                           }}
+                           defaultValue='kg'
+                           MenuProps={{
+                              PaperProps: {
+                                 sx: {
+                                    backgroundColor: 'rgba(30, 30, 30, 0.95)',
+                                    backdropFilter: 'blur(20px)',
+                                    borderRadius: '12px',
+                                    border: '1px solid rgba(255, 255, 255, 0.1)',
+                                    boxShadow: '0 20px 40px rgba(0, 0, 0, 0.3)',
+                                    '& .MuiMenuItem-root': {
+                                       color: 'white',
+                                       fontSize: '14px',
+                                       fontWeight: '500',
+                                       padding: '12px 16px',
+                                       borderRadius: '8px',
+                                       margin: '4px 8px',
+                                       transition: 'all 0.3s ease',
+                                       '&:hover': {
+                                          backgroundColor: 'rgba(66, 165, 245, 0.15)',
+                                          transform: 'translateY(-1px)',
+                                       },
+                                       '&.Mui-selected': {
+                                          backgroundColor: 'rgba(66, 165, 245, 0.25)',
+                                          color: '#42a5f5',
+                                          fontWeight: '600',
+                                       }
+                                    }
+                                 }
+                              }
+                           }}
+                        >
+                           <MenuItem value='kg'>Kilograms (kg)</MenuItem>
+                           <MenuItem value='lbs'>Pounds (lbs)</MenuItem>
+                        </Select>
+                     </Box>
+                  </Box>
+
+                  {/* Support */}
+                  <Box className='glass w-full rounded-xl px-4 py-4 flex flex-col gap-4 border border-white/10'>
+                     <Box className='flex items-center gap-2 mb-2'>
+                        <Box className='w-1 h-6 bg-gradient-to-b from-cyan-400 to-blue-400 rounded-full'></Box>
+                        <h3 className='text-lg font-semibold text-white'>Support & Help</h3>
+                     </Box>
+                     <Box className='flex flex-col md:flex-row gap-3'>
+                        <button className='group flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-gradient-to-br from-blue-500/10 to-cyan-500/10 hover:from-blue-500/20 hover:to-cyan-500/20 border border-blue-500/20 hover:border-blue-500/40 transition-all duration-200 backdrop-blur-sm'>
+                           <TipsAndUpdatesIcon sx={{ fontSize: 20, color: '#06b6d4' }} />
+                           <span className='text-sm font-medium text-white/90 group-hover:text-white transition-colors'>
+                              What&apos;s New
+                           </span>
+                        </button>
+                        <button className='group flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-gradient-to-br from-purple-500/10 to-purple-600/10 hover:from-purple-500/20 hover:to-purple-600/20 border border-purple-500/20 hover:border-purple-500/40 transition-all duration-200 backdrop-blur-sm'>
+                           <SettingsSuggestIcon sx={{ fontSize: 20, color: '#8b5cf6' }} />
+                           <span className='text-sm font-medium text-white/90 group-hover:text-white transition-colors'>
+                              Feedback
+                           </span>
+                        </button>
+                        <button className='group flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-gradient-to-br from-orange-500/10 to-orange-600/10 hover:from-orange-500/20 hover:to-orange-600/20 border border-orange-500/20 hover:border-orange-500/40 transition-all duration-200 backdrop-blur-sm'>
+                           <SettingsSuggestIcon sx={{ fontSize: 20, color: '#f97316' }} />
+                           <span className='text-sm font-medium text-white/90 group-hover:text-white transition-colors'>
+                              Request Feature
+                           </span>
+                        </button>
+                     </Box>
+                  </Box>
+
                </Box>
-               </Setting> */}
             </Box>
          </motion.div>
          </AnimatePresence>
+
+         {visibleConfirm &&
+            <ConfirmPopup title={confirmTitle} message={confirmMessage} onConfirm={() => handleRemoveAllRoutine()} onClose={() => setVisibleConfirm(false)} buttonTitle={confirmButtonTitle}
+            setAlertTable={setAlertTable} setStartInterval={setStartInterval} />
+         }
       </>
       )
    }

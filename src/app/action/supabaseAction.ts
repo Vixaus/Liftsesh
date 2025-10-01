@@ -85,3 +85,17 @@ export const remove = async (table: string, eq: string, eqTo: any) => {
       return ("Failed to remove data")
    }
 }
+
+
+export const removeAll = async (table: string) => {
+   const supabase = await createClient()
+
+   const { error } = await supabase
+      .from(table)
+      .delete()
+      .neq('id', 0)
+
+   if(error){
+      return ("Failed to remove all data")
+   }
+}
