@@ -285,10 +285,10 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
 
   return (
     <>
+   <AlertPopup setAlertTable={setAlertTable} alertTable={alertTable} setStartInterval={setStartInterval} startInterval={startInterval}/>
     <AnimatePresence onExitComplete={onClose}>
     {visible && (
         <Box onClick={() => {setVisible(false)}} className="fixed inset-0 z-50 w-screen h-screen flex place-items-center justify-center">
-         <AlertPopup setAlertTable={setAlertTable} alertTable={alertTable} setStartInterval={setStartInterval} startInterval={startInterval}/>
             <motion.div
                 layout
                 onClick={(e) => {e.stopPropagation()}}
@@ -347,6 +347,7 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
 
     {visAddNew && (
         <AddNew vis={visAddNew} title="Set New Record" buttonTitle='Confirm' onClose={() => setVisAddNew(false)} handleNewRecord={handleNewLogs}
+        setAlertTable={setAlertTable} setStartInterval={setStartInterval}
         />
     )}
     </>

@@ -101,9 +101,7 @@ const Page = ({ user_id, email }: any ) => {
   
    return (
       <userIdContext.Provider value={user_id}>
-         <Box className='w-screen flex justify-center'>
-            <AlertPopup setAlertTable={setAlertTable} alertTable={alertTable} startInterval={startInterval} setStartInterval={setStartInterval}/>
-         </Box>
+         <AlertPopup setAlertTable={setAlertTable} alertTable={alertTable} startInterval={startInterval} setStartInterval={setStartInterval}/>
          <NavBar/>
          <AnimatePresence>
             <motion.div
@@ -158,7 +156,7 @@ const Page = ({ user_id, email }: any ) => {
          
          {openAddNew && (
             <AddNew onClose={() => {setOpenAddNew(false)}} handleAddNew={handleAddNew} vis={openAddNew} 
-            title='Add New Routine' buttonTitle='Confirm' section='Routine Name' placeholder='Enter A Routine Name'/>
+            title='Add New Routine' buttonTitle='Confirm' section='Routine Name' placeholder='Enter A Routine Name' setAlertTable={setAlertTable} setStartInterval={setStartInterval}/>
          )}
       </userIdContext.Provider>
    )

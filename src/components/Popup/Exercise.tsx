@@ -101,12 +101,10 @@ export default function Exercise({routine_id, routineName, vis, onClose}: check)
 
   return (
    <>
+   <AlertPopup setAlertTable={setAlertTable} alertTable={alertTable} setStartInterval={setStartInterval} startInterval={startInterval}/>
    <AnimatePresence onExitComplete={onClose}>
       {visible && (
-         <Box onClick={() => {setVisible(false)}} className="fixed inset-0 z-50 w-screen h-screen flex place-items-center justify-center bg-black/5 backdrop-blur-sm">
-              
-         <AlertPopup setAlertTable={setAlertTable} alertTable={alertTable} startInterval={startInterval} setStartInterval={setStartInterval}/>
-  
+         <Box onClick={() => {setVisible(false)}} className="fixed inset-0 z-50 w-screen h-screen flex place-items-center justify-center bg-black/5 backdrop-blur-sm">  
             <motion.div
                layout
                onClick={(e) => {e.stopPropagation()}}
@@ -163,7 +161,7 @@ export default function Exercise({routine_id, routineName, vis, onClose}: check)
       )}
    </AnimatePresence>
    {openAddNew && (
-      <AddNew onClose={() => {setOpenAddNew(false)}} handleAddNew={handleNewExercise} vis={openAddNew} 
+      <AddNew onClose={() => {setOpenAddNew(false)}} handleAddNew={handleNewExercise} vis={openAddNew} setAlertTable={setAlertTable} setStartInterval={setStartInterval}
          title='Add New Exercise' buttonTitle='Confirm' section='Exercise Name' placeholder='Enter An Exercise'
       />
    )}

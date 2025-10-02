@@ -12,10 +12,20 @@ import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
 import { AddNewButton } from '../AddNewButton';
 import InputComponent from '../InputComponent';
 
+interface checkAlert {
+   id: any
+   message: string
+   alertType: alert
+}
+
+type alert = 'success' | 'info' | 'warning' | 'error'
+
 interface check{
    onClose: () => void
    handleAddNew?: (name: string) => void
    handleNewRecord?: (rep: number, weight: number, note: string) => void
+   setAlertTable: (e: checkAlert[]) => void
+   setStartInterval: (e: boolean) => void
    vis: boolean
    title: string
    buttonTitle?: string
@@ -28,13 +38,13 @@ interface fetchAPI {
    id: string
 }
 
-export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecord = () => {}, vis, title, buttonTitle, section, placeholder}:check){
+export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecord = () => {}, vis, title, buttonTitle, section, placeholder, setAlertTable, setStartInterval}:check){
 
    const [routineName, setRoutineName] = useState<string>("")
    const [resetPassEmail, setResetPassEmail] = useState<string>("")
    const [visible, setVisible] = useState<boolean>(vis)
    const [selectedExercise, setSelectedExercise] = useState<string>("")
-   const [selectList, setSelectList] = useState<fetchAPI[]>([{name: '🔴 Create My Own Exercise 🔴', id: 'createNewExercise'}])
+   const [selectList, setSelectList] = useState<fetchAPI[]>([{name: 'Create My Own Exercise', id: 'createNewExercise'}])
    const [createOwnExercise, setCreateOwnExercise] = useState<boolean>(false)
    const [displayedCount, setDisplayedCount] = useState<number>(10)
    const [searchQuery, setSearchQuery] = useState("")
@@ -51,19 +61,23 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
 
    const handleSubmit = (e: any) => {
       e.preventDefault()
+
       if(routineName.trim()){
          handleAddNew(routineName)
          setVisible(false)
       }
-      else if(selectedExercise.trim()){
+      else if(selectedExercise.trim() && selectedExercise !== 'Create My Own Exercise'){
          handleAddNew(selectedExercise)
          setVisible(false)
       }else if(enterRep && enterWeight){
          handleNewRecord(enterRep, enterWeight, note)
          setVisible(false)
       }else if(resetPassEmail.trim() && validatedEmail){
-         handleAddNew(resetPassEmail)
          setVisible(false)
+         handleAddNew(resetPassEmail)
+      }else{
+         setAlertTable([{id: Date.now(), message: 'This Field Cant Be Empty', alertType: 'error'}])
+         setStartInterval(true)
       }
    }
 

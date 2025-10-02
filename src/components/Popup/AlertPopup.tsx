@@ -39,40 +39,42 @@ export default function AlertPopup({ alertTable, setAlertTable, startInterval, s
    
    
    return (
-      <AnimatePresence>
-         {alertTable && (
-            <Box className="md:w-[50%] fixed top-4 z-50 flex justify-center w-[90%]">
-               <Stack
-                  component={motion.div}
-                  initial={{ opacity: 0, y: -20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
-                  transition={{ duration: 0.4, ease: 'easeOut' }}
-                  spacing={2}
-                  sx={{ width: '100%' }}
-               >
-                  <AnimatePresence mode="popLayout">
-                     {alertTable.map((a) => (
-                        <motion.div
-                           key={a.id}
-                           layout
-                           initial={{ opacity: 0, y: -12, scale: 0.98 }}
-                           animate={{ opacity: 1, y: 0, scale: 1 }}
-                           exit={{ opacity: 0, y: -12, scale: 0.98 }}
-                           transition={{
-                              layout: { type: 'spring', stiffness: 500, damping: 32 },
-                              duration: 0.18
-                           }}
-                        >
-                           <Alert variant="filled" severity={a.alertType}>
-                              {a.message}
-                           </Alert>
-                        </motion.div>
-                     ))}
-                  </AnimatePresence>
-               </Stack>
-            </Box>
-         )}
-      </AnimatePresence>
+      <Box className='w-full flex justify-center'>
+         <AnimatePresence>
+            {alertTable && (
+               <Box className="md:w-[50%] fixed top-4 left-1/2 -translate-x-1/2 z-[200] flex justify-center w-[90%]">
+                  <Stack
+                     component={motion.div}
+                     initial={{ opacity: 0, y: -20 }}
+                     animate={{ opacity: 1, y: 0 }}
+                     exit={{ opacity: 0, y: -20 }}
+                     transition={{ duration: 0.4, ease: 'easeOut' }}
+                     spacing={2}
+                     sx={{ width: '100%' }}
+                  >
+                     <AnimatePresence mode="popLayout">
+                        {alertTable.map((a) => (
+                           <motion.div
+                              key={a.id}
+                              layout
+                              initial={{ opacity: 0, y: -12, scale: 0.98 }}
+                              animate={{ opacity: 1, y: 0, scale: 1 }}
+                              exit={{ opacity: 0, y: -12, scale: 0.98 }}
+                              transition={{
+                                 layout: { type: 'spring', stiffness: 500, damping: 32 },
+                                 duration: 0.18
+                              }}
+                           >
+                              <Alert variant="filled" severity={a.alertType}>
+                                 {a.message}
+                              </Alert>
+                           </motion.div>
+                        ))}
+                     </AnimatePresence>
+                  </Stack>
+               </Box>
+            )}
+         </AnimatePresence>
+    </Box>
    )
 }
