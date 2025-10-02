@@ -15,8 +15,8 @@ export async function GET(request: NextRequest) {
   }
 
   if (code) {
-    const supabase = await createClient()
-    const { error: sessionError } = await supabase.auth.exchangeCodeForSession(code)
+      const supabase = await createClient()
+      const { error: sessionError } = await supabase.auth.exchangeCodeForSession(code)
 
 
    if (sessionError) {

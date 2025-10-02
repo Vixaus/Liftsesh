@@ -18,7 +18,7 @@ import LogoutIcon from '@mui/icons-material/Logout';
 // import MonitorWeightIcon from '@mui/icons-material/MonitorWeight';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import SettingsSuggestIcon from '@mui/icons-material/SettingsSuggest';
-import { Select } from '@mui/material';
+import { Select, SelectChangeEvent } from '@mui/material';
 import { MenuItem } from '@mui/material';
 // // Component
 import ConfirmPopup from '../../components/Popup/ConfirmPopup'
@@ -78,7 +78,7 @@ const Page = ({currentUserId, currentUserEmail, createdAt}: any) => {
    const { error, data } = await upload('the-system-storage', `profile/${userData?.currentUserId}`, file)
 
    if(data && !error){
-      const errorUpsert = await upsert('user_profile', {email: userData?.currentUserEmail, user_id: userData?.currentUserId, image_url: userData?.imageUrl}, 'email')
+      const errorUpsert = await upsert('user_profile', {email: userData?.currentUserEmail, user_id: userData?.currentUserId, image_url: data}, 'email')
 
       if(errorUpsert){
          setAlertTable((e) => [...e, {id: Date.now(), message: 'Failed to upload a new profile', alertType: 'error'}])
@@ -117,13 +117,13 @@ const handleEditUser = async () => {
 
    if(!ValidateUsername(newUsername)) return
 
-    const error = await upsert('user_profile', {username: newUsername, email: userData?.currentUserEmail, user_id: userData?.currentUserId, image_url: imageUrl}, 'email')
+    const error = await upsert('user_profile', {username: newUsername, email: userData?.currentUserEmail, user_id: userData?.currentUserId}, 'email')
 
    if(error){
       setAlertTable((e) => [...e, {id: Date.now(), message: 'Failed to update a new user name', alertType: 'error'}])
    }
    else{
-      setAlertTable((e) => [...e, {id: Date.now(), message: 'Successfully upadated a new username', alertType: 'success'}])
+      setAlertTable((e) => [...e, {id: Date.now(), message: 'Successfully updated a new username', alertType: 'success'}])
    }
 
    queryClient.invalidateQueries({ queryKey: ['user_profile'] })
@@ -146,6 +146,7 @@ const handleRemoveAllRoutine = async () => {
    setConfirmMessage('Are you sure you want to delete all your workout routines? This action cannot be undone and will permanently remove all your routine data.')
    setConfirmButtonTitle('Delete All')
    setVisibleConfirm(true) 
+   queryClient.invalidateQueries({ queryKey: ['routine', userData?.currentUserId] })
 }
 
 const handleResetStreak = async () => {
@@ -153,6 +154,20 @@ const handleResetStreak = async () => {
    setConfirmMessage('Are you sure you want to reset your streak? This action cannot be undone and will permanently reset your streak.')
    setConfirmButtonTitle('Reset Streak')
    setVisibleConfirm(true) 
+   queryClient.invalidateQueries({ queryKey: ['streak'] })
+}
+
+const handleUpdateUnitMeasurement = async (e: React.ChangeEvent<HTMLInputElement> | SelectChangeEvent<string>) => {
+   const error = await upsert('user_setting', {unit_measure: e.target.value, user_id: userData?.currentUserId}, 'user_id')
+
+   if(error){
+      setAlertTable((e) => [...e, {id: Date.now(), message: 'Failed to update unit measurement', alertType: 'error'}])
+   }
+   else{
+      setAlertTable((e) => [...e, {id: Date.now(), message: 'Successfully updated a new unit measurement', alertType: 'success'}])
+   }
+   queryClient.invalidateQueries({ queryKey: ['user_setting'] })
+   setStartInterval(true)
 }
 
 useEffect(()=>{
@@ -162,8 +177,8 @@ useEffect(()=>{
       "postgres_changes", 
       {event: "*", schema: "public", table: "user_profile"}, 
       (payload) => {
-         if (payload.eventType !== 'DELETE' && payload.new?.image_url) {
-         setImageUrl(`${payload.new.image_url}?t=${Date.now()}`)
+         if(payload.eventType !== 'DELETE' && payload.new?.image_url) {
+            setImageUrl(`${payload.new.image_url}?t=${Date.now()}`)
          }
       }
    )
@@ -362,6 +377,9 @@ useEffect(()=>{
                      <Box className='flex flex-col md:flex-row md:items-center gap-4'>
                         <h5 className='text-white text-base font-medium'>Unit Measurement</h5>
                         <Select
+                           onChange={(e) => {
+                              handleUpdateUnitMeasurement(e)
+                           }}
                            sx={{
                               backgroundColor: 'rgba(255, 255, 255, 0.05)',
                               borderRadius: '12px',

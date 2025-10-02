@@ -39,7 +39,7 @@ export function useUIDContext(){
    return useContext(userIdContext)
 }
 
-const Page = ({ user_id, email }: any ) => {
+const Page = ({ user_id }: any ) => {
 
    const [openAddNew, setOpenAddNew] = useState<boolean>(false)
    const [startInterval, setStartInterval] = useState<boolean>(false)
@@ -72,7 +72,7 @@ const Page = ({ user_id, email }: any ) => {
    }
 
    const handleAddNew =  async (routine_name: string) => {
-      const error = await insert("routine", {user_id, email, routine_name})
+      const error = await insert("routine", {user_id, routine_name})
       if(error){
          setAlertTable((e) => [...e, {id: Date.now(), message: 'Failed to create a new routine', alertType: 'error'}])
       }

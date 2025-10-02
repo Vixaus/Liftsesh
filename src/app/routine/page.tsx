@@ -28,9 +28,8 @@ export default async function ProtectedRoute() {
     }
 
    const currentUserId = user.id
-   const currentUserEmail = user.email
    
    return (
-      <ClientRoutine user_id={currentUserId} email={currentUserEmail}/>
+      <ClientRoutine user_id={currentUserId}/>
    )
 }

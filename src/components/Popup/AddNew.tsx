@@ -31,6 +31,7 @@ interface check{
    buttonTitle?: string
    section?: string
    placeholder?: string
+   unit_measure?: string
 }
 
 interface fetchAPI {
@@ -38,7 +39,7 @@ interface fetchAPI {
    id: string
 }
 
-export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecord = () => {}, vis, title, buttonTitle, section, placeholder, setAlertTable, setStartInterval}:check){
+export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecord = () => {}, vis, title, buttonTitle, section, placeholder, setAlertTable, setStartInterval, unit_measure}:check){
 
    const [routineName, setRoutineName] = useState<string>("")
    const [resetPassEmail, setResetPassEmail] = useState<string>("")
@@ -348,7 +349,7 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
                                     />
                                  </Box>
                                  <Box className='flex flex-col gap-1'>
-                                    <Box component='label' htmlFor='weight' className='md:text-xl ml-1 text-sm font-semibold text-white/90'>Enter Weight (kg)</Box>
+                                    <Box component='label' htmlFor='weight' className='md:text-xl ml-1 text-sm font-semibold text-white/90'>Enter Weight ({unit_measure})</Box>
                                     <TextField
                                        onChange={(e) => {setEnterWeight(Number(e.target.value))}}
                                        id='weight'

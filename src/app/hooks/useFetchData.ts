@@ -167,3 +167,28 @@ export function useFetchUserProfile<T extends object | undefined>({currentUserId
 
    return { data: data as T, isLoading }
 }
+
+export function useFetchUserSetting<T extends object | undefined>(){
+
+   const { data } = useQuery({
+      queryKey: ['user_setting'],
+      queryFn: async () => {
+         const { data, error } = await supabase
+         .from('user_setting')
+         .select('*')
+         .single()
+
+         if(error){
+            throw error
+         }
+
+         return data
+      },
+      staleTime: 1000 * 60,
+      gcTime: 1000 * 60 * 60,
+      refetchOnWindowFocus: false,
+      refetchOnReconnect: false,
+   })
+
+   return { data: data as T }
+}

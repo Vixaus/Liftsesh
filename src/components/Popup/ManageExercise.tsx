@@ -16,7 +16,7 @@ import ExerciseHistory from '../ExerciseHistory'
 import AddNew from './AddNew';
 import AlertPopup from './AlertPopup';
 // Hook
-import { useFetchData, useFetchStreak } from '@/src/app/hooks/useFetchData';
+import { useFetchData, useFetchStreak, useFetchUserSetting } from '@/src/app/hooks/useFetchData';
 // Lib
 import { Timestamp } from 'next/dist/server/lib/cache-handlers/types';
 // Server Action
@@ -60,6 +60,10 @@ interface checkStreak {
    dateStreak: string[]
 }
 
+interface checkUserSetting {
+   unit_measure: string
+}
+
 type checkStreakKey = 'currentStreak' | 'longestStreak' | 'totalWorkouts' | 'thisWeek' | 'restDay'
 
 export default function ManageExercise({exerciseName, exercise_id, vis, onClose}: check) {
@@ -89,6 +93,8 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
          fetchNextPage()
       }
    }, [inView, hasNextPage, isFetchingNextPage, fetchNextPage])
+
+   const { data: FetchedUserSetting } = useFetchUserSetting<checkUserSetting>()
 
    const convertTimeFormat = (time: Timestamp) => {
       const converted =  format(time, "HH:mm")
@@ -330,7 +336,7 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
                                     transition={{ duration: 0.25 }}
                                  >
                                     <ExerciseHistory removeList={handleRemove} upDateList={handleUpdate} key={list.id} exercise_id={list.id} rep={list.rep} weight={list.weight} 
-                                                      date={list.date} time={list.time} note={list.note}/>
+                                                      date={list.date} time={list.time} note={list.note} unit_measure={FetchedUserSetting?.unit_measure}/>
                                  </motion.div>
                               ))}
                            </AnimatePresence>
@@ -348,6 +354,7 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
     {visAddNew && (
         <AddNew vis={visAddNew} title="Set New Record" buttonTitle='Confirm' onClose={() => setVisAddNew(false)} handleNewRecord={handleNewLogs}
         setAlertTable={setAlertTable} setStartInterval={setStartInterval}
+        unit_measure={FetchedUserSetting?.unit_measure}
         />
     )}
     </>

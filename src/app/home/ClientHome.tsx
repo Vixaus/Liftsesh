@@ -21,6 +21,7 @@ import 'swiper/css/pagination';
 import NavBar from '../../components/NavBar'
 import WorkoutList from '../../components/WorkoutList'
 // Hooks
+import { upsert } from '../action/supabaseAction';
 import { useAuthListener } from '../hooks/useAuthListener';
 //Lib
 import { useFetchData, useFetchUserProfile, useFetchStreak } from '../hooks/useFetchData';
@@ -93,12 +94,17 @@ const Page = ({ currentUserId, currentUserEmail }: any) => {
    const { data: userData, 
             isLoading: isLoadingUser 
          } = useFetchUserProfile<userData>({currentUserId, currentUserEmail})
-
+         
+  {/*Create user pfp for new user */}
    useEffect(()=>{
       if(userData){
          setUsername((userData.currentUserId === '-' ? userData.currentUserEmail.split("@")[0] : userData.username))
       }
-   }, [ userData ])
+      if(!userData?.currentUserEmail){
+         upsert('user_profile', {user_id: currentUserId, email: currentUserEmail}, 'user_id')
+         upsert('user_setting', {user_id: currentUserId, unit_measure: 'kg'}, 'user_id')
+      }
+   }, [ userData, currentUserEmail, currentUserId ])
 
    const { data: streakData  } = useFetchStreak<checkStreak>()
 

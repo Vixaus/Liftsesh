@@ -19,9 +19,10 @@ interface check{
   date: string
   time: string
   note: string
+  unit_measure: string
 }
 
-const ExerciseHistory = ({ removeList,  upDateList, exercise_id, rep, weight, date, time, note}: check) => {
+const ExerciseHistory = ({ removeList,  upDateList, exercise_id, rep, weight, date, time, note, unit_measure}: check) => {
 
   const [openEdit, setOpenEdit] = useState<boolean>(false)
   const [newRep, setNewRep] = useState<any>(rep)
@@ -117,7 +118,7 @@ const ExerciseHistory = ({ removeList,  upDateList, exercise_id, rep, weight, da
               <>
               <Box className='flex gap-1'>
                 <span className='text-white'>{weight}</span>
-                <span className='mr-3 text-white/70'>kg</span>
+                <span className='mr-3 text-white/70'>{unit_measure}</span>
               </Box>
               <Box className='flex gap-1'>
                 <span className='text-white'>{rep}</span>
