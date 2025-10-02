@@ -24,8 +24,8 @@ interface check{
    onClose: () => void
    handleAddNew?: (name: string) => void
    handleNewRecord?: (rep: number, weight: number, note: string) => void
-   setAlertTable: (e: checkAlert[]) => void
-   setStartInterval: (e: boolean) => void
+   setAlertTable?: (e: checkAlert[]) => void
+   setStartInterval?: (e: boolean) => void
    vis: boolean
    title: string
    buttonTitle?: string
@@ -76,8 +76,8 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
          setVisible(false)
          handleAddNew(resetPassEmail)
       }else{
-         setAlertTable([{id: Date.now(), message: 'This Field Cant Be Empty', alertType: 'error'}])
-         setStartInterval(true)
+         setAlertTable?.([{id: Date.now(), message: 'This Field Cant Be Empty', alertType: 'error'}])
+         setStartInterval?.(true)
       }
    }
 
