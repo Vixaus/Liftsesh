@@ -42,6 +42,11 @@ export const viewport: Viewport = { themeColor: '#111827' }
 export default function RootLayout({children}: {children: React.ReactNode}) {
   return (
     <html lang="en" className={`${roboto.variable} scroll-smooth`}>
+      <head>
+         <link rel="preconnect" href="https://mcresoxmqsbkfzytxjtg.supabase.co" />
+         <link rel="dns-prefetch" href="https://static.vecteezy.com" />
+         <link rel="preload" href="/images/transparent.png" as="image" />
+      </head>
       <body className='min-h-dvh bg-[#111827]'>
          <Providers>
             {children}

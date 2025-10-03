@@ -68,7 +68,7 @@ export const upload = async (storage: string, path: string, file: File) => {
       .getPublicUrl(path)
    
    return({ 
-      data: data.publicUrl
+      data: `${data.publicUrl}?t=${Date.now()}&cache=30d`
    })
 }
 

@@ -25,6 +25,8 @@ import ConfirmPopup from '../../components/Popup/ConfirmPopup'
 import NavBar from '../../components/NavBar';
 import ProfileDetail from '../../components/ProfileDetail';
 import AlertPopup from '@/src/components/Popup/AlertPopup';
+import UpdateLog from '@/src/components/Popup/UpdateLog';
+import SendEmail from '@/src/components/Popup/SendEmail';
 // Hooks
 import { useAuthListener } from '../hooks/useAuthListener';
 import { useFetchUserProfile } from '../hooks/useFetchData';
@@ -61,6 +63,10 @@ const Page = ({currentUserId, currentUserEmail, createdAt}: any) => {
    const [confirmTitle, setConfirmTitle] = useState<string>('')
    const [confirmMessage, setConfirmMessage] = useState<string>('')
    const [confirmButtonTitle, setConfirmButtonTitle] = useState<string>('')
+   const [visibleUpdateLog, setVisibleUpdateLog] = useState<boolean>(false)
+   const [visibleSendEmail, setVisibleSendEmail] = useState<boolean>(false)
+   const [emailSubject, setEmailSubject] = useState<string>('')
+   
    const queryClient = useQueryClient()
 
    const { data: userData, isLoading } = useFetchUserProfile<userData>({currentUserId, currentUserEmail, createdAt})
@@ -170,6 +176,16 @@ const handleUpdateUnitMeasurement = async (e: React.ChangeEvent<HTMLInputElement
    setStartInterval(true)
 }
 
+const handleSendEmail = (e: any) => {
+   setVisibleSendEmail(true)
+   if(e.currentTarget.id === 'feedback'){
+      setEmailSubject('Liftsesh Feedback')
+   }
+   else if(e.currentTarget.id === 'request'){   
+      setEmailSubject('Liftsesh Feature Request')
+   }
+}
+
 useEffect(()=>{
    const channel = supabase.channel(`user-profile-channel`)
    channel
@@ -268,7 +284,13 @@ useEffect(()=>{
 
                   <Box className='md:ml-[50px] relative'>
                      <Box className='rounded-[50%] bg-gradient-to-r from-blue-400 to-cyan-400 p-1 shadow-lg'>
-                        <Image priority width='150' height='150' className='md:size-[150px] size-[100px] rounded-[50%] z-10 object-cover shadow-modern' src={imageUrl || transparent} alt="pfp" />
+                     <Image
+                        width='150' 
+                        height='150' 
+                        className='md:size-[150px] size-[100px] rounded-[50%] z-10 object-cover shadow-modern' 
+                        src={imageUrl || transparent} 
+                        alt="pfp"
+                     />
                      </Box>
                      
                      <Box component='label' htmlFor='uploadPfp' className='md:right-2 absolute bottom-0 right-1 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-[50%] p-[4px] z-20 cursor-pointer hover-scale-105 transition-all duration-200 shadow-lg'>
@@ -287,25 +309,25 @@ useEffect(()=>{
                            className="hidden"
                         />
                      </Box>
-                  <Box className='md:ml-10 md:gap-3 flex flex-col ml-7 gap-2'>
-                     <h2 className='md:text-3xl text-2xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent'>{oldUsername}</h2>
-                     <button 
-                        onClick={() => setMoreDetail(!moreDetail)} 
-                        className='group flex items-center gap-2 px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 transition-all duration-200 backdrop-blur-sm'
-                     >
-                        <span className='text-sm font-medium text-white/80 group-hover:text-white transition-colors'>
-                           {moreDetail ? 'Hide details' : 'View profile'}
-                        </span>
-                        <motion.div
-                           className='flex items-center justify-center w-5 h-5 rounded-full bg-blue-500/20 group-hover:bg-blue-500/30 transition-colors'
-                           animate={{ rotate: moreDetail ? 180 : 0 }}
-                           transition={{ duration: 0.2, ease: "easeInOut" }}
+                     <Box className='md:ml-10 md:gap-3 flex flex-col ml-7 gap-2'>
+                        <h2 className='md:text-3xl text-2xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent'>{oldUsername}</h2>
+                        <button 
+                           onClick={() => setMoreDetail(!moreDetail)} 
+                           className='group flex items-center gap-2 px-3 py-2 w-[130px] rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 transition-all duration-200 backdrop-blur-sm'
                         >
-                           <KeyboardArrowDownIcon sx={{ fontSize: 16, color: 'white' }} />
-                        </motion.div>
-                     </button>
+                           <span className='text-sm font-medium text-white/80 group-hover:text-white transition-colors'>
+                              {moreDetail ? 'Hide details' : 'View profile'}
+                           </span>
+                           <motion.div
+                              className='flex items-center justify-center w-5 h-5 rounded-full bg-blue-500/20 group-hover:bg-blue-500/30 transition-colors'
+                              animate={{ rotate: moreDetail ? 180 : 0 }}
+                              transition={{ duration: 0.2, ease: "easeInOut" }}
+                           >
+                              <KeyboardArrowDownIcon sx={{ fontSize: 16, color: 'white' }} />
+                           </motion.div>
+                        </button>
+                     </Box>
                   </Box>
-               </Box>
                
                <AnimatePresence>
                {moreDetail && (
@@ -449,19 +471,19 @@ useEffect(()=>{
                         <h3 className='text-lg font-semibold text-white'>Support & Help</h3>
                      </Box>
                      <Box className='flex flex-col md:flex-row gap-3'>
-                        <button className='group flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-gradient-to-br from-blue-500/10 to-cyan-500/10 hover:from-blue-500/20 hover:to-cyan-500/20 border border-blue-500/20 hover:border-blue-500/40 transition-all duration-200 backdrop-blur-sm'>
+                        <button onClick={() => setVisibleUpdateLog(true)} className='group flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-gradient-to-br from-blue-500/10 to-cyan-500/10 hover:from-blue-500/20 hover:to-cyan-500/20 border border-blue-500/20 hover:border-blue-500/40 transition-all duration-200 backdrop-blur-sm'>
                            <TipsAndUpdatesIcon sx={{ fontSize: 20, color: '#06b6d4' }} />
                            <span className='text-sm font-medium text-white/90 group-hover:text-white transition-colors'>
                               What&apos;s New
                            </span>
                         </button>
-                        <button className='group flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-gradient-to-br from-purple-500/10 to-purple-600/10 hover:from-purple-500/20 hover:to-purple-600/20 border border-purple-500/20 hover:border-purple-500/40 transition-all duration-200 backdrop-blur-sm'>
+                        <button id='feedback' onClick={(e) => handleSendEmail(e)} className='group flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-gradient-to-br from-purple-500/10 to-purple-600/10 hover:from-purple-500/20 hover:to-purple-600/20 border border-purple-500/20 hover:border-purple-500/40 transition-all duration-200 backdrop-blur-sm'>
                            <SettingsSuggestIcon sx={{ fontSize: 20, color: '#8b5cf6' }} />
                            <span className='text-sm font-medium text-white/90 group-hover:text-white transition-colors'>
                               Feedback
                            </span>
                         </button>
-                        <button className='group flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-gradient-to-br from-orange-500/10 to-orange-600/10 hover:from-orange-500/20 hover:to-orange-600/20 border border-orange-500/20 hover:border-orange-500/40 transition-all duration-200 backdrop-blur-sm'>
+                        <button id='request' onClick={(e) => handleSendEmail(e)} className='group flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-gradient-to-br from-orange-500/10 to-orange-600/10 hover:from-orange-500/20 hover:to-orange-600/20 border border-orange-500/20 hover:border-orange-500/40 transition-all duration-200 backdrop-blur-sm'>
                            <SettingsSuggestIcon sx={{ fontSize: 20, color: '#f97316' }} />
                            <span className='text-sm font-medium text-white/90 group-hover:text-white transition-colors'>
                               Request Feature
@@ -477,6 +499,13 @@ useEffect(()=>{
 
          {visibleConfirm &&
             <ConfirmPopup title={confirmTitle} message={confirmMessage} onConfirm={() => handleRemoveAllRoutine()} onClose={() => setVisibleConfirm(false)} buttonTitle={confirmButtonTitle}
+            setAlertTable={setAlertTable} setStartInterval={setStartInterval} />
+         }
+         {visibleUpdateLog &&
+            <UpdateLog onClose={() => setVisibleUpdateLog(false)} />
+         }
+         {visibleSendEmail &&
+            <SendEmail onClose={() => setVisibleSendEmail(false)} subject={emailSubject} email={userData?.currentUserEmail || ''} 
             setAlertTable={setAlertTable} setStartInterval={setStartInterval} />
          }
       </>

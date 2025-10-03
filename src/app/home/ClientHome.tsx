@@ -59,6 +59,7 @@ const Page = ({ currentUserId, currentUserEmail }: any) => {
 
    const [username, setUsername] = useState<string>('')
    const [streakProgress, setStreakProgress] = useState<number>(0)
+   const [imageUrl, setImageUrl] = useState<string>('')
 
    // Mock ads data
    const adsData: AdItem[] = [
@@ -145,6 +146,12 @@ const Page = ({ currentUserId, currentUserEmail }: any) => {
       }
    }, [inView, hasNextPage, isFetchingNextPage, fetchNextPage])
 
+   useEffect(() => {
+      if (userData?.imageUrl) {
+        setImageUrl(userData.imageUrl)
+      }
+    }, [userData])
+
    useAuthListener()
 
   if (isLoadingUser && isLoadingRoutine) {
@@ -225,7 +232,13 @@ const Page = ({ currentUserId, currentUserEmail }: any) => {
             <Box className='flex place-items-center gap-5 pt-10 px-5
                            md:pt-[50px] md:px-5 md:pb-16 pb-16 md:gap-10'>
                <Box className='rounded-[50%] bg-gradient-to-r from-primary-200 to-secondary-100 p-1'>
-                  <Image priority width='150' height='500' className='md:size-[150px] size-[100px] rounded-[50%] z-10 object-cover shadow-modern' src={userData?.imageUrl || transparent} alt="pfp" />
+               <Image 
+                  width='150' 
+                  height='150' 
+                  className='md:size-[150px] size-[100px] rounded-[50%] z-10 object-cover shadow-modern' 
+                  src={imageUrl || transparent} 
+                  alt="pfp"
+               />
                </Box>
                
                <Box className='md:flex-row md:gap-3 md:text-[2.5rem] text-white text-2xl flex flex-col gap-1'>
