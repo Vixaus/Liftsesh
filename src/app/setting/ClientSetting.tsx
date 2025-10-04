@@ -70,10 +70,10 @@ const Page = ({currentUserId, currentUserEmail, createdAt, imgUrl}: any) => {
 
    useEffect(()=>{
       if(userData){
-         setOldUsername(userData?.oldUsername)
-         setNewUsername(userData?.oldUsername)
+         setOldUsername(userData?.oldUsername || currentUserEmail.split("@")[0])
+         setNewUsername(userData?.oldUsername || currentUserEmail.split("@")[0])
       }
-   },[userData])
+   },[userData, currentUserEmail])
 
   const handleUploadPfp = async (file: File) => {
 

@@ -109,7 +109,7 @@ export function useFetchStreak<T extends object | undefined>(){
          .maybeSingle()
 
          if(error){
-            console.log('Error fetching streak', error)
+            throw error
          }
 
          return data
@@ -131,14 +131,14 @@ export function useFetchUserProfile<T extends object | undefined>({currentUserId
       // Fetch username
       const { data: usernameData } = await supabase
          .from('user_profile')
-         .select('username')
+         .select('username, email')
          .eq('user_id', currentUserId)
          .maybeSingle()
       
       const username = await usernameData?.username
       const oldUsername = await username
       
-      return { username, oldUsername }
+      return { username, oldUsername, userEmail: usernameData?.email }
    }
    
 

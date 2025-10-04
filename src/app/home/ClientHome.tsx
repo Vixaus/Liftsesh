@@ -34,6 +34,7 @@ interface checkRoutine{
 
 interface userData {
   username: string
+  userEmail: string
 }
 
 interface checkStreak {
@@ -55,7 +56,6 @@ const Page = ({ currentUserId, currentUserEmail, imageUrl }: any) => {
 
    const [username, setUsername] = useState<string>('')
    const [streakProgress, setStreakProgress] = useState<number>(0)
-   
 
    // Mock ads data
    const adsData: AdItem[] = [
@@ -94,11 +94,11 @@ const Page = ({ currentUserId, currentUserEmail, imageUrl }: any) => {
          
   {/*Create user profile for new user */}
    useEffect(()=>{ 
-      if(!userData){
+      if(!userData?.userEmail){
          upsert('user_profile', {username: currentUserEmail.split("@")[0], user_id: currentUserId, email: currentUserEmail}, 'user_id')
          upsert('user_setting', {user_id: currentUserId, unit_measure: 'kg'}, 'user_id')
       }
-      setUsername(userData?.username)
+      setUsername(userData?.username || currentUserEmail.split("@")[0])
    }, [ userData, currentUserEmail, currentUserId ])
 
    const { data: streakData  } = useFetchStreak<checkStreak>()
