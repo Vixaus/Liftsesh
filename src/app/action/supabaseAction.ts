@@ -26,7 +26,8 @@ export const upsert = async (table: string, data: object, baseOn: string) => {
       )
       
    if(errorTable){
-      return ("Failed to upsert the data")
+      console.log(errorTable)
+      return (errorTable)
    }
 }
 
@@ -41,7 +42,7 @@ export const update = async (table: string, data: object, eq: string, eqTo: stri
       
       
    if(error){
-      return ("Failed to update the data")
+      return (error)
    }
 }
 
@@ -57,7 +58,7 @@ export const upload = async (storage: string, path: string, file: File) => {
       })
    if(error){
       return({ 
-         error: "Failed to Upload File", 
+         error, 
          data: null
       })
    }
@@ -96,6 +97,6 @@ export const removeAll = async (table: string) => {
       .neq('id', 0)
 
    if(error){
-      return ("Failed to remove all data")
+      return (error)
    }
 }

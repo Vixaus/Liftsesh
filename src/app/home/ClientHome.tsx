@@ -24,6 +24,8 @@ import { upsert } from '../action/supabaseAction';
 import { useAuthListener } from '../hooks/useAuthListener';
 //Lib
 import { useFetchData, useFetchUserProfile, useFetchStreak } from '../hooks/useFetchData';
+// React Query
+import { useQueryClient } from '@tanstack/react-query';
 
 const title = 'md:text-[2rem] md:-top-5 md:-translate-y-5 absolute -top-4 -translate-y-4 ml-1 text-xl font-bold'
 
@@ -56,8 +58,9 @@ const Page = ({ currentUserId, currentUserEmail, imageUrl }: any) => {
 
    const [username, setUsername] = useState<string>('')
    const [streakProgress, setStreakProgress] = useState<number>(0)
+   const queryClient = useQueryClient()
 
-   // Mock ads data
+   // ads mock data
    const adsData: AdItem[] = [
       {
          id: 1,
@@ -87,6 +90,24 @@ const Page = ({ currentUserId, currentUserEmail, imageUrl }: any) => {
          action: "Buy now"
       }
    ]
+   
+   // Fetch Data With Inifinite Scroll
+   const { data: routineList, 
+      isLoading: isLoadingRoutine, 
+      fetchNextPage, 
+      hasNextPage, 
+      isFetchingNextPage,
+   } = useFetchData<checkRoutine>({table: 'routine', eqTo: 'user_id', eq: currentUserId})
+
+
+   const bottomRef = useRef<HTMLDivElement | null>(null)
+   const inView = useInView(bottomRef, { margin: '0px', amount: 0.5 })
+
+   useEffect(() => {
+      if (inView && hasNextPage && !isFetchingNextPage) {
+         fetchNextPage()
+      }
+   }, [inView, hasNextPage, isFetchingNextPage, fetchNextPage])
 
    const { data: userData, 
             isLoading: isLoadingUser 
@@ -95,12 +116,14 @@ const Page = ({ currentUserId, currentUserEmail, imageUrl }: any) => {
   {/*Create user profile for new user */}
    useEffect(()=>{ 
       if(!userData) return
-      if(!userData.userEmail){
+      if(!userData.userEmail && routineList.length === 0){
          upsert('user_profile', {username: currentUserEmail.split("@")[0], user_id: currentUserId, email: currentUserEmail}, 'user_id')
          upsert('user_setting', {user_id: currentUserId, unit_measure: 'kg'}, 'user_id')
+         upsert('routine', {routine_name: 'My First Routine', user_id: currentUserId}, 'routine_name')
+         queryClient.invalidateQueries({ queryKey: ['routine', currentUserId] })
       }
       setUsername(userData?.username || currentUserEmail.split("@")[0])
-   }, [ userData, currentUserEmail, currentUserId ])
+   }, [ userData, currentUserEmail, currentUserId, queryClient, routineList ])
 
    const { data: streakData  } = useFetchStreak<checkStreak>()
 
@@ -124,22 +147,6 @@ const Page = ({ currentUserId, currentUserEmail, imageUrl }: any) => {
       setStreakProgress(progress)
    }, [streakData])
 
-   const { data: routineList, 
-            isLoading: isLoadingRoutine, 
-            fetchNextPage, 
-            hasNextPage, 
-            isFetchingNextPage,
-         } = useFetchData<checkRoutine>({table: 'routine', eqTo: 'user_id', eq: currentUserId})
-
-   
-   const bottomRef = useRef<HTMLDivElement | null>(null)
-   const inView = useInView(bottomRef, { margin: '0px', amount: 0.5 })
-
-   useEffect(() => {
-      if (inView && hasNextPage && !isFetchingNextPage) {
-         fetchNextPage()
-      }
-   }, [inView, hasNextPage, isFetchingNextPage, fetchNextPage])
 
    useAuthListener()
 

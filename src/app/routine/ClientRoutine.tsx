@@ -73,7 +73,10 @@ const Page = ({ user_id }: any ) => {
 
    const handleAddNew =  async (routine_name: string) => {
       const error = await insert("routine", {user_id, routine_name})
-      if(error){
+      if(error?.code === '23505'){
+         setAlertTable((e) => [...e, {id: Date.now(), message: 'A routine with this name already exists', alertType: 'error'}])
+      }
+      else if(error){
          setAlertTable((e) => [...e, {id: Date.now(), message: 'Failed to create a new routine', alertType: 'error'}])
       }
       else{

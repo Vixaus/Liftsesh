@@ -14,7 +14,7 @@ interface AlertItem{
    intervalDelay?: number
 }
 
-export default function AlertPopup({ alertTable, setAlertTable, startInterval, setStartInterval, intervalDelay = 3000}: AlertItem) {
+export default function AlertPopup({ alertTable, setAlertTable, startInterval, setStartInterval, intervalDelay = 2000}: AlertItem) {
 
     const hideTimerRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -25,17 +25,21 @@ export default function AlertPopup({ alertTable, setAlertTable, startInterval, s
       }, []);
    
       useEffect(() => {
-         if(!startInterval) return
+         if(!startInterval || alertTable.length === 0) return
 
          const scheduleHideAlert = () => {
             if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
             hideTimerRef.current = setTimeout(() => {
-               setAlertTable([])
-               setStartInterval(false)
+               const updatedAlerts = alertTable.slice(1) // Remove first alert
+               setAlertTable(updatedAlerts)
+               
+               if (updatedAlerts.length === 0) {
+                  setStartInterval(false)
+               }
             }, intervalDelay);
          };
          scheduleHideAlert()
-      }, [startInterval, setAlertTable, setStartInterval, intervalDelay])
+      }, [startInterval, alertTable, setAlertTable, setStartInterval, intervalDelay])
    
    
    return (

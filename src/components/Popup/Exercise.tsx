@@ -74,7 +74,10 @@ export default function Exercise({routine_id, routineName, vis, onClose}: check)
  
    const handleNewExercise = async (exercise_name: string) => {
       const error = await insert("exercise", {routine_id, user_id, exercise_name})
-      if(error){
+      if(error?.code === '23505'){
+         setAlertTable((e) => [...e, {id: Date.now(), message: 'An exercise with this name already exists', alertType: 'error'}])
+      }
+      else if(error){
          setAlertTable((e) => [...e, {id: Date.now(), message: 'Failed to create a new exercise', alertType: 'error'}])
       }
       else{
