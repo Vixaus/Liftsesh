@@ -23,6 +23,7 @@ import WorkoutList from '../../components/WorkoutList'
 // Hooks
 import { upsert } from '../action/supabaseAction';
 import { useAuthListener } from '../hooks/useAuthListener';
+import { useFetchImage } from '../hooks/useFetchImage';
 //Lib
 import { useFetchData, useFetchUserProfile, useFetchStreak } from '../hooks/useFetchData';
 
@@ -37,7 +38,6 @@ interface userData {
   currentUserId: string
   currentUserEmail: string
   username: string
-  imageUrl: string
 }
 
 interface checkStreak {
@@ -59,7 +59,8 @@ const Page = ({ currentUserId, currentUserEmail }: any) => {
 
    const [username, setUsername] = useState<string>('')
    const [streakProgress, setStreakProgress] = useState<number>(0)
-   const [imageUrl, setImageUrl] = useState<string>('')
+   const imageUrl = useFetchImage({userId: currentUserId})
+   
 
    // Mock ads data
    const adsData: AdItem[] = [
@@ -145,12 +146,6 @@ const Page = ({ currentUserId, currentUserEmail }: any) => {
          fetchNextPage()
       }
    }, [inView, hasNextPage, isFetchingNextPage, fetchNextPage])
-
-   useEffect(() => {
-      if (userData?.imageUrl) {
-        setImageUrl(userData.imageUrl)
-      }
-    }, [userData])
 
    useAuthListener()
 

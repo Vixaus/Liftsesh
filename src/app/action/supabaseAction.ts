@@ -52,7 +52,7 @@ export const upload = async (storage: string, path: string, file: File) => {
    const { error } = await supabase.storage
       .from(storage)
       .upload(path, file, {
-         cacheControl: '3600',
+         cacheControl: '31536000',
          upsert: true
       })
    if(error){

@@ -30,6 +30,7 @@ import SendEmail from '@/src/components/Popup/SendEmail';
 // Hooks
 import { useAuthListener } from '../hooks/useAuthListener';
 import { useFetchUserProfile } from '../hooks/useFetchData';
+import { useFetchImage } from '../hooks/useFetchImage';
 // Server Action
 import { upload, upsert } from '@/src/app/action/supabaseAction';
 import { format } from 'date-fns';
@@ -48,14 +49,14 @@ interface userData {
    currentUserEmail: string
    username: string
    oldUsername: string
-   imageUrl: string
 }
 
 const Page = ({currentUserId, currentUserEmail, createdAt}: any) => {
+
    const [editUsername, setEditUsername] = useState<boolean>(false)
    const [oldUsername, setOldUsername] = useState<string>('')
    const [newUsername, setNewUsername] = useState<string>('')
-   const [imageUrl, setImageUrl] = useState<string>('')
+   const [imageUrl, setImageUrl] = useState<string>(``)
    const [moreDetail, setMoreDetail] = useState<boolean>(false)
    const [startInterval, setStartInterval] = useState<boolean>(false)
    const [alertTable, setAlertTable] = useState<checkAlert[]>([])
@@ -75,9 +76,14 @@ const Page = ({currentUserId, currentUserEmail, createdAt}: any) => {
       if(userData){
          setOldUsername(userData?.oldUsername)
          setNewUsername(userData?.oldUsername)
-         setImageUrl(userData?.imageUrl)
       }
    },[userData])
+
+   const url = useFetchImage({userId: currentUserId})
+
+   useEffect(()=>{
+      setImageUrl(url)
+   },[url])
 
   const handleUploadPfp = async (file: File) => {
 
@@ -194,7 +200,9 @@ useEffect(()=>{
       {event: "*", schema: "public", table: "user_profile"}, 
       (payload) => {
          if(payload.eventType !== 'DELETE' && payload.new?.image_url) {
-            setImageUrl(`${payload.new.image_url}?t=${Date.now()}`)
+            setImageUrl(`${payload.new.image_url}?v=${Date.now()}`)
+            const localImageUrl = {url: `?v=${Date.now()}`}
+            localStorage.setItem('imageUrl', JSON.stringify(localImageUrl))
          }
       }
    )

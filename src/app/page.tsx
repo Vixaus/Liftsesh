@@ -4,14 +4,17 @@ import React, { useEffect, useState } from 'react';
 // Next
 import Image from 'next/image';
 import Link from 'next/link';
+import demo from '@/public/images/demo.svg'
+import tutorial_1 from '@/public/images/tutorial_1.svg'
+import tutorial_2 from '@/public/images/tutorial_2.svg'
+import tutorial_3 from '@/public/images/tutorial_3.svg'
+import logo from '@/public/images/logo.svg'
 // Mui
 import { Box } from '@mui/material'
 import Button from '@mui/material/Button'
 import EmojiEventsOutlinedIcon from '@mui/icons-material/EmojiEventsOutlined';
 import QueryBuilderOutlinedIcon from '@mui/icons-material/QueryBuilderOutlined';
 import QueryStatsIcon from '@mui/icons-material/QueryStats';
-// Framer motion
-// import { AnimatePresence, motion } from 'framer-motion';
 // Components
 import LandingNavbar from '../components/LandingNavbar'
 
@@ -133,11 +136,11 @@ const Page = () => {
                <Box className='relative 2xl:ml-16 mt-16 lg:mt-0 select-none'>
                   <Box className='absolute inset-0 bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-3xl blur-2xl transform rotate-6' />
                   <Image 
-                     priority 
+                     priority
                      className='relative fade-in fade opacity-0 hover-scale-110 hover:brightness-125 rounded-2xl' 
                      width='500' 
                      height='500' 
-                     src='/images/demo.svg'
+                     src={demo}
                      alt='Liftsesh workout log interface demo'
                   />
                </Box>
@@ -268,7 +271,7 @@ const Page = () => {
                            className='relative rounded-2xl select-none object-cover border-2 border-blue-500/30 fade-in hover-scale-105 hover:shadow-glow shadow-2xl' 
                            width='500' 
                            height='300' 
-                           src='/images/tutorial_1.svg' 
+                           src={tutorial_1}
                            alt='Creating a custom workout routine screenshot'
                         />
                      </Box>
@@ -311,7 +314,7 @@ const Page = () => {
                            className='relative rounded-2xl select-none object-cover border-2 border-cyan-500/30 fade-in hover-scale-105 hover:shadow-glow shadow-2xl' 
                            width='500' 
                            height='300' 
-                           src='/images/tutorial_2.svg' 
+                           src={tutorial_2}
                            alt='Adding an exercise from library screenshot'
                         />
                      </Box>
@@ -326,7 +329,7 @@ const Page = () => {
                            className='relative rounded-2xl select-none object-cover border-2 border-blue-600/30 fade-in hover-scale-105 hover:shadow-glow shadow-2xl' 
                            width='500' 
                            height='300' 
-                           src='/images/tutorial_3.svg' 
+                           src={tutorial_3}
                            alt='Logging sets and reps workout screenshot'
                         />
                      </Box>
@@ -354,7 +357,7 @@ const Page = () => {
          <footer className='relative z-[100] max-lg:gap-10 lg:flex-row lg:px-20 flex flex-col justify-between px-10 py-12 bg-zinc-900 pointer-events-auto'>
             <div className='flex flex-col gap-5'>
                <a href="#about" className='w-fit pointer-events-auto select-none'>
-                  <Image width={110} height={50} src="/images/logo.svg" alt="logo image" className='cursor-pointer'/>
+                  <Image width={110} height={50} src={logo} alt="logo image" className='cursor-pointer'/>
                </a>
                <p className='text-white/60'>Track your strength, achieve your best results with Liftsesh, <br/> the free workout tracker for everyone.</p>
             </div>

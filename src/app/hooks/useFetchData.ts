@@ -139,20 +139,7 @@ export function useFetchUserProfile<T extends object | undefined>({currentUserId
       const username = await usernameData?.username || currentUserEmail.split("@")[0]
       const oldUsername = await username
       
-      // Fetch profile image
-      const { data: publicUrlData } = await supabase.storage
-         .from('the-system-storage')
-         .getPublicUrl(`profile/${currentUserId}`)
-      
-      const { data: listData } = await supabase.storage
-         .from('the-system-storage')
-         .list('profile')
-      
-      const fileExists = await listData?.some(file => file.name === currentUserId)
-      
-      const imageUrl = await fileExists ? `${publicUrlData.publicUrl}?t=${Date.now()}` : 'https://static.vecteezy.com/system/resources/thumbnails/035/857/753/small_2x/people-face-avatar-icon-cartoon-character-png.png'
-
-      return { currentUserId, currentUserEmail, username, oldUsername, imageUrl }
+      return { currentUserId, currentUserEmail, username, oldUsername }
    }
    
 
