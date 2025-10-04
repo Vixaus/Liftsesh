@@ -1,4 +1,6 @@
 'use client'
+// React
+import { useState } from 'react'
 // Framer Motion
 import { motion, AnimatePresence } from 'framer-motion'
 // Mui
@@ -29,15 +31,14 @@ interface Popup {
 }
 
 export default function NotiPopup({vis=false, message="progressing", type = "progress", onClose = () => {}}: Popup) {
+
+   const [visible, setVisible] = useState<boolean>(vis)
+
    message = message?? "progressing"
    type = type?? "progress"
 
    const themes = useTheme();
    const isMd = useMediaQuery(themes.breakpoints.up('md'));
-
-   const handleClick = () => {
-      onClose()
-   }
 
  const handleIcon = () => {
   switch (type) {
@@ -54,29 +55,29 @@ export default function NotiPopup({vis=false, message="progressing", type = "pro
  const handleMessageType = () => {
   switch (type) {
     case 'progress':
-      return <h2 className='md:text-2xl font-bold text-xl'>Checking Please Wait</h2>
+      return <h3 className='md:text-2xl md:mb-0 font-bold text-xl mb-2'>Checking Please Wait</h3>
     case 'check' :
-      return <h2 className='md:text-2xl font-bold text-xl'>Successfully</h2>
+      return <h3 className='md:text-2xl md:mb-0 font-bold text-xl mb-2'>Successfully</h3>
     case 'x' :
-      return <h2 className='md:text-2xl font-bold text-xl'>Failed</h2>
+      return <h3 className='md:text-2xl md:mb-0 font-bold text-xl mb-2'>Failed</h3>
     default: return
   }
  }
 
-
   return (
-    <AnimatePresence>
-    {vis && (
+    <AnimatePresence onExitComplete={onClose}>
+    {visible && (
       <ThemeProvider theme={theme}>
-        <Box className='fixed inset-0 z-50 bg-black/30 backdrop-blur-sm min-h-screen grid place-items-center'>
+        <Box onClick={() => setVisible(false)} className='fixed inset-0 z-50 bg-black/30 backdrop-blur-sm min-h-screen grid place-items-center'>
             <motion.div 
                 layout
-                className='md:size-[500px] size-[325px] bg-white rounded-xl flex flex-col place-items-center justify-center'
+                onClick={(e) => {e.stopPropagation()}}
+                className='md:size-[500px] w-[325px] h-[375px] bg-white rounded-xl flex flex-col place-items-center justify-center shadow-modern'
                 key='noti'
                 initial={{ y: 40, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 exit={{ y: 40, opacity: 0 }}
-                transition={{ duration: 0.25 }}
+                transition={{ duration: 0.15 }}
             >
                 
               <h1 className='md:mb-5 md:text-3xl text-xl font-bold mb-2'>Liftsesh - Progress</h1>
@@ -85,18 +86,18 @@ export default function NotiPopup({vis=false, message="progressing", type = "pro
                 {handleIcon()}
               </Box>
 
-              <Box className='text-center'>
+              <Box className='md:mb-0 text-center mb-5'>
                   {handleMessageType()}
-                  <p className='md:m-5 md:text-xl'>{message}</p>
+                  <p className='md:m-5 md:px-0 md:text-xl text-base px-2'>{message}</p>
               </Box>
 
               <Button 
                 variant="contained"
-                onClick={handleClick}
+                onClick={() => setVisible(false)}
                 sx={{
                   backgroundColor: grey[900],
                   width:{
-                    xs:'100px',
+                    xs:'120px',
                     md:'150px'
                   },
                   fontSize:{

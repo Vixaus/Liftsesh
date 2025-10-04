@@ -11,6 +11,8 @@ import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
 // Component
 import { AddNewButton } from '../AddNewButton';
 import InputComponent from '../InputComponent';
+// Lib
+import { validateEmail } from '../../lib/validation'
 
 interface checkAlert {
    id: any
@@ -98,12 +100,8 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
       setResetPassEmail(e.target.value)
       const inputEmail = e.target.value
 
-      if(!inputEmail.includes("@")){
-         setValidatedEmail(false)
-      }
-      else{
-         setValidatedEmail(true)
-      }
+      const validation = validateEmail(inputEmail)
+      setValidatedEmail(validation.isValid)
       return
    }
 

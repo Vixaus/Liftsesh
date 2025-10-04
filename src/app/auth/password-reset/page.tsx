@@ -15,6 +15,7 @@ import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
 // Lib
 import { muiTextArea } from "@/src/lib/muiTextArea";
 import { hoverMui } from "@/src/lib/hoverMui";
+import { validatePassword, validateConfirmPassword } from "@/src/lib/validation";
 // Component
 import NotiPopup from "@/src/components/Popup/NotiPopup";
 
@@ -29,43 +30,32 @@ const PasswordReset = () => {
    const [msg, setMsg] = useState<any>(null)
    const [popupType, setPopupType] = useState<any>(null)
    const [validatedPass, setValidatedpass] = useState<boolean>(true)
+   const [passwordMessage, setPasswordMessage] = useState<string>("")
+   const [confirmPasswordMessage, setConfirmPasswordMessage] = useState<string>("")
    const [isLoading, setIsLoading] = useState<boolean>(true)
    const router = useRouter()
 
-   const validatePassword = (password: string): boolean => {
-      const minLength = 8
-      
-      return password.length >= minLength
-   }
-
    const checkPassword = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-      setPassword(e.target.value)
+      const newPassword = e.target.value
+      setPassword(newPassword)
 
-      if(!validatePassword(e.target.value)){
-         setValidatedpass(false)
-      }else{
-         setValidatedpass(true)
-      }
+      const validation = validatePassword(newPassword)
+      setValidatedpass(validation.isValid)
+      setPasswordMessage(validation.message)
 
-      if(confirmPass === e.target.value){
-         setPassIsTheSame(true)
-      }
-      else{
-         setPassIsTheSame(false)
-      }
-      return
+      // Also check confirm password match
+      const confirmValidation = validateConfirmPassword(newPassword, confirmPass)
+      setPassIsTheSame(confirmValidation.isValid)
+      setConfirmPasswordMessage(confirmValidation.message)
    }
 
    const checkConfirmPass = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-      setConfirmPass(e.target.value)
+      const newConfirmPass = e.target.value
+      setConfirmPass(newConfirmPass)
 
-      if(password === e.target.value){
-         setPassIsTheSame(true)
-      }
-      else{
-         setPassIsTheSame(false)
-      }
-      return
+      const validation = validateConfirmPassword(password, newConfirmPass)
+      setPassIsTheSame(validation.isValid)
+      setConfirmPasswordMessage(validation.message)
    }
 
    const setNewPassword = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -138,7 +128,7 @@ const PasswordReset = () => {
                      <label htmlFor="newPass" className="md:text-xl md:mb-3 text-lg text-white mb-2">Enter New Password</label>
                      <TextField
                         error={!validatedPass}
-                        helperText={validatedPass? null : "The password length need to be more than 8"}
+                        helperText={validatedPass? " " : passwordMessage}
                         id="newPass"
                         type= {showPassword ? 'password' : 'text'}
                         placeholder='Enter Your Password'
@@ -146,8 +136,9 @@ const PasswordReset = () => {
                         onChange={(e) => checkPassword(e)}
                         value={password}
                         sx={{...muiTextArea}}
-                        InputProps={{
-                           endAdornment: (
+                        slotProps={{
+                           input: {
+                              endAdornment: (
                               <InputAdornment position="end">
                                  <Box onClick={() => setShowPassword(!showPassword)} className='cursor-pointer'>
                                     {showPassword? 
@@ -157,13 +148,14 @@ const PasswordReset = () => {
                                     }
                                  </Box>
                               </InputAdornment>
-                           ),
+                              )
+                           }
                         }}
                      />
                      <label htmlFor="confirmPass" className=" md:text-xl md:my-3 text-lg text-white my-3">Confirm New Password</label>
                      <TextField
                         error={!passIsTheSame}
-                        helperText={passIsTheSame? null : "The password doesn't match"}
+                        helperText={passIsTheSame? " " : confirmPasswordMessage}
                         id="confirmPass"
                         type= {showConfirmPass ? 'password' : 'text'}
                         placeholder='Confirm your password'
@@ -173,22 +165,31 @@ const PasswordReset = () => {
                         sx={{...muiTextArea, fontSize:{
                            xs: '10px'
                         }}}
-                        InputProps={{
-                           endAdornment: (
+                        slotProps={{
+                           input: {
+                              endAdornment: (
                               <InputAdornment position="end">
                                  <Box onClick={() => setShowConfirmPass(!showConfirmPass)} className='cursor-pointer'>
                                     {showConfirmPass? 
-                                       <VisibilityIcon sx={{color: 'white'}}/> 
+                                      <VisibilityIcon sx={{color: 'white'}}/> 
                                        : 
                                        <VisibilityOffIcon sx={{color: 'white'}}/>
                                     }
                                  </Box>
                               </InputAdornment>
-                           ),
+                              )
+                           }
+                        }}
+                        FormHelperTextProps={{
+                           sx: { 
+                              margin: '8px 0 0 0',
+                              fontSize: '0.75rem',
+                              color: !passIsTheSame ? '#f44336' : 'rgba(255, 255, 255, 0.7)'
+                           }
                         }}
                      />
-
-                     <Button 
+                    
+                     <Button
                         variant="contained"
                         type="submit"
                         sx={{

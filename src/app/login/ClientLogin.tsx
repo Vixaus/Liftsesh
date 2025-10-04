@@ -22,6 +22,7 @@ import AlertPopup from '@/src/components/Popup/AlertPopup'
 // Lib
 import { muiTextArea } from '../../lib/muiTextArea';
 import { hoverMui } from '../../lib/hoverMui'
+import { validateEmail, validatePassword } from '../../lib/validation'
 import AddNew from '../../components/Popup/AddNew'
 // API
 import { googleLogin, resetPassword, signIn, signUp }  from '../action/Auth'
@@ -34,7 +35,7 @@ interface checkAlert {
    alertType: alert
 }
 
-const Page = ( { user }: any) => {
+const Page = ( { session }: any) => {
 
    const [AuthCheck, setAuthCheck] = useState<boolean>(true)
    const [email, setEmail] = useState<string>("")
@@ -42,12 +43,14 @@ const Page = ( { user }: any) => {
    const [loadPopup, setLoadPopup] = useState<boolean>(false)
    const [msg, setMsg] = useState<any>(null)
    const [popupType, setPopupType] = useState<any>(null)
-   const [fetchSes, setFetchSes] = useState<boolean>(true)
+   const [fetchSes, setFetchSes] = useState<boolean>(false)
    const [isLoading, setIsLoading] = useState<boolean>(true)
    const [showPassword, setShowPassword] = useState<boolean>(true)
    const [forgotPassword, setForgotPassword] = useState<boolean>(false)
    const [validatedEmail, setValidatedEmail] = useState<boolean>(true)
    const [validatedPass, setValidatedpass] = useState<boolean>(true)
+   const [emailMessage, setEmailMessage] = useState<string>("")
+   const [passwordMessage, setPasswordMessage] = useState<string>("")
    const [startInterval, setStartInterval] = useState<boolean>(false)
    const [alertTable, setAlertTable] = useState<checkAlert[]>([])
 
@@ -69,13 +72,13 @@ const Page = ( { user }: any) => {
       const signUpError = await signUp(email, password)
 
       if (signUpError){
-        console.log(signUpError)
         setPopupType('x')
         setMsg("Failed to sign up")
 
-      }else{
+      }
+      else{
         setPopupType('check')
-        setMsg("Successfully signed up")
+        setMsg("Successfully signed up. Redirecting to home page...")
         setFetchSes(true)
       }
     }
@@ -83,48 +86,35 @@ const Page = ( { user }: any) => {
       const signInError = await signIn(email, password)
 
       if (signInError){
-        console.log(signInError)
         setPopupType('x')
         setMsg("Incorrect username or password")
 
-      }else{
+      }
+      else{
         setPopupType('check')
-        setMsg("Logged in")
+        setMsg("Successfully logged in. Redirecting to home page...")
         setFetchSes(true)
       }
     }
 
   }
 
-   const validatePassword = (password: string): boolean => {
-      const minLength = 8
-      
-      return password.length >= minLength
-   }
-
    const handlePasswordOnChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-      setPassword(e.target.value)
+      const newPassword = e.target.value
+      setPassword(newPassword)
 
-      if(!validatePassword(e.target.value)){
-         setValidatedpass(false)
-      }
-      else{
-         setValidatedpass(true)
-      }
-
+      const validation = validatePassword(newPassword)
+      setValidatedpass(validation.isValid)
+      setPasswordMessage(validation.message)
    }
 
    const handleEmailOnChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
       const newEmail = e.target.value
       setEmail(newEmail)
 
-      if(!newEmail.includes('@')){
-         setValidatedEmail(false)
-      }
-      else{
-         setValidatedEmail(true)
-      }
-
+      const validation = validateEmail(newEmail)
+      setValidatedEmail(validation.isValid)
+      setEmailMessage(validation.message)
    }
 
    const handleForgotPassword = async (email: string) => {
@@ -151,22 +141,26 @@ const Page = ( { user }: any) => {
 
       const error = await googleLogin()
       if (error){
-         console.log(error)
+         throw error
       }
   }
 
    useEffect(() => {
       const fetchSession = async () => {
-         if(user && fetchSes){
-            router.push('/home')
+         if(session || fetchSes){
+            setLoadPopup(false)
+            setTimeout(() => {
+               router.push('/home')
+            }, 1000)
          }
-         else if(!user){
+         else{
             setIsLoading(false)
          }
       }
+      
       fetchSession()
-      setFetchSes(false)
-   }, [fetchSes, router, user])
+      console.log("running")
+   }, [fetchSes, router, session])
   
   if(isLoading){
    return (
@@ -205,18 +199,24 @@ const Page = ( { user }: any) => {
                      </Box>
                   </Box>
 
-                  <Box component='form' className="md:gap-8 flex flex-col gap-5" onSubmit={handleSubmit}>
+                  <Box component='form' className=" flex flex-col gap-3" onSubmit={handleSubmit}>
                      <Box className="flex flex-col">
                         <label htmlFor="email" className="md:text-[23px] mb-[0.5rem]"><AccountCircle sx={{fontSize:{md:'30px'}, marginBottom:'5px'}}></AccountCircle> Email</label>
                         <TextField
                            error={!validatedEmail}
-                           helperText={validatedEmail? null : "Please enter a valid email address"}
+                           helperText={validatedEmail? " " : emailMessage}
                            id="email"
                            placeholder='Enter Your Email'
                            size='small'
                            onChange={(e) => handleEmailOnChange(e)}
                            value={email}
                            sx={{...muiTextArea}}
+                           FormHelperTextProps={{
+                              sx: { 
+                                 margin: '8px 0 0 0',
+                                 fontSize: '0.75rem'
+                              }
+                           }}
                         />
                      </Box>
 
@@ -224,7 +224,7 @@ const Page = ( { user }: any) => {
                      <label htmlFor="password" className="md:text-[23px] mb-[0.5rem]"><LockIcon sx={{ marginBottom:'5px'}}></LockIcon> Password</label>
                      <TextField
                         error={!validatedPass}
-                        helperText={validatedPass? null : "The password length need to be more than 8"}
+                         helperText={validatedPass? " " : passwordMessage}
                         id="password"
                         type= {showPassword ? 'password' : 'text'}
                         placeholder='Enter Your Password'
@@ -232,6 +232,12 @@ const Page = ( { user }: any) => {
                         onChange={(e) => handlePasswordOnChange(e)}
                         value={password}
                         sx={{...muiTextArea}}
+                        FormHelperTextProps={{
+                           sx: { 
+                              margin: '8px 0 0 0',
+                              fontSize: '0.75rem'
+                           }
+                        }}
                         slotProps={{
                            input: {
                               endAdornment: (
