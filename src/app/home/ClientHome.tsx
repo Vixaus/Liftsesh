@@ -94,7 +94,8 @@ const Page = ({ currentUserId, currentUserEmail, imageUrl }: any) => {
          
   {/*Create user profile for new user */}
    useEffect(()=>{ 
-      if(!userData?.userEmail){
+      if(!userData) return
+      if(!userData.userEmail){
          upsert('user_profile', {username: currentUserEmail.split("@")[0], user_id: currentUserId, email: currentUserEmail}, 'user_id')
          upsert('user_setting', {user_id: currentUserId, unit_measure: 'kg'}, 'user_id')
       }
