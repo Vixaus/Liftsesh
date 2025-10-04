@@ -27,9 +27,7 @@ export default async function ProtectedRoute() {
       redirect('/login')
     }
 
-   const currentUserId = user.id
-   
    return (
-      <ClientRoutine user_id={currentUserId}/>
+      <ClientRoutine user_id={user.id}/>
    )
 }

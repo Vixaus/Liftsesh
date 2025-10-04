@@ -22,10 +22,22 @@ export default async function ProtectedRoute() {
       redirect('/login')
     }
 
-   const currentUserId = user.id
-   const currentUserEmail = user.email
+   const { data: profile } = await supabase
+      .from('user_profile')
+      .select('*')
+      .eq('user_id', user.id)
+      .single();
+  
+    let src: string
+
+    if(profile?.image_url){
+      src = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/the-system-storage/profile/${user.id}?v=${profile.image_version}`
+    }
+    else{
+      src = 'https://static.vecteezy.com/system/resources/thumbnails/035/857/753/small_2x/people-face-avatar-icon-cartoon-character-png.png'
+    }
 
    return (
-      <ClientHome currentUserId={currentUserId} currentUserEmail={currentUserEmail}/>
+      <ClientHome imageUrl={src} currentUserId={user.id} currentUserEmail={user.email}/>
    )
 }

@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from 'react'
 // Next
 import Image from 'next/image';
-import transparent from '@/public/images/transparent.png';
 // Framer Motion
 import { AnimatePresence, motion, useInView } from 'framer-motion'
 // Mui
@@ -23,7 +22,6 @@ import WorkoutList from '../../components/WorkoutList'
 // Hooks
 import { upsert } from '../action/supabaseAction';
 import { useAuthListener } from '../hooks/useAuthListener';
-import { useFetchImage } from '../hooks/useFetchImage';
 //Lib
 import { useFetchData, useFetchUserProfile, useFetchStreak } from '../hooks/useFetchData';
 
@@ -35,8 +33,6 @@ interface checkRoutine{
 }
 
 interface userData {
-  currentUserId: string
-  currentUserEmail: string
   username: string
 }
 
@@ -55,11 +51,10 @@ interface AdItem {
   action: string
 }
 
-const Page = ({ currentUserId, currentUserEmail }: any) => {
+const Page = ({ currentUserId, currentUserEmail, imageUrl }: any) => {
 
    const [username, setUsername] = useState<string>('')
    const [streakProgress, setStreakProgress] = useState<number>(0)
-   const imageUrl = useFetchImage({userId: currentUserId})
    
 
    // Mock ads data
@@ -95,17 +90,15 @@ const Page = ({ currentUserId, currentUserEmail }: any) => {
 
    const { data: userData, 
             isLoading: isLoadingUser 
-         } = useFetchUserProfile<userData>({currentUserId, currentUserEmail})
+         } = useFetchUserProfile<userData>({currentUserId})
          
-  {/*Create user pfp for new user */}
-   useEffect(()=>{
-      if(userData){
-         setUsername((userData.currentUserId === '-' ? userData.currentUserEmail.split("@")[0] : userData.username))
-      }
-      if(!userData?.currentUserEmail){
-         upsert('user_profile', {user_id: currentUserId, email: currentUserEmail}, 'user_id')
+  {/*Create user profile for new user */}
+   useEffect(()=>{ 
+      if(!userData){
+         upsert('user_profile', {username: currentUserEmail.split("@")[0], user_id: currentUserId, email: currentUserEmail}, 'user_id')
          upsert('user_setting', {user_id: currentUserId, unit_measure: 'kg'}, 'user_id')
       }
+      setUsername(userData?.username)
    }, [ userData, currentUserEmail, currentUserId ])
 
    const { data: streakData  } = useFetchStreak<checkStreak>()
@@ -220,7 +213,7 @@ const Page = ({ currentUserId, currentUserEmail }: any) => {
             className='md:ml-[75px] select-none'
             key='page'
             initial={{ x: 0, opacity: 0 }}
-            animate={{ x: 0, opacity: 1, transition: { duration: 0.3, delay: 0.15 } }}
+            animate={{ x: 0, opacity: 1, transition: { duration: 0.3, delay: 0.2 } }}
             exit={{ x: 0, opacity: 0, transition: { duration: 0.5 } }}
          >
 
@@ -228,10 +221,11 @@ const Page = ({ currentUserId, currentUserEmail }: any) => {
                            md:pt-[50px] md:px-5 md:pb-16 pb-16 md:gap-10'>
                <Box className='rounded-[50%] bg-gradient-to-r from-primary-200 to-secondary-100 p-1'>
                <Image 
+                  priority
                   width='150' 
                   height='150' 
                   className='md:size-[150px] size-[100px] rounded-[50%] z-10 object-cover shadow-modern' 
-                  src={imageUrl || transparent} 
+                  src={imageUrl} 
                   alt="pfp"
                />
                </Box>

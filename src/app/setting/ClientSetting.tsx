@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 // Next
 import Image from 'next/image';
-import transparent from '@/public/images/transparent.png';
 // Supabase
 import { supabase } from '@/src/supabase/client';
 // Framer Motion
@@ -30,7 +29,6 @@ import SendEmail from '@/src/components/Popup/SendEmail';
 // Hooks
 import { useAuthListener } from '../hooks/useAuthListener';
 import { useFetchUserProfile } from '../hooks/useFetchData';
-import { useFetchImage } from '../hooks/useFetchImage';
 // Server Action
 import { upload, upsert } from '@/src/app/action/supabaseAction';
 import { format } from 'date-fns';
@@ -45,18 +43,15 @@ interface checkAlert {
 }
 
 interface userData {
-   currentUserId: string
-   currentUserEmail: string
    username: string
    oldUsername: string
 }
 
-const Page = ({currentUserId, currentUserEmail, createdAt}: any) => {
+const Page = ({currentUserId, currentUserEmail, createdAt, imgUrl}: any) => {
 
    const [editUsername, setEditUsername] = useState<boolean>(false)
    const [oldUsername, setOldUsername] = useState<string>('')
    const [newUsername, setNewUsername] = useState<string>('')
-   const [imageUrl, setImageUrl] = useState<string>(``)
    const [moreDetail, setMoreDetail] = useState<boolean>(false)
    const [startInterval, setStartInterval] = useState<boolean>(false)
    const [alertTable, setAlertTable] = useState<checkAlert[]>([])
@@ -67,10 +62,11 @@ const Page = ({currentUserId, currentUserEmail, createdAt}: any) => {
    const [visibleUpdateLog, setVisibleUpdateLog] = useState<boolean>(false)
    const [visibleSendEmail, setVisibleSendEmail] = useState<boolean>(false)
    const [emailSubject, setEmailSubject] = useState<string>('')
+   const [imageUrl, setImageUrl] = useState<string>(imgUrl)
    
    const queryClient = useQueryClient()
 
-   const { data: userData, isLoading } = useFetchUserProfile<userData>({currentUserId, currentUserEmail, createdAt})
+   const { data: userData, isLoading } = useFetchUserProfile<userData>({currentUserId, createdAt})
 
    useEffect(()=>{
       if(userData){
@@ -79,18 +75,12 @@ const Page = ({currentUserId, currentUserEmail, createdAt}: any) => {
       }
    },[userData])
 
-   const url = useFetchImage({userId: currentUserId})
-
-   useEffect(()=>{
-      setImageUrl(url)
-   },[url])
-
   const handleUploadPfp = async (file: File) => {
 
-   const { error, data } = await upload('the-system-storage', `profile/${userData?.currentUserId}`, file)
+   const { error, data } = await upload('the-system-storage', `profile/${currentUserId}`, file)
 
    if(data && !error){
-      const errorUpsert = await upsert('user_profile', {email: userData?.currentUserEmail, user_id: userData?.currentUserId, image_url: data}, 'email')
+      const errorUpsert = await upsert('user_profile', {email: currentUserEmail, user_id: currentUserId, image_url: data, image_version: Date.now()}, 'email')
 
       if(errorUpsert){
          setAlertTable((e) => [...e, {id: Date.now(), message: 'Failed to upload a new profile', alertType: 'error'}])
@@ -129,7 +119,7 @@ const handleEditUser = async () => {
 
    if(!ValidateUsername(newUsername)) return
 
-    const error = await upsert('user_profile', {username: newUsername, email: userData?.currentUserEmail, user_id: userData?.currentUserId}, 'email')
+    const error = await upsert('user_profile', {username: newUsername, email: currentUserEmail, user_id: currentUserId}, 'email')
 
    if(error){
       setAlertTable((e) => [...e, {id: Date.now(), message: 'Failed to update a new user name', alertType: 'error'}])
@@ -158,7 +148,7 @@ const handleRemoveAllRoutine = async () => {
    setConfirmMessage('Are you sure you want to delete all your workout routines? This action cannot be undone and will permanently remove all your routine data.')
    setConfirmButtonTitle('Delete All')
    setVisibleConfirm(true) 
-   queryClient.invalidateQueries({ queryKey: ['routine', userData?.currentUserId] })
+   queryClient.invalidateQueries({ queryKey: ['routine', currentUserId] })
 }
 
 const handleResetStreak = async () => {
@@ -170,7 +160,7 @@ const handleResetStreak = async () => {
 }
 
 const handleUpdateUnitMeasurement = async (e: React.ChangeEvent<HTMLInputElement> | SelectChangeEvent<string>) => {
-   const error = await upsert('user_setting', {unit_measure: e.target.value, user_id: userData?.currentUserId}, 'user_id')
+   const error = await upsert('user_setting', {unit_measure: e.target.value, user_id: currentUserId}, 'user_id')
 
    if(error){
       setAlertTable((e) => [...e, {id: Date.now(), message: 'Failed to update unit measurement', alertType: 'error'}])
@@ -200,9 +190,7 @@ useEffect(()=>{
       {event: "*", schema: "public", table: "user_profile"}, 
       (payload) => {
          if(payload.eventType !== 'DELETE' && payload.new?.image_url) {
-            setImageUrl(`${payload.new.image_url}?v=${Date.now()}`)
-            const localImageUrl = {url: `?v=${Date.now()}`}
-            localStorage.setItem('imageUrl', JSON.stringify(localImageUrl))
+            setImageUrl(`${payload.new.image_url}?v=${payload.new.image_version}`)
          }
       }
    )
@@ -296,7 +284,7 @@ useEffect(()=>{
                         width='150' 
                         height='150' 
                         className='md:size-[150px] size-[100px] rounded-[50%] z-10 object-cover shadow-modern' 
-                        src={imageUrl || transparent} 
+                        src={imageUrl} 
                         alt="pfp"
                      />
                      </Box>
@@ -356,7 +344,7 @@ useEffect(()=>{
                         <ProfileDetail 
                            editUsername={editUsername} 
                            oldUsername={oldUsername} 
-                           userEmail={userData?.currentUserEmail} 
+                           userEmail={currentUserEmail} 
                            joinDate={format(createdAt, 'd MMMM yyyy')}
                            setNewUsername={setNewUsername} 
                            handleEditUser={handleEditUser} 
@@ -513,7 +501,7 @@ useEffect(()=>{
             <UpdateLog onClose={() => setVisibleUpdateLog(false)} />
          }
          {visibleSendEmail &&
-            <SendEmail onClose={() => setVisibleSendEmail(false)} subject={emailSubject} email={userData?.currentUserEmail || ''} 
+            <SendEmail onClose={() => setVisibleSendEmail(false)} subject={emailSubject} email={currentUserEmail || ''} 
             setAlertTable={setAlertTable} setStartInterval={setStartInterval} />
          }
       </>

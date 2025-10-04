@@ -270,7 +270,7 @@ const Page = () => {
                         <Image 
                            className='relative rounded-2xl select-none object-cover border-2 border-blue-500/30 fade-in hover-scale-105 hover:shadow-glow shadow-2xl' 
                            width='500' 
-                           height='300' 
+                           height='500' 
                            src={tutorial_1}
                            alt='Creating a custom workout routine screenshot'
                         />
@@ -313,7 +313,7 @@ const Page = () => {
                         <Image 
                            className='relative rounded-2xl select-none object-cover border-2 border-cyan-500/30 fade-in hover-scale-105 hover:shadow-glow shadow-2xl' 
                            width='500' 
-                           height='300' 
+                           height='500' 
                            src={tutorial_2}
                            alt='Adding an exercise from library screenshot'
                         />
@@ -328,7 +328,7 @@ const Page = () => {
                         <Image 
                            className='relative rounded-2xl select-none object-cover border-2 border-blue-600/30 fade-in hover-scale-105 hover:shadow-glow shadow-2xl' 
                            width='500' 
-                           height='300' 
+                           height='500' 
                            src={tutorial_3}
                            alt='Logging sets and reps workout screenshot'
                         />
