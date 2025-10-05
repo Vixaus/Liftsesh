@@ -33,7 +33,7 @@ const Page = ({ onClose }: check) => {
          date: '2025-01-15',
          title: 'Full Release',
          description: 'Liftsesh version 2.00 is now fully released with new features and improvements.',
-         features: ['New Streak System', 'UI/UX Enhancements']
+         features: ['New Streak System', 'Overhaul UI Changes', 'UX Enhancements', 'You Now Can Create Your Own Exercise']
       },
    ]
 
