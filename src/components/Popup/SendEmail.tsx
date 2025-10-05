@@ -107,7 +107,7 @@ const Page = ({ onClose, email, subject, setAlertTable, setStartInterval }: chec
                   <input 
                      readOnly
                      type="text" 
-                     value='liftsesh0@gmail.com'
+                     value='feedback@liftsesh.com'
                      className='flex-1 bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white placeholder-white/50 focus:outline-none focus:border-blue-500/50 transition-colors' 
                   />
                </Box>

@@ -66,7 +66,7 @@ const Page = ({ currentUserId, currentUserEmail, imageUrl }: any) => {
          id: 1,
          title: "Placeholder",
          description: "For any bussiness inquiries, please contact us at",
-         description2: "liftsesh0@gmail.com",
+         description2: "info@liftsesh.com",
          icon: <FitnessCenterIcon sx={{ fontSize: {xs: 26, md: 45}, color: 'white' }} />,
          gradient: "from-blue-900 to-purple-800",
          action: "Buy Now"
@@ -75,7 +75,7 @@ const Page = ({ currentUserId, currentUserEmail, imageUrl }: any) => {
          id: 2,
          title: "Placeholder",
          description: "For any bussiness inquiries, please contact us at",
-         description2: "liftsesh0@gmail.com",
+         description2: "info@liftsesh.com",
          icon: <RestaurantIcon sx={{ fontSize: {xs: 26, md: 45}, color: 'white' }} />,
          gradient: "from-green-800 to-blue-900",
          action: "Buy Now"
@@ -84,7 +84,7 @@ const Page = ({ currentUserId, currentUserEmail, imageUrl }: any) => {
          id: 3,
          title: "Placeholder",
          description: "For any bussiness inquiries, please contact us at",
-         description2: "liftsesh0@gmail.com",
+         description2: "info@liftsesh.com",
          icon: <ShoppingCartIcon sx={{ fontSize: {xs: 26, md: 45}, color: 'white' }} />,
          gradient: "from-gray-800 to-purple-900",
          action: "Buy now"

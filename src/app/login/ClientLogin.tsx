@@ -151,7 +151,7 @@ const Page = ( { session }: any) => {
             setLoadPopup(false)
             setTimeout(() => {
                router.push('/home')
-            }, 1000)
+            }, 2000)
          }
          else{
             setIsLoading(false)

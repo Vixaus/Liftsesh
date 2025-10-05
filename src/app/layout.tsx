@@ -28,7 +28,7 @@ export const metadata = {
       siteName: 'Liftsesh',
       images: [
          {
-            url: `${getBaseUrl()}/images/logo.png`,
+            url: `${getBaseUrl()}/images/og.png`,
             width: 1200,
             height: 630,
             alt: 'Liftsesh Logo',
