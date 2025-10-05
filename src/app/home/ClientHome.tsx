@@ -238,9 +238,9 @@ const Page = ({ currentUserId, currentUserEmail, imageUrl }: any) => {
                />
                </Box>
                
-               <Box className='md:flex-row md:gap-3 md:text-[2.5rem] text-white text-2xl flex flex-col gap-1'>
-                  <span className='font-semibold text-white/80 py-2'>Welcome Back</span>
-                  <span className='font-bold bg-gradient-to-r from-primary-200 to-secondary-100 bg-clip-text text-transparent py-2'>{username}</span>
+               <Box className='md:flex-row md:gap-5 md:text-[2.5rem] text-white text-2xl flex flex-col gap-1 place-items-center'>
+                  <span className='font-semibold text-white/80'>Welcome Back</span>
+                  <span className={`md:text-5xl font-bold bg-gradient-to-r from-primary-200 to-secondary-100 bg-clip-text text-transparent ${username.length >= 12 ? 'text-xl' : 'text-2xl'}`}>{username}</span>
                </Box>
             </Box>
 

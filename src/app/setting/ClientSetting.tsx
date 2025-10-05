@@ -210,7 +210,7 @@ useEffect(()=>{
         <NavBar/>
         <AnimatePresence>
           <motion.div
-            className='md:ml-[75px] h-[calc(100vh-130px)] px-7 py-2 text-white
+            className='md:ml-[75px] h-[calc(100vh-110px)] px-3 py-2 text-white
                         md:h-[calc(100vh-70px)] select-none'
             key='loading'
             initial={{ x: 0, opacity: 0, transition: { duration: 0.5 } }}
@@ -267,7 +267,7 @@ useEffect(()=>{
          <AlertPopup setAlertTable={setAlertTable} alertTable={alertTable} startInterval={startInterval} setStartInterval={setStartInterval}/>
          <AnimatePresence>
          <motion.div
-            className='md:ml-[75px] h-[calc(100vh-130px)] px-7 py-2 text-white
+            className='md:ml-[75px] h-[calc(100vh-110px)] px-3 py-2 text-white
                         md:h-[calc(100vh-100px)] select-none'
             key='page'
             initial={{ x: 0, opacity: 0 , transition: { duration: 0 }}}
@@ -306,7 +306,7 @@ useEffect(()=>{
                         />
                      </Box>
                      <Box className='md:ml-10 md:gap-3 flex flex-col ml-7 gap-2'>
-                        <h2 className='md:text-3xl text-2xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent'>{oldUsername}</h2>
+                        <h2 className={`md:text-3xl ${oldUsername.length >= 12 ? 'text-lg' : 'text-xl'} font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent`}>{oldUsername}</h2>
                         <button 
                            onClick={() => setMoreDetail(!moreDetail)} 
                            className='group flex items-center gap-2 px-3 py-2 w-[130px] rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 transition-all duration-200 backdrop-blur-sm'
