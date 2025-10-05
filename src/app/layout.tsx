@@ -8,8 +8,6 @@ import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 // React Query
 import Providers from './providers'
-// utils
-import { getBaseUrl } from '@/src/utils/getBaseUrl'
 
 // Import and configure the font
 const roboto = Roboto({
@@ -24,11 +22,11 @@ export const metadata = {
    openGraph: {
       title: 'Liftsesh – Free Workout Tracker',
       description: 'Liftsesh is a free online workout tracker and fitness app to log workouts, track progress, and reach your fitness goals. Analyze stats and see results — all for free.',
-      url: `${getBaseUrl()}`,
+      url: `https://www.liftsesh.com`,
       siteName: 'Liftsesh',
       images: [
          {
-            url: `${getBaseUrl()}/images/og.png`,
+            url: `https://www.liftsesh.com/images/og_image.png`,
             width: 1200,
             height: 630,
             alt: 'Liftsesh Logo',
