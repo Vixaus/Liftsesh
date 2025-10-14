@@ -16,7 +16,7 @@ import EmojiEventsOutlinedIcon from '@mui/icons-material/EmojiEventsOutlined';
 import QueryBuilderOutlinedIcon from '@mui/icons-material/QueryBuilderOutlined';
 import QueryStatsIcon from '@mui/icons-material/QueryStats';
 // Components
-import LandingNavbar from '../components/LandingNavbar'
+import LandingNavbar from '../components/Navbar/LandingNavbar'
 
 const Page = () => {
 

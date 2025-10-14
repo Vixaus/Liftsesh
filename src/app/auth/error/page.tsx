@@ -6,7 +6,7 @@ import { useSearchParams } from 'next/navigation'
 // Mui
 import { Box, Button, CircularProgress } from '@mui/material'
 // Components
-import LandingNavbar from '../../../components/LandingNavbar'
+import LandingNavbar from '../../../components/Navbar/LandingNavbar'
 
 function ErrorContent() {
   const searchParams = useSearchParams()

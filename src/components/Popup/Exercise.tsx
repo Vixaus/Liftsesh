@@ -16,7 +16,7 @@ import { useFetchData } from '@/src/app/hooks/useFetchData';
 // Server Action
 import { insert, remove } from '@/src/app/action/supabaseAction';
 // Context
-import { useUIDContext } from '@/src/app/routine/ClientRoutine';
+import { useUIDContext } from '@/src/app/record/routine/ClientRoutine';
 // React Query
 import { useQueryClient } from '@tanstack/react-query';
 
@@ -164,7 +164,7 @@ export default function Exercise({routine_id, routineName, vis, onClose}: check)
       )}
    </AnimatePresence>
    {openAddNew && (
-      <AddNew onClose={() => {setOpenAddNew(false)}} handleAddNew={handleNewExercise} vis={openAddNew} setAlertTable={setAlertTable} setStartInterval={setStartInterval}
+      <AddNew onClose={() => {setOpenAddNew(false)}} handleAddNew={(name) => handleNewExercise(String(name))} vis={openAddNew} setAlertTable={setAlertTable} setStartInterval={setStartInterval}
          title='Add New Exercise' buttonTitle='Confirm' section='Exercise Name' placeholder='Enter An Exercise'
       />
    )}

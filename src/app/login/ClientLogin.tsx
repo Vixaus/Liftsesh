@@ -17,7 +17,7 @@ import LockIcon from '@mui/icons-material/Lock';
 import GoogleIcon from '@mui/icons-material/Google';
 // Components
 import NotiPopup from '../../components/Popup/NotiPopup'
-import LandingNavBar from '../../components/LandingNavbar'
+import LandingNavBar from '../../components/Navbar/LandingNavbar'
 import AlertPopup from '@/src/components/Popup/AlertPopup'
 // Lib
 import { muiTextArea } from '../../lib/muiTextArea';
@@ -145,13 +145,15 @@ const Page = ( { session }: any) => {
       }
   }
 
+
    useEffect(() => {
       const fetchSession = async () => {
          if(session || fetchSes){
-            setLoadPopup(false)
-            setTimeout(() => {
-               router.push('/home')
+            const timer = setTimeout(() => {
+               setLoadPopup(false)
+               router.push('/auth/callback_default')
             }, 2000)
+            return () => clearTimeout(timer)
          }
          else{
             setIsLoading(false)
@@ -159,8 +161,8 @@ const Page = ( { session }: any) => {
       }
       
       fetchSession()
-      console.log("running")
-   }, [fetchSes, router, session])
+   }, [AuthCheck, router, session, fetchSes])
+
   
   if(isLoading){
    return (
@@ -319,7 +321,7 @@ const Page = ( { session }: any) => {
          <NotiPopup vis={loadPopup} message={msg}  type={popupType} onClose={() => {setLoadPopup(false)}}/>
       }
       {forgotPassword &&
-         <AddNew onClose={() => setForgotPassword(false)} vis={forgotPassword} handleAddNew={handleForgotPassword} 
+         <AddNew onClose={() => setForgotPassword(false)} vis={forgotPassword} handleAddNew={(e) => handleForgotPassword(e as string)} 
          section='Enter an email ' title='Reset Password' placeholder='send request to this email' buttonTitle='Send Request'/>
       }
    </>

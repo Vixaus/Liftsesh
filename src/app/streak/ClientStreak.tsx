@@ -15,7 +15,7 @@ import TrendingUpIcon from '@mui/icons-material/TrendingUp';
 import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
 import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
 // Component
-import NavBar from '../../components/NavBar'
+import NavBar from '../../components/Navbar/NavBar'
 import AlertPopup from '../../components/Popup/AlertPopup';
 // Hooks
 import { useAuthListener } from '../hooks/useAuthListener'

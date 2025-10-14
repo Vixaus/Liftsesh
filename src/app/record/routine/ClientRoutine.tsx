@@ -6,16 +6,16 @@ import { AnimatePresence, motion, useInView } from 'framer-motion'
 // Mui
 import { Box, CircularProgress } from '@mui/material'
 // Components
-import NavBar from '../../components/NavBar'
-import WorkoutList from '../../components/WorkoutList'
-import { AddNewButton } from '../../components/AddNewButton'
-import AddNew from '../../components/Popup/AddNew'
+import NavBar from '../../../components/Navbar/NavBar'
+import WorkoutList from '../../../components/WorkoutList'
+import { AddNewButton } from '../../../components/AddNewButton'
+import AddNew from '../../../components/Popup/AddNew'
 import AlertPopup from '@/src/components/Popup/AlertPopup'
 // Hooks
-import { useAuthListener } from '../hooks/useAuthListener'
-import { useFetchData } from '../hooks/useFetchData'
+import { useAuthListener } from '../../hooks/useAuthListener'
+import { useFetchData } from '../../hooks/useFetchData'
 // Server Action
-import { insert, remove } from '../action/supabaseAction'
+import { insert, remove } from '../../action/supabaseAction'
 // React Query
 import { useQueryClient } from '@tanstack/react-query'
 
@@ -110,7 +110,7 @@ const Page = ({ user_id }: any ) => {
             <motion.div
                layout
                className='md:ml-[75px] h-[calc(100vh-110px)] px-3 py-2 text-white
-                           md:h-[calc(100vh-70px)] select-none'
+                           md:px-5 md:h-[calc(100vh-70px)] select-none'
                key='page'
                initial={{ x: 0, opacity: 0}}
                animate={{ x: 0, opacity: 1 }}
@@ -158,7 +158,7 @@ const Page = ({ user_id }: any ) => {
          </AnimatePresence>
          
          {openAddNew && (
-            <AddNew onClose={() => {setOpenAddNew(false)}} handleAddNew={handleAddNew} vis={openAddNew} 
+            <AddNew onClose={() => {setOpenAddNew(false)}} handleAddNew={(name) => handleAddNew(String(name))} vis={openAddNew} 
             title='Add New Routine' buttonTitle='Confirm' section='Routine Name' placeholder='Enter A Routine Name' setAlertTable={setAlertTable} setStartInterval={setStartInterval}/>
          )}
       </userIdContext.Provider>

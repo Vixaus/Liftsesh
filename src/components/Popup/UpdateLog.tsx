@@ -21,13 +21,20 @@ interface check{
 const Page = ({ onClose }: check) => {
 
   const [visible, setVisible] = useState(true)
-  const [version, setVersion] = useState<string>("2.00")
+  const [version, setVersion] = useState<string>("2.10")
   
   const handleCancel = () => {
     setVisible(false)
   }
 
   const updateLogs = [
+   {
+      version: "2.10",
+      date: '2025-01-15',
+      title: 'New Features',
+      description: 'Liftsesh version 2.10 is out with the new bodyweight tracking system.',
+      features: ['New Bodyweight Tracking System', 'UI Changes', 'UX Enhancements']
+   },
       {
          version: "2.00",
          date: '2025-01-15',

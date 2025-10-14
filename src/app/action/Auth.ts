@@ -19,7 +19,6 @@ export const googleLogin = async () => {
    }
    })
 
-
    if(error) {
       console.error('Google OAuth Error:', error)
       return('Failed to login with google')

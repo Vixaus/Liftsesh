@@ -6,7 +6,7 @@ import { Metadata } from 'next'
 // Supabase
 import { createClient } from '@/src/supabase/server'
 // Component
-import ClientHome from './ClientHome'
+import Overview from './ClientOverview'
 
 export const metadata: Metadata = {
    title: "Liftsesh - Home",
@@ -38,6 +38,6 @@ export default async function ProtectedRoute() {
     }
 
    return (
-      <ClientHome imageUrl={src} currentUserId={user.id} currentUserEmail={user.email}/>
+      <Overview imageUrl={src} currentUserId={user.id} currentUserEmail={user.email}/>
    )
 }

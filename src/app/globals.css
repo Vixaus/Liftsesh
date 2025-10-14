@@ -238,3 +238,11 @@ body {
 .fade-in {
   transition: all 0.5s ease-in-out;
 }
+
+.icon-bg {
+  @apply md:size-[30px] size-[28px] rounded-lg flex place-items-center justify-center;
+}
+
+.setting-card {
+  @apply glass w-full rounded-xl px-4 py-4 flex flex-col gap-4 border border-white/10;
+}

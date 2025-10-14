@@ -22,7 +22,7 @@ import { Timestamp } from 'next/dist/server/lib/cache-handlers/types';
 // Server Action
 import { insert, remove, upsert } from '@/src/app/action/supabaseAction';
 // Context 
-import { useUIDContext } from '@/src/app/routine/ClientRoutine';
+import { useUIDContext } from '@/src/app/record/routine/ClientRoutine';
 // React Query
 import { useQueryClient } from '@tanstack/react-query';
 

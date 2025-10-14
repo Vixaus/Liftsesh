@@ -26,19 +26,19 @@ export const upsert = async (table: string, data: object, baseOn: string) => {
       )
       
    if(errorTable){
-      console.log(errorTable)
       return (errorTable)
    }
 }
 
 
-export const update = async (table: string, data: object, eq: string, eqTo: string) => {
+export const update = async (table: string, data: object, eq: string, eqTo: any) => {
    const supabase = await createClient()
 
    const { error } = await supabase
       .from(table)
       .update(data)
       .eq(eq, eqTo)
+      .single()
       
       
    if(error){
@@ -83,7 +83,7 @@ export const remove = async (table: string, eq: string, eqTo: any) => {
       .eq(eq, eqTo)
   
    if(error){
-      return ("Failed to remove data")
+      return (error)
    }
 }
 

@@ -24,7 +24,7 @@ type alert = 'success' | 'info' | 'warning' | 'error'
 
 interface check{
    onClose: () => void
-   handleAddNew?: (name: string) => void
+   handleAddNew?: (name: string | number) => void
    handleNewRecord?: (rep: number, weight: number, note: string) => void
    setAlertTable?: (e: checkAlert[]) => void
    setStartInterval?: (e: boolean) => void
@@ -56,6 +56,7 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
    const [note, setNote] = useState<string>("")
    const [validatedEmail, setValidatedEmail] = useState<boolean>(true)
    const [scrollPosition, setScrollPosition] = useState<number>(0)
+   const [weight, setWeight] = useState<number>(0)
 
    const filteredList = selectList
       .filter((ex) => ex.name.toLowerCase().includes(searchQuery.toLowerCase()))
@@ -78,7 +79,11 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
       }else if(resetPassEmail.trim() && validatedEmail){
          setVisible(false)
          handleAddNew(resetPassEmail)
-      }else{
+      }else if(weight){
+         handleAddNew(weight)
+         setVisible(false)
+      }
+      else{
          setAlertTable?.([{id: Date.now(), message: 'This Field Cant Be Empty', alertType: 'error'}])
          setStartInterval?.(true)
       }
@@ -177,10 +182,10 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
                         <h2 className='md:text-[2rem] text-2xl font-bold text-white'>{title}</h2>
                      </Box>
                      <Box component='form' onSubmit={(e) => {handleSubmit(e)}} className='md:gap-6 mt-6 gap-3 px-3 flex flex-col'>
-                        {title === "Add New Exercise" || title === "Edit Exercise Name" ? (
+                        {title === "Add New Exercise" || title === "Edit Exercise Name"? (
                            createOwnExercise ? (
                              <>
-                                 <InputComponent id='exerciseName' section='Create My Own Exercise' placeholder='Enter An Exercise Name' onChangeValue={setSelectedExercise} 
+                                 <InputComponent id='exerciseName' section='Create My Own Exercise' placeholder='Enter An Exercise Name' onChangeValue={(value) => setSelectedExercise(String(value))} 
                                  closeIcon={() => setCreateOwnExercise(false)} />
                              </>
                            ) : (
@@ -310,14 +315,16 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
                                  />
                               </>
                            )
-                        ) : title == 'Add New Routine' || title === "Edit Routine Name" ? (
+                        ) : title == 'Add New Routine' || title === "Edit Routine Name"? (
                            <>
-                             <InputComponent id='routineName' section="Create My Own Routine" placeholder={placeholder ?? ""} onChangeValue={setRoutineName} />
+                             <InputComponent id='routineName' section="Create My Own Routine" placeholder={placeholder ?? ""} onChangeValue={(value) => setRoutineName(String(value))} />
                            </>
                         ): title == 'Reset Password' ? (
                            <>
                               <InputComponent id='resetPassword' section="Reset Password" placeholder={placeholder ?? ""} onChangeValue={(value) => emailValidation({target: {value}} as React.ChangeEvent<HTMLInputElement>)} validatedEmail={validatedEmail} />
                            </>
+                        ) : title === "Add New Weight"  || title === "Edit Weight" ? (
+                           <InputComponent id='weight' section="Weight" placeholder={placeholder ?? ""} onChangeValue={(value) => setWeight(Number(value))} />
                         ) : (
                            <>
                               <Box className='flex gap-2'>

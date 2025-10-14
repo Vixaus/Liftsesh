@@ -6,17 +6,16 @@ import { Metadata } from 'next'
 // Supabase
 import { createClient } from '@/src/supabase/server'
 // Component
-import ClientRoutine from './ClientRoutine'
+import ClientWeight from './ClientWeight'
 
 export const metadata: Metadata = {
-   title: "Liftsesh - Routine",
-   description: "Start tracking your routine with our routine page."
+   title: "Liftsesh - Weight",
+   description: "Start tracking your weight with our weight page."
  };
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
 export const fetchCache = 'default-no-store'
-
 
 export default async function ProtectedRoute() {
 
@@ -28,6 +27,6 @@ export default async function ProtectedRoute() {
     }
 
    return (
-      <ClientRoutine user_id={user.id}/>
+      <ClientWeight user_id={user.id}/>
    )
 }

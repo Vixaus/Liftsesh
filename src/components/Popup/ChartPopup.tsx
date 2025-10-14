@@ -2,10 +2,8 @@
 
 // React
 import { useEffect, useState } from "react"
-// Supabase
-import { supabase } from "@/src/supabase/client";
 // Date fns
-import { format, parseISO } from 'date-fns';
+import { format, parseISO, subWeeks, subMonths } from 'date-fns';
 // Mui
 import { Box, CircularProgress } from "@mui/material"
 import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
@@ -14,6 +12,10 @@ import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import { LineChart } from '@mui/x-charts/LineChart';
 // Framer Motion
 import { AnimatePresence, motion } from "framer-motion"
+// Components
+import MuiSelect from '@/src/components/MuiSelect'
+// Hooks
+import { useFetchChartData } from '@/src/app/hooks/useFetchData'
 
 interface check {
    vis: boolean
@@ -22,60 +24,86 @@ interface check {
    onClose: () => void
 }
 
+interface checkChartData {
+   created_at: any
+   weight?: number
+   rep?: number
+   volume?: number
+}
+
 const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
 
    const [visible, setVisible] = useState<boolean>(vis)
-   const [loading, setLoading] = useState<boolean>(true)
-   const [timestamp, setTimestamp] = useState<number>(12)
    const [chartType, setChartType] = useState<string>('repNweight')
-   const [chartData, setChartData] = useState<{ created_at: Date; weight?: number; rep?: number, volume?: number}[]>([])
+   const [chartData, setChartData] = useState<checkChartData[]>([])
+   const [timestamp, setTimestamp] = useState<number>(0)
 
 
-   const handleChangeTime = ( e: React.MouseEvent<HTMLElement>, time: number,) => {
+   const { data: FetchedChartData, isLoading } = useFetchChartData<checkChartData[]>({ exercise_id })
+
+   const menuProps = [
+      {value: '-1', label: 'A Week'}, 
+      {value: '1', label: '1 Month'},
+      {value: '3', label: '3 Months'},
+      {value: '6', label: '6 Months'},
+      {value: '12', label: '1 Year'},
+      {value: '0', label: 'All'},
+   ]
+
+
+
+
+   const handleChangeTime = ( e: any) => {
       e.preventDefault()
-      if (!time) return
-      setTimestamp(time)
+      setTimestamp(Number(e.target.value))
    }  
 
-    const handleChangeChart = ( e: React.MouseEvent<HTMLElement>, chart: string,) => {
+   const handleChangeChart = ( e: React.MouseEvent<HTMLElement>, chart: string,) => {
       e.preventDefault()
       if (!chart) return
       setChartType(chart)
    }  
 
    useEffect(() => {
+
+      const handleFilterChart = (e:any) => {
+         if(isLoading) return
+         if(e === 0){
+            return(FetchedChartData)
+         }else if(e === -1){
+            const week = new Date(subWeeks(new Date(), 1))
+            const filtered = FetchedChartData.filter((e) => new Date(e.created_at) >= week) || []
+
+            return(filtered)
+         }else{
+            const month = new Date(subMonths(new Date(), Number(e)))
+            const filtered = FetchedChartData.filter((e) => new Date(e.created_at) >= month) || []
+            return(filtered)
+         }
+      }
+
       const fetchData = async () => {
 
-         setLoading(true)
+         if(isLoading) return
 
-         const month = new Date();
-         month.setMonth(month.getMonth() - timestamp);
-         const { data, error } = await supabase
-            .from('exercise_log')
-            .select('*')
-            .eq('exercise_id', exercise_id)
-            .gte('created_at', month.toISOString())
-            .order('created_at', { ascending: true });
-
-         if (error) {
-            return
-         }
-
+         const filteredData = handleFilterChart(timestamp)
+         if(!filteredData) return
+         
          if(chartType === 'repNweight'){
-            const parsedData = data.map((d) => ({
-               created_at: parseISO(d.created_at),
-               weight: Number(d.weight),
-               rep: Number(d.rep)
-            }))
+             const parsedData = filteredData?.map((d) => ({
+                created_at: parseISO(d.created_at),
+                weight: Number(d.weight) || 0,
+                rep: Number(d.rep) || 0
+             })).filter(d => !isNaN(d.weight) && !isNaN(d.rep))
 
-            parsedData.sort((a, b) => a.created_at.getTime() - b.created_at.getTime())
+            parsedData?.sort((a, b) => a.created_at.getTime() - b.created_at.getTime())
 
             setChartData(parsedData)
          }
          else if (chartType === 'volume') {
             const volumeByDay = new Map<string, number>();
 
-            data.forEach((d) => {
+            filteredData?.forEach((d) => {
                const dayKey = format(parseISO(d.created_at), 'yyyy-MM-dd')
                const vol = Number(d.weight) * Number(d.rep);
                volumeByDay.set(dayKey, (volumeByDay.get(dayKey) || 0) + vol)
@@ -83,7 +111,7 @@ const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
 
             const calculated = Array.from(volumeByDay.entries()).map(([day, vol]) => ({
                created_at: parseISO(day),
-               volume: vol,
+               volume: vol || 0,
             }))
 
             calculated.sort((a, b) => a.created_at.getTime() - b.created_at.getTime())
@@ -92,11 +120,10 @@ const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
          }
 
 
-         setLoading(false)
       }
 
       fetchData()
-   }, [exercise_id, timestamp, chartType])
+   }, [exercise_id, chartType, FetchedChartData, isLoading, timestamp])
 
 
    return (
@@ -106,7 +133,7 @@ const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
                   <motion.div
                      layout
                      onClick={(e) => {e.stopPropagation()}}
-                     className='2xl:w-[750px] md:w-[700px] md:p-8 md:h-[620px] w-[350px] h-[520px] py-6 px-4 rounded-2xl bg-gray-800 flex flex-col text-white shadow-modern' 
+                     className='2xl:w-[750px] md:w-[700px] md:p-8 md:h-[620px] w-[350px] h-[520px] py-6 px-4 rounded-2xl bg-[#0E1E37] flex flex-col text-white shadow-modern' 
                      key='chart'
                      initial={{ y: 100, opacity: 0, scale: 0.95 }}
                      animate={{ y: 0, opacity: 1, scale: 1 }}
@@ -121,50 +148,14 @@ const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
                      </Box>
 
                      <Box className='flex flex-col place-items-center gap-5'>
-                        <ToggleButtonGroup
-                           color="primary"
-                           value={timestamp}
-                           exclusive
-                           onChange={handleChangeTime}
-                           aria-label="timestamp"
-                           sx={{
-                              '& .MuiToggleButton-root': {
-                                 color: 'white',
-                                 borderColor: 'rgba(255, 255, 255, 0.2)',
-                                 backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                                 borderRadius: '12px',
-                                 margin: '0 4px',
-                                 padding: '8px 16px',
-                                 fontWeight: '600',
-                                 transition: 'all 0.3s ease',
-                                 '&:hover': {
-                                    backgroundColor: 'rgba(66, 165, 245, 0.2)',
-                                    borderColor: 'rgba(66, 165, 245, 0.5)',
-                                    transform: 'translateY(-2px)',
-                                    boxShadow: '0 4px 12px rgba(66, 165, 245, 0.3)'
-                                 },
-                                 '&.Mui-selected': {
-                                    backgroundColor: 'linear-gradient(135deg, #42a5f5 0%, #1976d2 100%)',
-                                    borderColor: '#42a5f5',
-                                    color: 'white',
-                                    boxShadow: '0 4px 12px rgba(66, 165, 245, 0.4)',
-                                    '&:hover': {
-                                       backgroundColor: 'linear-gradient(135deg, #1976d2 0%, #1565c0 100%)'
-                                    }
-                                 }
-                              }
-                           }}
-                        >
-                           <ToggleButton value={1}>1M</ToggleButton>
-                           <ToggleButton value={3}>3M</ToggleButton>
-                           <ToggleButton value={6}>6M</ToggleButton>
-                           <ToggleButton value={12}>1Y</ToggleButton>
-                        </ToggleButtonGroup>
+                        <Box className='flex w-full justify-start'>
+                           <MuiSelect onChange={handleChangeTime} defaultValue='0' menuProps={menuProps} />
+                        </Box>
 
                         <Box className='md:h-[380px] md:py-4 w-full flex justify-center rounded-2xl h-[280px] py-2 glass-dark shadow-modern'>
-                           {chartType === 'repNweight' && !loading ? (
+                           {chartType === 'repNweight' && !isLoading ? (
                               <LineChart
-                                 dataset={chartData}
+                                 dataset={chartData as any}
                                  xAxis={[{
                                     scaleType: 'time',
                                     dataKey: 'created_at',
@@ -177,17 +168,11 @@ const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
                                     { 
                                        id: 'weight', 
                                        min: 0, 
-                                       label: 'Weight (kg)',
-                                       labelStyle: { fontSize: 14, fill: 'white', fontWeight: '700' },
-                                       tickLabelStyle: { fontSize: 12, fill: 'rgba(255, 255, 255, 0.8)' }
                                     },       
                                     { 
                                        id: 'reps',   
                                        min: 0, 
-                                       label: 'Reps', 
                                        position: 'right',
-                                       labelStyle: { fontSize: 14, fill: 'white', fontWeight: '700' },
-                                       tickLabelStyle: { fontSize: 12, fill: 'rgba(255, 255, 255, 0.8)' }
                                     }
                                  ]}
 
@@ -213,8 +198,8 @@ const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
                                  ]}
 
                                  margin={{
-                                    left: 20,
-                                    right: 20,
+                                    left: 0,
+                                    right: 0,
                                     top: 20,
                                     bottom: 0,
                                  }}
@@ -245,10 +230,10 @@ const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
                                  }}
                               />
 
-                           ) : chartType === 'volume' && !loading ? (
+                           ) : chartType === 'volume' && !isLoading ? (
                               
                               <LineChart
-                                 dataset={chartData}
+                                 dataset={chartData as any}
                                  xAxis={[{
                                     scaleType: 'time',
                                     dataKey: 'created_at',
@@ -256,15 +241,6 @@ const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
                                     valueFormatter: (v) => format(v as Date, 'd MMM yy'),
                                     tickLabelStyle: { fontSize: 12, fill: 'rgba(255, 255, 255, 0.8)' }
                                  }]}
-
-                                 yAxis={[
-                                    { 
-                                       min: 0, 
-                                       label: 'Volume',
-                                       labelStyle: { fontSize: 14, fill: 'white', fontWeight: '700' },
-                                       tickLabelStyle: { fontSize: 12, fill: 'rgba(255, 255, 255, 0.8)' }
-                                    },       
-                                 ]}
 
                                  series={[
                                     {
@@ -276,8 +252,8 @@ const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
                                  ]}
 
                                  margin={{
-                                    left: 20,
-                                    right: 40,
+                                    left: 10,
+                                    right: 20,
                                     top: 20,
                                     bottom: 0,
                                  }}
@@ -298,7 +274,10 @@ const ChartPopup = ({ vis, exercise_id, exerciseName, onClose } :check) => {
                                        backdropFilter: 'blur(10px) !important',
                                        boxShadow: '0 8px 32px rgba(0, 0, 0, 0.5) !important'
                                     },
-                                    '& .MuiChartsLine-root':      { strokeWidth: 3 },
+                                    '& .MuiChartsLine-root':      { 
+                                       strokeWidth: 3,
+                                       '&:hover': { stroke: 'white !important', strokeWidth: 4 }
+                                    },
                                     '& .MuiChartsMark-root':      { 
                                        fill: 'white !important',
                                        stroke: 'white !important',

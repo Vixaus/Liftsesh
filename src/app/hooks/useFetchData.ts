@@ -131,14 +131,19 @@ export function useFetchUserProfile<T extends object | undefined>({currentUserId
       // Fetch username
       const { data: usernameData } = await supabase
          .from('user_profile')
-         .select('username, email')
+         .select('*')
          .eq('user_id', currentUserId)
          .maybeSingle()
       
       const username = await usernameData?.username
       const oldUsername = await username
+      const userEmail = await usernameData?.email
+      const current_weight = await usernameData?.current_weight
+      const goal_weight = await usernameData?.goal_weight
+
+      console.log(current_weight)
       
-      return { username, oldUsername, userEmail: usernameData?.email }
+      return { username, oldUsername, userEmail, current_weight, goal_weight }
    }
    
 
@@ -156,13 +161,14 @@ export function useFetchUserProfile<T extends object | undefined>({currentUserId
 
 export function useFetchUserSetting<T extends object | undefined>(){
 
-   const { data } = useQuery({
+   const { data, isLoading } = useQuery({
       queryKey: ['user_setting'],
       queryFn: async () => {
          const { data, error } = await supabase
          .from('user_setting')
          .select('*')
          .maybeSingle()
+         
 
          if(error){
             throw error
@@ -176,5 +182,32 @@ export function useFetchUserSetting<T extends object | undefined>(){
       refetchOnReconnect: false,
    })
 
-   return { data: data as T }
+   return { data: data as T, isLoading }
+}
+
+export function useFetchChartData<T extends object | undefined>({ exercise_id } : any){
+
+   const { data, isLoading } = useQuery({
+      queryKey: ['exercise_log'],
+      queryFn: async () => {
+         const { data, error } = await supabase
+         .from('exercise_log')
+         .select('*')
+         .eq('exercise_id', exercise_id)
+         .order('created_at', { ascending: true })
+         
+
+         if(error){
+            throw error
+         }
+
+         return data
+      },
+      staleTime: 1000 * 60,
+      gcTime: 1000 * 60 * 60,
+      refetchOnWindowFocus: false,
+      refetchOnReconnect: false,
+   })
+
+   return { data: data as T, isLoading }
 }

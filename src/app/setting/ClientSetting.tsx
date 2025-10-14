@@ -8,8 +8,10 @@ import { supabase } from '@/src/supabase/client';
 // Framer Motion
 import { AnimatePresence, motion } from 'framer-motion'
 // Mui
-import { Box, Skeleton } from '@mui/material'
+import { Box, Skeleton, TextField, IconButton, Tooltip } from '@mui/material'
 import EditIcon from '@mui/icons-material/Edit';
+import CheckIcon from '@mui/icons-material/Check';
+import CloseIcon from '@mui/icons-material/Close';
 import TipsAndUpdatesIcon from '@mui/icons-material/TipsAndUpdates';
 import FormatListNumberedIcon from '@mui/icons-material/FormatListNumbered';
 import RestartAltIcon from '@mui/icons-material/RestartAlt';
@@ -17,18 +19,18 @@ import LogoutIcon from '@mui/icons-material/Logout';
 // import MonitorWeightIcon from '@mui/icons-material/MonitorWeight';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import SettingsSuggestIcon from '@mui/icons-material/SettingsSuggest';
-import { Select, SelectChangeEvent } from '@mui/material';
-import { MenuItem } from '@mui/material';
 // // Component
 import ConfirmPopup from '../../components/Popup/ConfirmPopup'
-import NavBar from '../../components/NavBar';
-import ProfileDetail from '../../components/ProfileDetail';
+import NavBar from '../../components/Navbar/NavBar';
+import ProfileDetail from '../../components/Setting/ProfileDetail';
 import AlertPopup from '@/src/components/Popup/AlertPopup';
 import UpdateLog from '@/src/components/Popup/UpdateLog';
 import SendEmail from '@/src/components/Popup/SendEmail';
+import MuiSelect from '@/src/components/MuiSelect';
+import SettingCard from '@/src/components/Setting/SettingCard';
 // Hooks
 import { useAuthListener } from '../hooks/useAuthListener';
-import { useFetchUserProfile } from '../hooks/useFetchData';
+import { useFetchUserProfile, useFetchUserSetting } from '../hooks/useFetchData';
 // Server Action
 import { upload, upsert } from '@/src/app/action/supabaseAction';
 import { format } from 'date-fns';
@@ -45,6 +47,12 @@ interface checkAlert {
 interface userData {
    username: string
    oldUsername: string
+   goal_weight: number
+   unit_measure: string
+}
+
+interface userSetting {
+   unit_measure: string
 }
 
 const Page = ({currentUserId, currentUserEmail, createdAt, imgUrl}: any) => {
@@ -63,15 +71,21 @@ const Page = ({currentUserId, currentUserEmail, createdAt, imgUrl}: any) => {
    const [visibleSendEmail, setVisibleSendEmail] = useState<boolean>(false)
    const [emailSubject, setEmailSubject] = useState<string>('')
    const [imageUrl, setImageUrl] = useState<string>(imgUrl)
+   const [goalWeight, setGoalWeight] = useState<number>(0)
+   const [editGoalWeight, setEditGoalWeight] = useState<boolean>(false)
+   const [tempGoalWeight, setTempGoalWeight] = useState<number>(0)
    
    const queryClient = useQueryClient()
 
    const { data: userData, isLoading } = useFetchUserProfile<userData>({currentUserId, createdAt})
+   const { data: userSetting, isLoading: isLoadingUserSetting } = useFetchUserSetting<userSetting>()
 
    useEffect(()=>{
       if(userData){
          setOldUsername(userData?.oldUsername || currentUserEmail.split("@")[0])
          setNewUsername(userData?.oldUsername || currentUserEmail.split("@")[0])
+         setGoalWeight(userData?.goal_weight || 0)
+         setTempGoalWeight(userData?.goal_weight || 0)
       }
    },[userData, currentUserEmail])
 
@@ -122,17 +136,19 @@ const handleEditUser = async () => {
     const error = await upsert('user_profile', {username: newUsername, email: currentUserEmail, user_id: currentUserId}, 'email')
 
    if(error){
-      setAlertTable((e) => [...e, {id: Date.now(), message: 'Failed to update a new user name', alertType: 'error'}])
+      setAlertTable((e) => [...e, {id: Date.now(), message: error.code === '23505' ? 'Username already exists' : 'Failed to update a new username', alertType: 'error'}])
+      setEditUsername(false)
+      setStartInterval(true)
+      return
    }
    else{
       setAlertTable((e) => [...e, {id: Date.now(), message: 'Successfully updated a new username', alertType: 'success'}])
+      setEditUsername(false)
+      setStartInterval(true)
+      queryClient.invalidateQueries({ queryKey: ['user_profile'] })
+      setOldUsername(newUsername)
+      return
    }
-
-   queryClient.invalidateQueries({ queryKey: ['user_profile'] })
-
-   setStartInterval(true)
-   setOldUsername(newUsername)
-   setEditUsername(false)
 }
 
 const handleLogout = async () => {
@@ -159,7 +175,7 @@ const handleResetStreak = async () => {
    queryClient.invalidateQueries({ queryKey: ['streak'] })
 }
 
-const handleUpdateUnitMeasurement = async (e: React.ChangeEvent<HTMLInputElement> | SelectChangeEvent<string>) => {
+const handleUpdateUnitMeasurement = async (e: any) => {
    const error = await upsert('user_setting', {unit_measure: e.target.value, user_id: currentUserId}, 'user_id')
 
    if(error){
@@ -180,6 +196,37 @@ const handleSendEmail = (e: any) => {
    else if(e.currentTarget.id === 'request'){   
       setEmailSubject('Liftsesh Feature Request')
    }
+}
+
+const handleSaveGoalWeight = async () => {
+   if(tempGoalWeight === goalWeight){
+      setEditGoalWeight(false)
+      return
+   }
+   
+   if(tempGoalWeight <= 0) {
+      setAlertTable((e) => [...e, {id: Date.now(), message: 'Goal weight must be greater than 0', alertType: 'error'}])
+      setStartInterval(true)
+      return
+   }
+
+   const error = await upsert('user_profile', {goal_weight: tempGoalWeight, user_id: currentUserId}, 'user_id')
+   
+   if(error){
+      setAlertTable((e) => [...e, {id: Date.now(), message: 'Failed to update goal weight', alertType: 'error'}])
+   }
+   else{
+      setAlertTable((e) => [...e, {id: Date.now(), message: 'Successfully updated goal weight', alertType: 'success'}])
+      setGoalWeight(tempGoalWeight)
+      setEditGoalWeight(false)
+   }
+   queryClient.invalidateQueries({ queryKey: ['user_profile'] })
+   setStartInterval(true)
+}
+
+const handleCancelGoalWeight = () => {
+   setTempGoalWeight(goalWeight)
+   setEditGoalWeight(false)
 }
 
 useEffect(()=>{
@@ -204,14 +251,14 @@ useEffect(()=>{
 
    useAuthListener()
 
-  if (isLoading) {
+  if (isLoading || isLoadingUserSetting) {
     return (
       <>
         <NavBar/>
         <AnimatePresence>
           <motion.div
             className='md:ml-[75px] h-[calc(100vh-110px)] px-3 py-2 text-white
-                        md:h-[calc(100vh-70px)] select-none'
+                        md:px-5 md:h-[calc(100vh-70px)] select-none'
             key='loading'
             initial={{ x: 0, opacity: 0, transition: { duration: 0.5 } }}
             animate={{ x: 0, opacity: 1 }}
@@ -268,12 +315,12 @@ useEffect(()=>{
          <AnimatePresence>
          <motion.div
             className='md:ml-[75px] h-[calc(100vh-110px)] px-3 py-2 text-white
-                        md:h-[calc(100vh-100px)] select-none'
+                        md:px-5 md:h-[calc(100vh-70px)] select-none'
             key='page'
             initial={{ x: 0, opacity: 0 , transition: { duration: 0 }}}
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: 0, opacity: 0, transition: { duration: 0.5 } }}
-         >
+         > 
             <h1 className='md:text-[2rem] text-[1.6rem] font-bold mb-2 text-white'>Setting</h1>
             <Box className='flex flex-col h-full w-full glass-blue rounded-2xl p-3 overflow-auto custom-scrollbar shadow-modern '>
                <Box className={`md:h-[200px] md:justify-start flex place-items-center justify-center glass h-[150px] w-full ${moreDetail? "rounded-t-xl" : "rounded-xl"} py-4`}>
@@ -357,13 +404,9 @@ useEffect(()=>{
                
                {/* Setting Menu */}
                <Box className='flex flex-col w-full gap-4 mt-4'>
-                  
+                                    
                   {/* Account Settings */}
-                  <Box className='glass w-full rounded-xl px-4 py-4 flex flex-col gap-4 border border-white/10'>
-                     <Box className='flex items-center gap-2 mb-2'>
-                        <Box className='w-1 h-6 bg-gradient-to-b from-red-400 to-red-500 rounded-full'></Box>
-                        <h3 className='text-lg font-semibold text-white'>Account Management</h3>
-                     </Box>
+                  <SettingCard title='Account Management' color='from-red-400 to-red-500'>
                      <Box className='grid grid-cols-1 md:grid-cols-3 gap-3'>
                         <button onClick={() => handleRemoveAllRoutine()} className='group flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-gradient-to-br from-red-500/10 to-red-600/10 hover:from-red-500/20 hover:to-red-600/20 border border-red-500/20 hover:border-red-500/40 transition-all duration-200 backdrop-blur-sm'>
                            <FormatListNumberedIcon sx={{ fontSize: 20, color: '#ef4444' }} />
@@ -384,88 +427,194 @@ useEffect(()=>{
                            </span>
                         </button>
                      </Box>
-                  </Box>
+                  </SettingCard>
 
                   {/* Preferences */}
-                  <Box className='glass w-full rounded-xl px-4 py-4 flex flex-col gap-4 border border-white/10'>
-                     <Box className='flex items-center gap-2 mb-2'>
-                        <Box className='w-1 h-6 bg-gradient-to-b from-blue-400 to-cyan-400 rounded-full'></Box>
-                        <h3 className='text-lg font-semibold text-white'>Preferences</h3>
-                     </Box>
-                     <Box className='flex flex-col md:flex-row md:items-center gap-4'>
-                        <h5 className='text-white text-base font-medium'>Unit Measurement</h5>
-                        <Select
-                           onChange={(e) => {
-                              handleUpdateUnitMeasurement(e)
-                           }}
-                           sx={{
-                              backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                              borderRadius: '12px',
-                              border: '1px solid rgba(255, 255, 255, 0.1)',
-                              boxShadow: '0 8px 32px rgba(0, 0, 0, 0.2)',
-                              minWidth: 150,
-                              '& .MuiOutlinedInput-notchedOutline': {
-                                 borderColor: 'rgba(255, 255, 255, 0.2)',
-                              },
-                              '&:hover .MuiOutlinedInput-notchedOutline': {
-                                 borderColor: 'rgba(255, 255, 255, 0.3)',
-                              },
-                              '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-                                 borderColor: '#42a5f5',
-                              },
-                              '& .MuiSvgIcon-root': {
-                                 color: 'white',
-                              },
-                              '& .MuiSelect-select': {
-                                 padding: '12px 14px',
-                                 color: 'white',
-                                 fontSize: '14px',
-                                 fontWeight: '500'
-                              }
-                           }}
-                           defaultValue='kg'
-                           MenuProps={{
-                              PaperProps: {
-                                 sx: {
-                                    backgroundColor: 'rgba(30, 30, 30, 0.95)',
-                                    backdropFilter: 'blur(20px)',
-                                    borderRadius: '12px',
-                                    border: '1px solid rgba(255, 255, 255, 0.1)',
-                                    boxShadow: '0 20px 40px rgba(0, 0, 0, 0.3)',
-                                    '& .MuiMenuItem-root': {
-                                       color: 'white',
-                                       fontSize: '14px',
-                                       fontWeight: '500',
-                                       padding: '12px 16px',
-                                       borderRadius: '8px',
-                                       margin: '4px 8px',
-                                       transition: 'all 0.3s ease',
-                                       '&:hover': {
-                                          backgroundColor: 'rgba(66, 165, 245, 0.15)',
-                                          transform: 'translateY(-1px)',
-                                       },
-                                       '&.Mui-selected': {
-                                          backgroundColor: 'rgba(66, 165, 245, 0.25)',
-                                          color: '#42a5f5',
-                                          fontWeight: '600',
-                                       }
-                                    }
-                                 }
-                              }
-                           }}
-                        >
-                           <MenuItem value='kg'>Kilograms (kg)</MenuItem>
-                           <MenuItem value='lbs'>Pounds (lbs)</MenuItem>
-                        </Select>
-                     </Box>
-                  </Box>
+                  <SettingCard title='Preferences' color='from-blue-400 to-cyan-400'>
+                     <motion.div 
+                        className='group relative'
+                     >
+                        <Box className='flex flex-col gap-3 p-4 rounded-xl bg-white/5 border border-white/10 hover:border-white/20 transition-all duration-200'>
+                           <Box className='flex gap-3 flex-1'>
+                              <Box className='w-8 h-8 rounded-full bg-gradient-to-r from-blue-400 to-cyan-400 flex items-center justify-center'>
+                                 <span className='text-white font-bold text-sm'>U</span>
+                              </Box>
+                              <Box className='flex-1'>
+                                 <h3 className='text-base font-bold text-white mb-1'>Unit Measurement</h3>
+                              </Box>
+                           </Box>
+                           
+                           <Box className='flex items-center gap-2'>
+                              <MuiSelect 
+                                 onChange={handleUpdateUnitMeasurement} 
+                                 value={userSetting?.unit_measure || 'kg'}
+                                 menuProps={[
+                                    {value: 'kg', label: 'Kilograms (kg)'}, 
+                                    {value: 'lbs', label: 'Pounds (lbs)'}
+                                 ]} 
+                              />
+                           </Box>
+                        </Box>
+                     </motion.div>
+                  </SettingCard>
+
+                  {/* Goal */}
+                  <SettingCard title='Goal' color='from-green-400 to-green-500'>
+                     <motion.div 
+                        className='group relative'
+                     >
+                        <Box className='flex items-center gap-3 p-4 rounded-xl bg-white/5 border border-white/10 hover:border-white/20 transition-all duration-200'>
+                           <Box className='flex items-center gap-3 flex-1'>
+                              <Box className='w-8 h-8 rounded-full bg-gradient-to-r from-green-400 to-green-500 flex items-center justify-center'>
+                                 <span className='text-white font-bold text-sm'>G</span>
+                              </Box>
+                              <Box className='flex-1'>
+                                 <h3 className='text-sm font-medium text-white/70 mb-1'>Goal Weight</h3>
+                                 <AnimatePresence mode="wait">
+                                    {editGoalWeight ? (
+                                       <Box>
+                                          <TextField
+                                             type='number'
+                                             value={tempGoalWeight === 0 ? '' : tempGoalWeight}
+                                             onChange={(e) => setTempGoalWeight(e.target.value === '' ? 0 : Number(e.target.value))}
+                                             placeholder="Enter goal weight"
+                                             variant="outlined"
+                                             size="small"
+                                             autoFocus
+                                             slotProps={{
+                                                htmlInput: {
+                                                   style: { 
+                                                      color: 'white',
+                                                      fontSize: '16px',
+                                                      fontWeight: '500'
+                                                   }
+                                                }
+                                             }}
+                                             sx={{
+                                                width: '100%',
+                                                '& .MuiOutlinedInput-root': {
+                                                   backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                                                   borderColor: 'rgba(34, 197, 94, 0.3)',
+                                                   '&:hover': {
+                                                      borderColor: 'rgba(34, 197, 94, 0.5)',
+                                                   },
+                                                   '&.Mui-focused': {
+                                                      borderColor: '#22c55e',
+                                                      backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                                                   },
+                                                   '& fieldset': {
+                                                      borderColor: 'rgba(34, 197, 94, 0.3)',
+                                                   },
+                                                   '&:hover fieldset': {
+                                                      borderColor: 'rgba(34, 197, 94, 0.5)',
+                                                   },
+                                                   '&.Mui-focused fieldset': {
+                                                      borderColor: '#22c55e',
+                                                   },
+                                                },
+                                                '& .MuiInputLabel-root': {
+                                                   color: 'rgba(255, 255, 255, 0.7)',
+                                                   '&.Mui-focused': {
+                                                      color: '#22c55e',
+                                                   },
+                                                },
+                                                '& input[type=number]': {
+                                                   MozAppearance: 'textfield',
+                                                },
+                                                '& input[type=number]::-webkit-outer-spin-button': {
+                                                   WebkitAppearance: 'none',
+                                                   margin: 0,
+                                                },
+                                                '& input[type=number]::-webkit-inner-spin-button': {
+                                                   WebkitAppearance: 'none',
+                                                   margin: 0,
+                                                },
+                                             }}
+                                          />
+                                       </Box>
+                                    ) : (
+                                       <Box>
+                                          <span className='text-lg font-semibold text-white'>
+                                             {goalWeight > 0 ? `${goalWeight} ${userSetting?.unit_measure}` : 'Not set'}
+                                          </span>
+                                       </Box>
+                                    )}
+                                 </AnimatePresence>
+                              </Box>
+                           </Box>
+                           
+                           <Box className='flex items-center gap-2'>
+                                 {editGoalWeight ? (
+                                    <Box>
+                                       <Tooltip title="Save goal weight">
+                                          <IconButton
+                                             onClick={handleSaveGoalWeight}
+                                             size="small"
+                                             className='bg-green-500/20 hover:bg-green-500/30 border border-green-500/30 hover:border-green-500/50'
+                                             sx={{ 
+                                                color: '#10b981',
+                                                '&:hover': { 
+                                                   backgroundColor: 'rgba(16, 185, 129, 0.2)',
+                                                   transform: 'scale(1.05)'
+                                                }
+                                             }}
+                                          >
+                                             <CheckIcon sx={{ fontSize: 18 }} />
+                                          </IconButton>
+                                       </Tooltip>
+                                       <Tooltip title="Cancel">
+                                          <IconButton
+                                             onClick={handleCancelGoalWeight}
+                                             size="small"
+                                             className='bg-red-500/20 hover:bg-red-500/30 border border-red-500/30 hover:border-red-500/50'
+                                             sx={{ 
+                                                color: '#ef4444',
+                                                '&:hover': { 
+                                                   backgroundColor: 'rgba(239, 68, 68, 0.2)',
+                                                   transform: 'scale(1.05)'
+                                                }
+                                             }}
+                                          >
+                                             <CloseIcon sx={{ fontSize: 18 }} />
+                                          </IconButton>
+                                       </Tooltip>
+                                    </Box>
+                                 ) : (
+                                    <motion.div
+                                       key="edit-button"
+                                       initial={{ opacity: 0, x: 10 }}
+                                       animate={{ opacity: 1, x: 0 }}
+                                       exit={{ opacity: 0, x: 10 }}
+                                       transition={{ duration: 0.2 }}
+                                    >
+                                       <Tooltip title="Edit goal weight">
+                                          <IconButton
+                                             onClick={() => {
+                                                setTempGoalWeight(goalWeight)
+                                                setEditGoalWeight(true)
+                                             }}
+                                             size="small"
+                                             className='bg-green-500/20 hover:bg-green-500/30 border border-green-500/30 hover:border-green-500/50 transition-all duration-200'
+                                             sx={{ 
+                                                color: '#22c55e',
+                                                '&:hover': { 
+                                                   backgroundColor: 'rgba(34, 197, 94, 0.2)',
+                                                   transform: 'scale(1.05)'
+                                                }
+                                             }}
+                                          >
+                                             <EditIcon sx={{ fontSize: 18 }} />
+                                          </IconButton>
+                                       </Tooltip>
+                                    </motion.div>
+                                 )}
+                           </Box>
+                        </Box>
+                     </motion.div>
+                  </SettingCard>
 
                   {/* Support */}
-                  <Box className='glass w-full rounded-xl px-4 py-4 flex flex-col gap-4 border border-white/10'>
-                     <Box className='flex items-center gap-2 mb-2'>
-                        <Box className='w-1 h-6 bg-gradient-to-b from-cyan-400 to-blue-400 rounded-full'></Box>
-                        <h3 className='text-lg font-semibold text-white'>Support & Help</h3>
-                     </Box>
+                  <SettingCard title='Support & Help' color='from-cyan-400 to-blue-400'>
                      <Box className='flex flex-col md:flex-row gap-3'>
                         <button onClick={() => setVisibleUpdateLog(true)} className='group flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-gradient-to-br from-blue-500/10 to-cyan-500/10 hover:from-blue-500/20 hover:to-cyan-500/20 border border-blue-500/20 hover:border-blue-500/40 transition-all duration-200 backdrop-blur-sm'>
                            <TipsAndUpdatesIcon sx={{ fontSize: 20, color: '#06b6d4' }} />
@@ -486,8 +635,8 @@ useEffect(()=>{
                            </span>
                         </button>
                      </Box>
-                  </Box>
-
+                  </SettingCard>
+               
                </Box>
             </Box>
          </motion.div>

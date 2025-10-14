@@ -8,7 +8,7 @@ import { InputAdornment } from '@mui/material';
 interface InputComponentProps {
    section: string
    placeholder: string
-   onChangeValue: (value: string) => void
+   onChangeValue: (value: string | number) => void
    id: string
    validatedEmail?: boolean
    closeIcon?: () => void

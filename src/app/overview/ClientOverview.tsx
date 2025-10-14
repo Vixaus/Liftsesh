@@ -17,15 +17,11 @@ import { Autoplay, Pagination } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
 // Components
-import NavBar from '../../components/NavBar'
+import NavBar from '../../components/Navbar/NavBar'
 import WorkoutList from '../../components/WorkoutList'
-// Hooks
-import { upsert } from '../action/supabaseAction';
 import { useAuthListener } from '../hooks/useAuthListener';
 //Lib
 import { useFetchData, useFetchUserProfile, useFetchStreak } from '../hooks/useFetchData';
-// React Query
-import { useQueryClient } from '@tanstack/react-query';
 
 const title = 'md:text-[2rem] md:-top-5 md:-translate-y-5 absolute -top-4 -translate-y-4 ml-1 text-xl font-bold'
 
@@ -56,9 +52,8 @@ interface AdItem {
 
 const Page = ({ currentUserId, currentUserEmail, imageUrl }: any) => {
 
-   const [username, setUsername] = useState<string>('')
    const [streakProgress, setStreakProgress] = useState<number>(0)
-   const queryClient = useQueryClient()
+   const [user, setUser] = useState<string>(currentUserEmail.split("@")[0])
 
    // ads mock data
    const adsData: AdItem[] = [
@@ -113,17 +108,6 @@ const Page = ({ currentUserId, currentUserEmail, imageUrl }: any) => {
             isLoading: isLoadingUser 
          } = useFetchUserProfile<userData>({currentUserId})
          
-  {/*Create user profile for new user */}
-   useEffect(()=>{ 
-      if(!userData) return
-      if(!userData.userEmail && routineList.length === 0){
-         upsert('user_profile', {username: currentUserEmail.split("@")[0], user_id: currentUserId, email: currentUserEmail}, 'user_id')
-         upsert('user_setting', {user_id: currentUserId, unit_measure: 'kg'}, 'user_id')
-         upsert('routine', {routine_name: 'My First Routine', user_id: currentUserId}, 'routine_name')
-         queryClient.invalidateQueries({ queryKey: ['routine', currentUserId] })
-      }
-      setUsername(userData?.username || currentUserEmail.split("@")[0])
-   }, [ userData, currentUserEmail, currentUserId, queryClient, routineList ])
 
    const { data: streakData  } = useFetchStreak<checkStreak>()
 
@@ -147,6 +131,11 @@ const Page = ({ currentUserId, currentUserEmail, imageUrl }: any) => {
       setStreakProgress(progress)
    }, [streakData])
 
+   useEffect(() => {
+      if(userData?.username) {
+         setUser(userData.username)
+      }
+   }, [userData])
 
    useAuthListener()
 
@@ -165,8 +154,8 @@ const Page = ({ currentUserId, currentUserEmail, imageUrl }: any) => {
             exit={{ x: 0, opacity: 1}}
           >
 
-            <Box className='flex place-items-center gap-5 pt-10 px-5
-                           md:pt-[50px] md:px-5 md:pb-16 pb-16 md:gap-10'>
+            <Box className='flex place-items-center gap-5 pt-5 px-5
+                           md:pb-16 pb-10 md:gap-10'>
                <Skeleton variant='circular' sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', width: {xs: 100, md: 150}, height: {xs: 100, md: 150} }} />
                <Box className='md:flex-row md:gap-10 flex flex-col gap-3'>
                   <Skeleton variant='text' sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', width: {xs: 150, md: 250}, height: {xs: 40, md: 70} }} />
@@ -174,7 +163,7 @@ const Page = ({ currentUserId, currentUserEmail, imageUrl }: any) => {
                </Box>
             </Box>
 
-            <Box className='h-[calc(100vh-280px)] text-white grid grid-cols-2 grid-rows-10 px-3 gap-3
+            <Box className='h-[calc(100vh-250px)] text-white grid grid-cols-2 grid-rows-10 px-3 gap-3
                            sm:px-4 sm:gap-4 md:px-5 md:gap-6 md:pb-5 pb-2'>
                 <Skeleton variant='rectangular' 
                    sx={{
@@ -221,12 +210,12 @@ const Page = ({ currentUserId, currentUserEmail, imageUrl }: any) => {
             className='md:ml-[75px] select-none'
             key='page'
             initial={{ x: 0, opacity: 0 }}
-            animate={{ x: 0, opacity: 1, transition: { duration: 0.3, delay: 0.2 } }}
+            animate={{ x: 0, opacity: 1, transition: { duration: 0.3, delay: 0.25 } }}
             exit={{ x: 0, opacity: 0, transition: { duration: 0.5 } }}
          >
 
-            <Box className='flex place-items-center gap-5 pt-10 px-5
-                           md:pt-[50px] md:px-5 md:pb-16 pb-16 md:gap-10'>
+            <Box className='flex place-items-center gap-5 pt-5 px-5
+                            md:pb-16 pb-10 md:gap-10'>
                <Box className='rounded-[50%] bg-gradient-to-r from-primary-200 to-secondary-100 p-1'>
                <Image 
                   priority
@@ -238,14 +227,14 @@ const Page = ({ currentUserId, currentUserEmail, imageUrl }: any) => {
                />
                </Box>
                
-               <Box className='md:flex-row md:gap-5 md:text-[2.5rem] text-white text-2xl flex flex-col gap-1 place-items-center'>
+               <Box className='md:flex-row md:gap-5 md:text-[2.5rem] md:place-items-center text-white text-2xl flex flex-col gap-1 '>
                   <span className='font-semibold text-white/80'>Welcome Back</span>
-                  <span className={`md:text-5xl font-bold bg-gradient-to-r from-primary-200 to-secondary-100 bg-clip-text text-transparent ${username.length >= 12 ? 'text-xl' : 'text-2xl'}`}>{username}</span>
+                  <span className={`md:text-4xl font-bold bg-gradient-to-r from-primary-200 to-secondary-100 bg-clip-text text-transparent ${user.length >= 12 ? 'text-xl' : 'text-2xl'}`}>{user}</span>
                </Box>
             </Box>
 
 
-            <Box className='h-[calc(100vh-280px)] text-white grid grid-cols-2 grid-rows-10 px-3 gap-3
+            <Box className='h-[calc(100vh-250px)] text-white grid grid-cols-2 grid-rows-10 px-3 gap-3
                            sm:px-4 sm:gap-4 md:px-5 md:gap-6 md:pb-5 pb-2'>
             <Box className='md:mb-10 relative bg-gradient-to-bl from-blue-900 to-slate-900 col-span-2 row-span-6 rounded-2xl mb-8 flex flex-col shadow-modern'>
                <h1 className={`${title} text-white font-bold`}>Routine Preview</h1>

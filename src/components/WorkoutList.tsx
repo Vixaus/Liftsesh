@@ -2,8 +2,6 @@
 
 // React
 import { useState } from 'react';
-// supabase
-import { supabase } from '@/src/supabase/client';
 // Mui
 import { Box } from '@mui/material'
 import EditIcon from '@mui/icons-material/Edit';
@@ -15,6 +13,8 @@ import Exercise from './Popup/Exercise'
 import ManageExercise from './Popup/ManageExercise'
 import AddNew from './Popup/AddNew';
 import ChartPopup from './Popup/ChartPopup';
+// Action
+import { update } from '@/src/app/action/supabaseAction';
 
 
 type AlertType = 'success' | 'info' | 'warning' | 'error'
@@ -35,8 +35,6 @@ interface workout{
     setAlertTable?: (updater: (prev: AlertItem[]) => AlertItem[]) => void
     setStartInterval?: (arg: any) => void
 }
-
-const IconBg = "md:size-[30px] size-[28px] rounded-lg flex place-items-center justify-center"
 
 const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0, title='Leg day', page=1, time, setStartInterval, setAlertTable}: workout) => {
 
@@ -66,11 +64,7 @@ const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0
    const handleEditRoutine = async (name: string) => {
       if(title === name) return
 
-      const { error } = await supabase
-         .from("routine")
-         .update({routine_name: name})
-         .eq("id" , remove_key)
-         .single()
+      const error = await update("routine", {routine_name: name}, "id", remove_key)
 
       if(error){
          setAlertTable?.((e) => [...e, {id: Date.now(), message: 'Failed to update the exercise name', alertType: 'error'}])
@@ -85,11 +79,7 @@ const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0
    const handleEditExercise = async (name: string) => {
       if(title === name) return
 
-      const { error } = await supabase
-         .from("exercise")
-         .update({exercise_name: name})
-         .eq("id" , remove_key)
-         .single()
+      const error = await update("exercise", {exercise_name: name}, "id", remove_key)
 
       if(error){
          setAlertTable?.((e) => [...e, {id: Date.now(), message: 'Failed to update the exercise name', alertType: 'error'}])
@@ -126,7 +116,7 @@ const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0
                                 handleRemove(remove_key);
                                 e.stopPropagation();
                             }}
-                            className={`bg-gradient-to-r from-red-500 to-red-600 ${IconBg} hover-scale-110 shadow-modern transition-all duration-200`}>
+                            className={`bg-gradient-to-r from-red-500 to-red-600 icon-bg hover-scale-110 shadow-modern transition-all duration-200`}>
                             <CloseIcon 
                               sx={{
                                  color:'white', 
@@ -143,7 +133,7 @@ const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0
                                 handleEdit();
                                 e.stopPropagation();
                             }} 
-                            className={`bg-gradient-to-r from-green-500 to-green-600 ${IconBg} hover-scale-110 shadow-modern transition-all duration-200`}>
+                            className={`bg-gradient-to-r from-green-500 to-green-600 icon-bg hover-scale-110 shadow-modern transition-all duration-200`}>
 
                             <EditIcon 
                               sx={{
@@ -161,7 +151,7 @@ const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0
                               setVisChart(true)
                               e.stopPropagation();
                            }} 
-                              className={`bg-gradient-to-r from-yellow-500 to-yellow-600 ${IconBg} hover-scale-110 shadow-modern transition-all duration-200`}>
+                              className={`bg-gradient-to-r from-yellow-500 to-yellow-600 icon-bg hover-scale-110 shadow-modern transition-all duration-200`}>
 
                               <TrendingUpIcon 
                                  sx={{
@@ -194,11 +184,11 @@ const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0
             <ManageExercise exerciseName={title} exercise_id={exercise_id} vis={visPage2} onClose={() => setPage2(false)} />
         ): page === 1 && visAddNew1 ? (
             <AddNew vis={visAddNew1} title="Edit Routine Name" buttonTitle='Change' section="Routine Name" placeholder="New Routine Name" 
-                    onClose={() => setVisAddNew1(false)} handleAddNew={handleEditRoutine}
+                    onClose={() => setVisAddNew1(false)} handleAddNew={(name) => handleEditRoutine(String(name))}
             />
         ): page === 2 && visAddNew2 ? (
             <AddNew vis={visAddNew2} title="Edit Exercise Name" section="Exercise Name" buttonTitle='Change' placeholder="New Exercise Name" 
-                    onClose={() => setVisAddNew2(false)} handleAddNew={handleEditExercise}
+                    onClose={() => setVisAddNew2(false)} handleAddNew={(name) => handleEditExercise(String(name))}
             />
         ): page === 2 && visChart?(
             <ChartPopup vis={visChart} exercise_id={remove_key} exerciseName={title} onClose={() => setVisChart(false)}/>

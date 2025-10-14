@@ -73,9 +73,10 @@ const PasswordReset = () => {
          if(!error){
             setPopupType('check')
             setMsg("The password has been updated. Redirecting to home page...")
-            setTimeout(() => {
+            const timer = setTimeout(() => {
                router.push('/home')
             }, 2000)
+            return () => clearTimeout(timer)
          }
          else{
             setPopupType('x')
