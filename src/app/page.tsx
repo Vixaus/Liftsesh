@@ -209,7 +209,7 @@ const Page = () => {
                      </Box>
                      <p className='text-sm text-white/70 leading-relaxed group-hover:text-white/80 transition-colors'>
                         Access our full-featured workout tracking platform without spending a penny. 
-                        Log unlimited workouts, track your progress with detailed analytics, 
+                        Log unlimited workouts and bodyweight, track your progress with detailed analytics, 
                         explore a comprehensive exercise library, all completely free. 
                         No hidden fees, no paywalls, just pure fitness tracking power for everyone.
                      </p>

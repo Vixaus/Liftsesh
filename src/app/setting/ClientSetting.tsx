@@ -266,6 +266,7 @@ useEffect(()=>{
           >
             <h1 className='md:text-[2rem] text-[1.6rem] font-bold mb-2 text-white'>Setting</h1>
             <Box className='flex flex-col h-full w-full glass-blue rounded-2xl p-3 overflow-auto custom-scrollbar shadow-modern gap-4'>
+              {/* Profile Section */}
               <Box className='md:h-[200px] md:justify-start flex place-items-center justify-center glass h-[150px] w-full rounded-xl p-4'>
                 <Box className='md:ml-[50px] relative'>
                   <Skeleton variant='circular' sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', width: {xs: 110, md: 150}, height: {xs: 110, md: 150} }} />
@@ -276,30 +277,49 @@ useEffect(()=>{
                 </Box>
               </Box>
 
-              <Box className='w-full flex flex-col glass p-3 rounded-xl'>
-                  <Skeleton variant='text' width={130} height={40} sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)' }} />
-                  <Box className='md:flex-row md:gap-2 flex-col flex w-full'>
-                    <Skeleton variant='text' width={'100%'} height={60} sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)' }} />
-                    <Skeleton variant='text' width={'100%'} height={60} sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)' }} />
-                    <Skeleton variant='text' width={'100%'} height={60} sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)' }} />
-                  </Box>
+              {/* Account Management Section */}
+              <Box className='w-full flex flex-col glass p-4 rounded-xl'>
+                <Skeleton variant='text' width={180} height={40} sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', marginBottom: '16px' }} />
+                <Box className='grid grid-cols-1 md:grid-cols-3 gap-3'>
+                  <Skeleton variant='rectangular' height={50} sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', borderRadius: '8px' }} />
+                  <Skeleton variant='rectangular' height={50} sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', borderRadius: '8px' }} />
+                  <Skeleton variant='rectangular' height={50} sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', borderRadius: '8px' }} />
+                </Box>
               </Box>
 
-              <Box className='w-full flex flex-col glass p-3 rounded-xl'>
-                  <Skeleton variant='text' width={130} height={40} sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)' }} />
-                  <Box className='md:flex-row md:place-items-center  flex-col flex gap-2'>
-                    <Skeleton variant='text' sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', width: 130, height: {xs: 40, md: 60} }} />
-                    <Skeleton variant='text' sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', width: {xs: '100%', md: 130}, height: 60 }} />
+              {/* Preferences Section */}
+              <Box className='w-full flex flex-col glass p-4 rounded-xl'>
+                <Skeleton variant='text' width={120} height={40} sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', marginBottom: '16px' }} />
+                <Box className='flex items-center gap-3 p-4 rounded-xl bg-white/5 border border-white/10'>
+                  <Skeleton variant='circular' width={32} height={32} sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)' }} />
+                  <Box className='flex-1'>
+                    <Skeleton variant='text' width={150} height={24} sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', marginBottom: '8px' }} />
+                    <Skeleton variant='rectangular' width={200} height={40} sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', borderRadius: '8px' }} />
                   </Box>
+                </Box>
               </Box>
 
-              <Box className='w-full flex flex-col glass p-3 rounded-xl'>
-                  <Skeleton variant='text'sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', width: 130, height: {xs: 60, md: 40} }} />
-                  <Box className='md:flex-row md:gap-2 flex-col flex place-items-center w-full'>
-                    <Skeleton variant='text' sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', width: {xs: '100%', md: 130}, height: 60 }} />
-                    <Skeleton variant='text' sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', width: {xs: '100%', md: 130}, height: 60 }} />
-                    <Skeleton variant='text' sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', width: {xs: '100%', md: 130}, height: 60}} />
+              {/* Goal Section */}
+              <Box className='w-full flex flex-col glass p-4 rounded-xl'>
+                <Skeleton variant='text' width={80} height={40} sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', marginBottom: '16px' }} />
+                <Box className='flex items-center gap-3 p-4 rounded-xl bg-white/5 border border-white/10'>
+                  <Skeleton variant='circular' width={32} height={32} sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)' }} />
+                  <Box className='flex-1'>
+                    <Skeleton variant='text' width={100} height={20} sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', marginBottom: '8px' }} />
+                    <Skeleton variant='text' width={120} height={28} sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)' }} />
                   </Box>
+                  <Skeleton variant='circular' width={32} height={32} sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)' }} />
+                </Box>
+              </Box>
+
+              {/* Support Section */}
+              <Box className='w-full flex flex-col glass p-4 rounded-xl'>
+                <Skeleton variant='text' width={160} height={40} sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', marginBottom: '16px' }} />
+                <Box className='flex flex-col md:flex-row gap-3'>
+                  <Skeleton variant='rectangular' sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', borderRadius: '8px', width: { md: 200, xs: 150 }, height: { md: 40, xs: 30 } }} />
+                  <Skeleton variant='rectangular' sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', borderRadius: '8px', width: { md: 200, xs: 150 }, height: { md: 40, xs: 30 } }} />
+                  <Skeleton variant='rectangular' sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', borderRadius: '8px', width: { md: 200, xs: 150 }, height: { md: 40, xs: 30 } }} />
+                </Box>
               </Box>
             </Box>
           </motion.div>

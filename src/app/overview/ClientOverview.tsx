@@ -21,7 +21,7 @@ import NavBar from '../../components/Navbar/NavBar'
 import WorkoutList from '../../components/WorkoutList'
 import { useAuthListener } from '../hooks/useAuthListener';
 //Lib
-import { useFetchData, useFetchUserProfile, useFetchStreak } from '../hooks/useFetchData';
+import { useFetchData, useFetchUserProfile, useFetchStreak, useFetchUserSetting } from '../hooks/useFetchData';
 
 const title = 'md:text-[2rem] md:-top-5 md:-translate-y-5 absolute -top-4 -translate-y-4 ml-1 text-xl font-bold'
 
@@ -33,6 +33,15 @@ interface checkRoutine{
 interface userData {
   username: string
   userEmail: string
+  current_weight: {
+    date: string
+    weight: number
+  }[]
+  goal_weight: number
+}
+
+interface userSetting {
+  unit_measure: string
 }
 
 interface checkStreak {
@@ -50,10 +59,13 @@ interface AdItem {
   action: string
 }
 
-const Page = ({ currentUserId, currentUserEmail, imageUrl }: any) => {
+const Page = ({ currentUserId, imageUrl }: any) => {
 
    const [streakProgress, setStreakProgress] = useState<number>(0)
-   const [user, setUser] = useState<string>(currentUserEmail.split("@")[0])
+   const [weightProgress, setWeightProgress] = useState<number>(0)
+   const [weightGoal, setWeightGoal] = useState<number>(0)
+   const [weightCurrent, setWeightCurrent] = useState<number>(0)
+   const [user, setUser] = useState<string>('')
 
    // ads mock data
    const adsData: AdItem[] = [
@@ -111,6 +123,16 @@ const Page = ({ currentUserId, currentUserEmail, imageUrl }: any) => {
 
    const { data: streakData  } = useFetchStreak<checkStreak>()
 
+   const { data: userSetting, isLoading: isLoadingUserSetting } = useFetchUserSetting<userSetting>()
+
+   useEffect(() => {
+      if(userData?.current_weight?.length <= 0) return
+
+      setWeightProgress(Math.round((userData?.current_weight?.reduce((acc, curr) => acc + curr.weight, 0) / userData?.goal_weight || 0) * 100))
+      setWeightGoal(userData?.goal_weight || 0)
+      setWeightCurrent(userData?.current_weight?.reduce((acc, curr) => acc + curr.weight, 0) || 0)
+   }, [userData])
+
    // คำนวณ progress percentage
    useEffect(() => {
       if(!streakData) {
@@ -139,15 +161,14 @@ const Page = ({ currentUserId, currentUserEmail, imageUrl }: any) => {
 
    useAuthListener()
 
-  if (isLoadingUser && isLoadingRoutine) {
+  if (isLoadingUser && isLoadingRoutine && isLoadingUserSetting) {
 
     return (
       <>
         <NavBar/>
         <AnimatePresence>
           <motion.div
-            className='md:ml-[75px] md:py-2 md:h-[calc(100vh-70px)] h-[calc(100vh-130px)] px-3
-                     text-white select-none'
+            className='h-screen md:ml-[75px] select-none overflow-y-auto custom-scrollbar'
             key='loading'
             initial={{ x: 0, opacity: 0, transition: { duration: 0.5 } }}
             animate={{ x: 0, opacity: 1 }}
@@ -163,36 +184,47 @@ const Page = ({ currentUserId, currentUserEmail, imageUrl }: any) => {
                </Box>
             </Box>
 
-            <Box className='h-[calc(100vh-250px)] text-white grid grid-cols-2 grid-rows-10 px-3 gap-3
-                           sm:px-4 sm:gap-4 md:px-5 md:gap-6 md:pb-5 pb-2'>
+            <Box className='h-full text-white grid grid-cols-2 grid-rows-21 px-3 gap-3
+                            sm:px-4 sm:gap-4 md:px-5 md:gap-6 mb-3'>
+                <Skeleton variant='rectangular' 
+                   sx={{
+                     position: 'relative',
+                      bgcolor: 'rgba(255, 255, 255, 0.1)',
+                      gridColumn: 'span 2',
+                      gridRow: 'span 7',
+                      borderRadius: '16px',
+                      width: '100%',
+                      height: '100%',
+                   }}
+                />
+                <Skeleton variant='rectangular' 
+                   sx={{
+                      bgcolor: 'rgba(255, 255, 255, 0.1)',
+                      gridColumn: 'span 1',
+                      gridRow: 'span 5',
+                      borderRadius: '16px',
+                      width: '100%',
+                      height: '100%',
+                   }}
+                />
+                <Skeleton variant='rectangular' 
+                   sx={{
+                      bgcolor: 'rgba(255, 255, 255, 0.1)',
+                      gridColumn: 'span 1',
+                      gridRow: 'span 5',
+                      borderRadius: '16px',
+                      width: '100%',
+                      height: '100%',
+                   }}
+                />
                 <Skeleton variant='rectangular' 
                    sx={{
                       bgcolor: 'rgba(255, 255, 255, 0.1)',
                       gridColumn: 'span 2',
-                      gridRow: 'span 6',
-                      borderRadius: '16px',
-                      width: '100%',
-                      height: '100%'
-                   }}
-                />
-                <Skeleton variant='rectangular' 
-                   sx={{
-                      bgcolor: 'rgba(255, 255, 255, 0.1)',
-                      gridColumn: 'span 1',
                       gridRow: 'span 4',
                       borderRadius: '16px',
                       width: '100%',
-                      height: '100%'
-                   }}
-                />
-                <Skeleton variant='rectangular' 
-                   sx={{
-                      bgcolor: 'rgba(255, 255, 255, 0.1)',
-                      gridColumn: 'span 1',
-                      gridRow: 'span 4',
-                      borderRadius: '16px',
-                      width: '100%',
-                      height: '100%'
+                      height: '100%',
                    }}
                 />
             </Box>
@@ -207,7 +239,7 @@ const Page = ({ currentUserId, currentUserEmail, imageUrl }: any) => {
       <NavBar/>
       <AnimatePresence initial={false}>
          <motion.div  
-            className='md:ml-[75px] select-none'
+            className='h-screen md:ml-[75px] select-none overflow-y-auto custom-scrollbar'
             key='page'
             initial={{ x: 0, opacity: 0 }}
             animate={{ x: 0, opacity: 1, transition: { duration: 0.3, delay: 0.25 } }}
@@ -215,16 +247,16 @@ const Page = ({ currentUserId, currentUserEmail, imageUrl }: any) => {
          >
 
             <Box className='flex place-items-center gap-5 pt-5 px-5
-                            md:pb-16 pb-10 md:gap-10'>
+                            md:pb-16 md:gap-10 pb-5 mb-8'>
                <Box className='rounded-[50%] bg-gradient-to-r from-primary-200 to-secondary-100 p-1'>
-               <Image 
-                  priority
-                  width='150' 
-                  height='150' 
-                  className='md:size-[150px] size-[100px] rounded-[50%] z-10 object-cover shadow-modern' 
-                  src={imageUrl} 
-                  alt="pfp"
-               />
+                  <Image 
+                     priority
+                     width='150' 
+                     height='150' 
+                     className='md:size-[150px] size-[100px] rounded-[50%] z-10 object-cover shadow-modern' 
+                     src={imageUrl} 
+                     alt="pfp"
+                  />
                </Box>
                
                <Box className='md:flex-row md:gap-5 md:text-[2.5rem] md:place-items-center text-white text-2xl flex flex-col gap-1 '>
@@ -233,13 +265,12 @@ const Page = ({ currentUserId, currentUserEmail, imageUrl }: any) => {
                </Box>
             </Box>
 
-
-            <Box className='h-[calc(100vh-250px)] text-white grid grid-cols-2 grid-rows-10 px-3 gap-3
-                           sm:px-4 sm:gap-4 md:px-5 md:gap-6 md:pb-5 pb-2'>
-            <Box className='md:mb-10 relative bg-gradient-to-bl from-blue-900 to-slate-900 col-span-2 row-span-6 rounded-2xl mb-8 flex flex-col shadow-modern'>
+            <Box className='h-full text-white grid grid-cols-2 auto-rows-fr px-3 gap-3
+                            sm:px-4 sm:gap-4 md:px-5 md:gap-6 mb-3'>
+               <Box className='relative bg-gradient-to-bl from-blue-900 to-slate-900 col-span-2 row-span-7 rounded-2xl mb-8 flex flex-col shadow-modern'>
                <h1 className={`${title} text-white font-bold`}>Routine Preview</h1>
 
-               <Box className='w-full h-full mx-auto overflow-y-auto scrollbar-hide p-4 mb-5'>
+               <Box className='w-full h-full mx-auto overflow-y-auto scrollbar-hide p-4 '>
                   <AnimatePresence>
                      {routineList?.map((list) => (
                         <motion.div
@@ -260,10 +291,10 @@ const Page = ({ currentUserId, currentUserEmail, imageUrl }: any) => {
                </Box>
             </Box>
 
-               <Box className='flex flex-col bg-gradient-to-br from-rose-900 to-slate-800 col-span-1 row-span-4 rounded-2xl shadow-modern relative'>
-                  <h2 className={`${title} text-white font-bold`}>Streak</h2>
+            <Box className='flex flex-col bg-gradient-to-br from-rose-900 to-slate-800 col-span-1 row-span-5 rounded-2xl shadow-modern relative mb-8'>
+               <h2 className={`${title} text-white font-bold`}>Streak</h2>
 
-                  <Box className='flex flex-col w-full h-full justify-center place-items-center p-2 sm:p-3 md:p-4'>
+               <Box className='flex flex-col w-full h-full justify-center place-items-center p-2 sm:p-3 md:p-4'>
                   {/* Streak Counter */}
                   <motion.div
                      className='relative mb-2 sm:mb-3 md:mb-4'
@@ -335,72 +366,177 @@ const Page = ({ currentUserId, currentUserEmail, imageUrl }: any) => {
                         </span>
                      </Box>
                   </motion.div>
+               </Box>
+            </Box>
 
-               </Box>
-               
-            </Box>
-               <Box className='flex flex-col bg-transparent col-span-1 row-span-4 rounded-2xl shadow-modern relative'>
-                  <h2 className={`${title} text-white font-bold`}>Featured</h2>
-                  
-                  <Box className='w-full h-full'>
-                     <Swiper
-                        modules={[Autoplay, Pagination]}
-                        spaceBetween={10}
-                        slidesPerView={1}
-                        autoplay={{
-                           delay: 3000,
-                           disableOnInteraction: false,
-                        }}
-                        pagination={{
-                           clickable: true,
-                           bulletClass: 'swiper-pagination-bullet !bg-white/30 !w-1.5 !h-1.5',
-                           bulletActiveClass: 'swiper-pagination-bullet-active !bg-white/80',
-                        }}
-                        className="h-full w-full"
+            <Box className='flex flex-col bg-gradient-to-br from-emerald-900 to-slate-800 col-span-1 row-span-5 rounded-2xl shadow-modern relative mb-8'>
+               <h2 className={`${title} text-white font-bold`}>Bodyweight</h2>
+
+               <Box className='flex flex-col md:flex-row w-full h-full justify-center place-items-center p-2 sm:p-3 md:p-4 md:gap-6'>
+                  {/* Current Weight Display */}
+                  <motion.div
+                     className='flex flex-col items-center md:flex-1'
+                     initial={{ scale: 0.8, opacity: 0 }}
+                     animate={{ scale: 1, opacity: 1 }}
+                     transition={{ duration: 0.6, ease: "easeOut" }}
+                  >
+                     <Box className='flex flex-col items-center'>
+                        <motion.div
+                           className='rounded-full bg-gradient-to-r from-emerald-400/20 to-green-500/20 blur-xl mb-2'
+                           animate={{ 
+                              scale: [1, 1.1, 1],
+                              opacity: [0.3, 0.5, 0.3]
+                           }}
+                           transition={{ 
+                              duration: 2.5,
+                              repeat: Infinity,
+                              ease: "easeInOut"
+                           }}
+                        />
+                        <span className='text-lg sm:text-xl md:text-3xl 2xl:text-4xl font-bold bg-gradient-to-r from-emerald-400 to-green-500 bg-clip-text text-transparent'>
+                          {weightCurrent} {userSetting?.unit_measure}
+                        </span>
+                        <span className='text-xs sm:text-base 2xl:text-lg text-white/70 mt-1'>
+                           Current Weight
+                        </span>
+                     </Box>
+                  </motion.div>
+
+                  {/* Progress Circle */}
+                  <motion.div
+                     className='relative h-[70%] w-[70%] md:size-32 2xl:size-48 flex-shrink-0'
+                     initial={{ scale: 0, opacity: 0 }}
+                     animate={{ scale: 1, opacity: 1 }}
+                     transition={{ duration: 0.8, delay: 0.4 }}
+                  >
+                     <svg className='w-full h-full transform -rotate-90' viewBox='0 0 100 100'>
+                        {/* Background Circle */}
+                        <circle
+                           cx='50'
+                           cy='50'
+                           r='40'
+                           stroke='rgba(255, 255, 255, 0.2)'
+                           strokeWidth='8'
+                           fill='none'
+                        />
+                        {/* Progress Circle */}
+                        <motion.circle
+                           cx='50'
+                           cy='50'
+                           r='40'
+                           stroke='url(#gradient)'
+                           strokeWidth='8'
+                           fill='none'
+                           strokeLinecap='round'
+                           strokeDasharray={`${2 * Math.PI * 40}`}
+                           initial={{ strokeDashoffset: 2 * Math.PI * 40 }}
+                           animate={{ strokeDashoffset: 2 * Math.PI * 40 * (1 - 0.85) }}
+                           transition={{ duration: 1.5, delay: 0.6, ease: "easeOut" }}
+                        />
+                        {/* Gradient Definition */}
+                        <defs>
+                           <linearGradient id='gradient' x1='0%' y1='0%' x2='100%' y2='100%'>
+                              <stop offset='0%' stopColor='#10b981' />
+                              <stop offset='100%' stopColor='#34d399' />
+                           </linearGradient>
+                        </defs>
+                     </svg>
+                     
+                     {/* Percentage Text */}
+                     <motion.div
+                        className='absolute inset-0 flex items-center justify-center'
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ duration: 0.8, delay: 1 }}
                      >
-                        {adsData.map((ad) => (
-                           <SwiperSlide key={ad.id}>
-                              <motion.div
-                                 className={`h-full bg-gradient-to-br ${ad.gradient} rounded-xl p-2 sm:p-3 md:p-8 flex flex-col justify-between cursor-pointer relative overflow-hidden`}
-                              >
-                                 {/* Background Pattern */}
-                                 <div className="absolute inset-0 opacity-10">
-                                    <div className="absolute top-1 right-1 sm:top-2 sm:right-2 w-8 h-8 sm:w-12 sm:h-12 md:w-16 md:h-16 rounded-full bg-white/20"></div>
-                                    <div className="absolute bottom-1 left-1 sm:bottom-2 sm:left-2 w-4 h-4 sm:w-6 sm:h-6 md:w-8 md:h-8 rounded-full bg-white/20"></div>
-                                 </div>
-                                 
-                                 {/* Content */}
-                                 <Box className="relative z-10">
-                                    <Box className="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-3">
-                                       {ad.icon}
-                                       <h3 className="text-sm sm:text-base md:text-2xl text-white font-bold">{ad.title}</h3>
-                                    </Box>
-                                    <p className="text-[10px] sm:text-xs md:text-lg text-white/90 mb-2 sm:mb-3 md:mb-4 leading-relaxed">
-                                       {ad.description}
-                                    </p>
-                                    <p className="text-[10px] sm:text-xs md:text-lg text-white/90 font-bold mb-2 sm:mb-3 md:mb-4 leading-relaxed">
-                                       {ad.description2}
-                                    </p>
-                                 </Box>
-                                 
-                                 {/* Action Button */}
-                                 <motion.button
-                                    className="bg-white/20 backdrop-blur-sm text-white px-2 py-1 sm:px-3 sm:py-1.5 md:px-4 md:py-2 mb-2 sm:mb-3 md:mb-5 rounded-lg text-[10px] sm:text-xs md:text-sm font-medium hover:bg-white/30 transition-colors duration-200 self-start"
-                                    whileHover={{ scale: 1.05 }}
-                                    whileTap={{ scale: 0.95 }}
-                                 >
-                                    {ad.action}
-                                 </motion.button>
-                              </motion.div>
-                           </SwiperSlide>
-                        ))}
-                     </Swiper>
-                  </Box>
+                        <span className='text-sm sm:text-base md:text-lg 2xl:text-2xl font-bold text-white'>
+                           {weightProgress}%
+                        </span>
+                     </motion.div>
+                  </motion.div>
+
+                  {/* Goal Information */}
+                  <motion.div
+                     className='md:flex hidden flex-col items-center md:flex-1 text-center'
+                     initial={{ y: 20, opacity: 0 }}
+                     animate={{ y: 0, opacity: 1 }}
+                     transition={{ duration: 0.6, delay: 0.8 }}
+                  >
+                     <span className='text-xs sm:text-base text-white/80 mb-1'>
+                        Goal: <span className='font-semibold 2xl:text-xl text-emerald-400'>{weightGoal} {userSetting?.unit_measure}</span>
+                     </span>
+                     <div className='text-xs sm:text-base 2xl:text-xl text-white/60'>
+                        <span className='text-emerald-400'>
+                          {weightGoal - weightCurrent} {userSetting?.unit_measure}
+                        </span> to go
+                     </div>
+                     <div className='text-xs sm:text-base 2xl:text-xl text-white/70 mt-2 font-medium'>
+                        Goal Progress
+                     </div>
+                  </motion.div>
                </Box>
             </Box>
-         </motion.div >
-      </AnimatePresence>
-      </>
+
+            <Box className='flex flex-col bg-transparent col-span-2 row-span-4 rounded-2xl shadow-modern relative'>
+               <h2 className={`${title} text-white font-bold`}>Featured</h2>
+               <Swiper
+                  modules={[Autoplay, Pagination]}
+                  spaceBetween={10}
+                  slidesPerView={1}
+                  autoplay={{
+                     delay: 3000,
+                     disableOnInteraction: false,
+                  }}
+                  pagination={{
+                     clickable: true,
+                     bulletClass: 'swiper-pagination-bullet !bg-white/30 !w-1.5 !h-1.5',
+                     bulletActiveClass: 'swiper-pagination-bullet-active !bg-white/80',
+                  }}
+                  className="h-full w-full"
+               >
+                  {adsData.map((ad) => (
+                     <SwiperSlide key={ad.id}>
+                        <motion.div
+                           className={`h-full bg-gradient-to-br ${ad.gradient} rounded-xl sm:p-3 md:py-4 md:px-8 p-4 flex flex-col justify-between cursor-pointer relative overflow-hidden`}
+                        >
+                           {/* Background Pattern */}
+                           <div className="absolute inset-0 opacity-10">
+                              <div className="absolute top-1 right-1 sm:top-2 sm:right-2 w-8 h-8 sm:w-12 sm:h-12 md:w-16 md:h-16 rounded-full bg-white/20"></div>
+                              <div className="absolute bottom-1 left-1 sm:bottom-2 sm:left-2 w-4 h-4 sm:w-6 sm:h-6 md:w-8 md:h-8 rounded-full bg-white/20"></div>
+                           </div>
+                           
+                           {/* Content */}
+                           <Box className="relative z-10">
+                              <Box className="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-3">
+                                 {ad.icon}
+                                 <h3 className="text-sm sm:text-base md:text-2xl text-white font-bold">{ad.title}</h3>
+                              </Box>
+                              <p className="text-[10px] sm:text-xs md:text-lg text-white/90 mb-2 sm:mb-3 md:mb-4 leading-relaxed">
+                                 {ad.description}
+                              </p>
+                              <p className="text-[10px] sm:text-xs md:text-lg text-white/90 font-bold mb-2 sm:mb-3 md:mb-4 leading-relaxed">
+                                 {ad.description2}
+                              </p>
+                           </Box>
+                           
+                           {/* Action Button */}
+                           <motion.button
+                              className="bg-white/20 backdrop-blur-sm text-white px-2 py-1 sm:px-3 sm:py-1.5 md:px-4 md:py-2 mb-2 sm:mb-3 md:mb-5 rounded-lg text-[10px] sm:text-xs md:text-sm font-medium hover:bg-white/30 transition-colors duration-200 self-start"
+                              whileHover={{ scale: 1.05 }}
+                              whileTap={{ scale: 0.95 }}
+                           >
+                              {ad.action}
+                           </motion.button>
+                        </motion.div>
+                     </SwiperSlide>
+                  ))}
+               </Swiper>
+            </Box>
+         </Box>
+         
+      </motion.div >
+   </AnimatePresence>
+   </>
    )
 }
 

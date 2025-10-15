@@ -9,12 +9,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
          priority: 1,
       },
       {
-         url: `${getBaseUrl()}/home`,
+         url: `${getBaseUrl()}/overview`,
          lastModified: new Date(),
          priority: 0.8,
       },
       {
-         url: `${getBaseUrl()}/routine`,
+         url: `${getBaseUrl()}/record/routine`,
+         lastModified: new Date(),
+         priority: 0.5,
+      },
+      {
+         url: `${getBaseUrl()}/record/weight`,
          lastModified: new Date(),
          priority: 0.5,
       },

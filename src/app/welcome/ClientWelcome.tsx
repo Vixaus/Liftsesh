@@ -7,7 +7,6 @@ import { Box, Button, TextField, RadioGroup, FormControlLabel, Radio, FormContro
 // Framer motion
 import { motion, AnimatePresence } from 'framer-motion'
 // Icons
-import FitnessCenterIcon from '@mui/icons-material/FitnessCenter'
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 // Server Action
 import { upsert } from '@/src/app/action/supabaseAction'
@@ -56,11 +55,8 @@ const Page = ({ user_id }: { user_id: any }) => {
       title: "Welcome to Liftsesh!",
       subtitle: "Let's get to know you better",
       content: (
-        <div className='text-center space-y-4'>
-          <div className='w-20 h-20 mx-auto bg-gradient-to-br from-blue-500 to-blue-800 rounded-full flex items-center justify-center mb-6'>
-            <FitnessCenterIcon sx={{ fontSize: 40, color: 'white' }} />
-          </div>
-          <p className='text-white/80 text-lg max-w-md mx-auto'>
+        <div className='space-y-4'>
+          <p className='text-white/80 text-md max-w-md'>
             We&apos;ll ask you a few quick questions to personalize your fitness journey
           </p>
         </div>
@@ -233,7 +229,7 @@ const Page = ({ user_id }: { user_id: any }) => {
       return
     }
     else{
-      setAlertTable([{id: Date.now(), message: 'Saved data successfully. Redirecting to overview...', alertType: 'success'}])
+      setAlertTable([{id: Date.now(), message: 'Everything is set!. Redirecting to overview...', alertType: 'success'}])
       setStartInterval(true)
       const timer = setTimeout(() => {
         router.push('/overview')
