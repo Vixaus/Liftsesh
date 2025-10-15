@@ -127,10 +127,13 @@ const Page = ({ currentUserId, imageUrl }: any) => {
 
    useEffect(() => {
       if(userData?.current_weight?.length <= 0) return
+      const highestWeight = userData?.current_weight?.reduce((acc, curr) => Math.max(acc, curr.weight), 0) || 0
+      const goal = userData?.goal_weight || 0
+      const progress = Math.round((highestWeight / goal) * 100)
 
-      setWeightProgress(Math.round((userData?.current_weight?.reduce((acc, curr) => acc + curr.weight, 0) / userData?.goal_weight || 0) * 100))
-      setWeightGoal(userData?.goal_weight || 0)
-      setWeightCurrent(userData?.current_weight?.reduce((acc, curr) => acc + curr.weight, 0) || 0)
+      setWeightProgress(progress > 100 ? 100 : progress)
+      setWeightGoal(goal)
+      setWeightCurrent(highestWeight)
    }, [userData])
 
    // คำนวณ progress percentage
@@ -430,7 +433,7 @@ const Page = ({ currentUserId, imageUrl }: any) => {
                            strokeLinecap='round'
                            strokeDasharray={`${2 * Math.PI * 40}`}
                            initial={{ strokeDashoffset: 2 * Math.PI * 40 }}
-                           animate={{ strokeDashoffset: 2 * Math.PI * 40 * (1 - 0.85) }}
+                           animate={{ strokeDashoffset: 2 * Math.PI * 40 * (1 - weightProgress / 100) }}
                            transition={{ duration: 1.5, delay: 0.6, ease: "easeOut" }}
                         />
                         {/* Gradient Definition */}
@@ -467,8 +470,8 @@ const Page = ({ currentUserId, imageUrl }: any) => {
                      </span>
                      <div className='text-xs sm:text-base 2xl:text-xl text-white/60'>
                         <span className='text-emerald-400'>
-                          {weightGoal - weightCurrent} {userSetting?.unit_measure}
-                        </span> to go
+                          {(weightCurrent - weightGoal) >= 0 ? 'Goal Completed' : '0' + userSetting?.unit_measure }
+                        </span> {(weightCurrent - weightGoal) >= 0 ? '' : 'to go'}
                      </div>
                      <div className='text-xs sm:text-base 2xl:text-xl text-white/70 mt-2 font-medium'>
                         Goal Progress
