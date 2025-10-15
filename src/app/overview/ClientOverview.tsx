@@ -470,7 +470,7 @@ const Page = ({ currentUserId, imageUrl }: any) => {
                      </span>
                      <div className='text-xs sm:text-base 2xl:text-xl text-white/60'>
                         <span className='text-emerald-400'>
-                          {(weightCurrent - weightGoal) >= 0 ? 'Goal Completed' : '0' + userSetting?.unit_measure }
+                          {(weightGoal - weightCurrent) <= 0 ? 'Goal Completed' : (weightGoal - weightCurrent) + ' ' + userSetting?.unit_measure }
                         </span> {(weightCurrent - weightGoal) >= 0 ? '' : 'to go'}
                      </div>
                      <div className='text-xs sm:text-base 2xl:text-xl text-white/70 mt-2 font-medium'>
