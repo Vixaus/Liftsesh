@@ -9,8 +9,8 @@ import { createClient } from '@/src/supabase/server'
 import Overview from './ClientOverview'
 
 export const metadata: Metadata = {
-   title: "Liftsesh - Home",
-   description: "Summarize your workouts with our home page."
+   title: "Liftsesh - Overview",
+   description: "Summarize your progress with our overview page."
  };
 
 export default async function ProtectedRoute() {
