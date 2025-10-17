@@ -17,7 +17,7 @@ import QueryStatsIcon from '@mui/icons-material/QueryStats';
 // Components
 import LandingNavbar from '../components/Navbar/LandingNavbar'
 // React Bits
-import DarkVeil from '../Components/ReactBits/DarkVeil';
+import DarkVeil from '../components/ReactBits/DarkVeil';
 import LogoLoop from '../components/ReactBits/LogoLoop';
 import SplitText from '../components/ReactBits/SplitText'
 // Motion
@@ -28,10 +28,10 @@ const Page = () => {
    const [isScrolling, setIsScrolling] = useState<boolean>(false)
 
    const socialReviews = [
-      { node: <div className='w-[400px] h-[200px] bg-white'></div>, title: "React", href: "https://react.dev" },
-      { node: <div className='w-[400px] h-[200px] bg-white'></div>, title: "Next.js", href: "https://nextjs.org" },
-      { node: <div className='w-[400px] h-[200px] bg-white'></div>, title: "TypeScript", href: "https://www.typescriptlang.org" },
-      { node: <div className='w-[400px] h-[200px] bg-white'></div>, title: "Tailwind CSS", href: "https://tailwindcss.com" },
+      { node: <div className='w-[400px] h-[200px] bg-white'/>, title: "React", href: "https://react.dev" },
+      { node: <div className='w-[400px] h-[200px] bg-white'/>, title: "Next.js", href: "https://nextjs.org" },
+      { node: <div className='w-[400px] h-[200px] bg-white'/>, title: "TypeScript", href: "https://www.typescriptlang.org" },
+      { node: <div className='w-[400px] h-[200px] bg-white'/>, title: "Tailwind CSS", href: "https://tailwindcss.com" },
     ];
     
 
@@ -411,15 +411,17 @@ const Page = () => {
             </h2>
          </Box>
          <Box className='fade fade-in opacity-0'>
-            <LogoLoop
-               logos={socialReviews}
-               speed={120}
-               direction="left"
-               logoHeight={48}
-               gap={40}
-               pauseOnHover
-               fadeOut
-               ariaLabel="Social Reviews"
+         <LogoLoop
+            logos={socialReviews}
+            speed={120}
+            direction="left"
+            logoHeight={48}
+            gap={40}
+            pauseOnHover
+            scaleOnHover
+            fadeOut
+            fadeOutColor="#ffffff"
+            ariaLabel="Technology partners"
             />
          </Box>
       </Box>
