@@ -11,27 +11,40 @@ import tutorial_3 from '@/public/images/tutorial_3.svg'
 import logo from '@/public/images/logo.svg'
 // Mui
 import { Box } from '@mui/material'
-import Button from '@mui/material/Button'
 import EmojiEventsOutlinedIcon from '@mui/icons-material/EmojiEventsOutlined';
 import QueryBuilderOutlinedIcon from '@mui/icons-material/QueryBuilderOutlined';
 import QueryStatsIcon from '@mui/icons-material/QueryStats';
 // Components
 import LandingNavbar from '../components/Navbar/LandingNavbar'
+// React Bits
+import DarkVeil from '../Components/ReactBits/DarkVeil';
+import LogoLoop from '../components/ReactBits/LogoLoop';
+import SplitText from '../components/ReactBits/SplitText'
+// Motion
+import { motion } from 'framer-motion'
 
 const Page = () => {
 
    const [isScrolling, setIsScrolling] = useState<boolean>(false)
 
+   const socialReviews = [
+      { node: <div className='w-[400px] h-[200px] bg-white'></div>, title: "React", href: "https://react.dev" },
+      { node: <div className='w-[400px] h-[200px] bg-white'></div>, title: "Next.js", href: "https://nextjs.org" },
+      { node: <div className='w-[400px] h-[200px] bg-white'></div>, title: "TypeScript", href: "https://www.typescriptlang.org" },
+      { node: <div className='w-[400px] h-[200px] bg-white'></div>, title: "Tailwind CSS", href: "https://tailwindcss.com" },
+    ];
+    
+
    useEffect(() => {
       const handleScroll = () => {
-         const container = document.querySelector('.w-full.h-screen.custom-scrollbar');
+         const container = document.querySelector('.w-screen.h-screen.custom-scrollbar');
          if (container) {
             const scrollTop = container.scrollTop;
             setIsScrolling(scrollTop > 0);
          }
       }
    
-      const container = document.querySelector('.w-full.h-screen.custom-scrollbar');
+      const container = document.querySelector('.w-screen.h-screen.custom-scrollbar');
       
       if (container) {
          container.addEventListener("scroll", handleScroll);
@@ -55,7 +68,7 @@ const Page = () => {
             }
          })
       }, {
-         threshold: 0.1,
+         threshold: 0.2,
          rootMargin: '0px 0px -50px 0px'
       })
 
@@ -70,84 +83,116 @@ const Page = () => {
 
   return (
     <React.Fragment>
-      <LandingNavbar isScrolling={isScrolling} home={true}/>
-       <Box className='w-full h-screen bg-gradient-to-br from-gray-900 via-gray-900 to-blue-900/20 overflow-y-auto custom-scrollbar'>
-         <Box id='about' className='min-h-screen flex items-center justify-center relative overflow-hidden'>
-            
-            <Box className='lg:flex-row flex 2xl:gap-16 flex-col justify-center items-center relative z-10 px-6 2xl:px-16 py-28'>
-               <Box className='flex flex-col max-w-2xl'>
-                  <Box className='mb-6'>
-                     <span className='px-4 py-2 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-200 text-sm font-semibold backdrop-blur-sm fade-in opacity-0 fade'>
-                        ✨ 100% Free
+      <div className="relative z-20">
+        <LandingNavbar isScrolling={isScrolling} home={true}/>
+      </div>
+        <Box className='w-screen h-screen overflow-y-auto custom-scrollbar scroll-smooth relative bg-black'>
+            <Box id='about' className='min-h-screen min-w-screen flex items-center justify-center relative overflow-hidden z-10'>
+               <div className="absolute inset-0 z-0 h-full w-full">
+                  <DarkVeil hueShift={30} speed={1} onLoad={() => {}}/>
+               </div>
+               <Box className='lg:flex-row flex 2xl:gap-16 flex-col justify-center items-center relative z-10 px-6 2xl:px-16 py-28'>
+                  <Box className='flex flex-col max-w-2xl'>
+                     <Box className='mb-6'>
+                        <span className='px-4 py-2 rounded-full bg-blue-900/90 border border-blue-500/30 text-blue-200 text-sm font-semibold backdrop-blur-sm fade-in opacity-0 fade'>
+                           ✨ 100% Free
+                        </span>
+                     </Box>
+                     <h1 className='2xl:text-[60px] text-[40px] text-white font-bold leading-tight mb-6 fade-in opacity-0 fade'>
+                        <SplitText
+                           text="Track Your Workouts"
+                           delay={100}
+                           duration={0.3}
+                           ease="power3.out"
+                           splitType="chars"
+                           from={{ opacity: 0, y: 40 }}
+                           to={{ opacity: 1, y: 0 }}
+                           threshold={0.1}
+                           rootMargin="-100px"
+                           textAlign="left"
+                           onLetterAnimationComplete={() => {}}
+                        />
+                        <br />
+                        <SplitText
+                           text="Seamlessly"
+                           className="text-cyan-400"
+                           delay={100}
+                           duration={0.6}
+                           ease="power3.out"
+                           splitType="chars"
+                           from={{ opacity: 0, y: 40 }}
+                           to={{ opacity: 1, y: 0 }}
+                           threshold={0.1}
+                           rootMargin="-100px"
+                           textAlign="center"
+                           onLetterAnimationComplete={() => {}}
+                        />
+                     </h1>
+                     <span className='2xl:text-xl text-lg text-white/80 mb-10 leading-relaxed fade-in opacity-0 fade'>
+                        <SplitText
+                           text=" Liftsesh is the best free workout tracker app to log your workouts and track your progress so you can reach your fitness goals.
+                           No paywalls or subscriptions. Just powerful workout logging at no cost."
+                           delay={5}
+                           duration={0.3}
+                           ease="power3.out"
+                           splitType="chars"
+                           from={{ opacity: 0, y: 40 }}
+                           to={{ opacity: 1, y: 0 }}
+                           threshold={0.1}
+                           rootMargin="-100px"
+                           textAlign="left"
+                           onLetterAnimationComplete={() => {}}
+                        />
+                     <br className='hidden lg:block' />
+                     
                      </span>
-                  </Box>
-                  <h1 className='2xl:text-[60px] text-[40px] text-white font-bold leading-tight mb-6 fade-in opacity-0 fade'>
-                     Track Your Workouts 
-                     <br />
-                     <span className='bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent'>
-                        Seamlessly
-                     </span>
-                  </h1>
-                  <p className='2xl:text-xl text-lg text-white/80 mb-10 leading-relaxed fade-in opacity-0 fade'>
-                  Liftsesh is the best free workout tracker app to log your workouts and track your progress so you can reach your fitness goals.
-                  <br className='hidden lg:block' />
-                  No paywalls or subscriptions. Just powerful workout logging at no cost. 
-                  </p>
 
-                  <Link href='/login' className='w-fit fade-in opacity-0 fade'>
-                     <Button 
-                        variant="contained"
-                        className="group"
-                        sx={{
-                           fontSize: '18px',
-                           width: {
-                              xs: '280px',
-                              lg: '320px'
-                           },
-                           height: '56px',
-                           background: 'linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%)',
-                           color: 'white',
-                           borderRadius: '16px',
-                           fontWeight: '600',
-                           textTransform: 'none',
-                           boxShadow: '0 8px 32px rgba(59, 130, 246, 0.3)',
-                           border: '1px solid rgba(255, 255, 255, 0.1)',
-                           backdropFilter: 'blur(10px)',
-                           transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                           '&:hover': {
-                              background: 'linear-gradient(135deg, #2563eb 0%, #0891b2 100%)',
-                              transform: 'translateY(-2px)',
-                              boxShadow: '0 12px 48px rgba(59, 130, 246, 0.4)',
-                              borderColor: 'rgba(255, 255, 255, 0.2)',
-                           },
-                           '&:active': {
-                              transform: 'translateY(0)',
-                           }
-                        }}
+                     <Link href='/login' className='w-fit fade-in opacity-0 fade'>
+                        <button 
+                           className="group w-[280px] lg:w-[320px] h-14 text-lg font-semibold text-white rounded-2xl border border-white/10 backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_12px_48px_rgba(59,130,246,0.4)] hover:border-white/20 active:translate-y-0"
+                           style={{
+                              background: 'linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%)',
+                              boxShadow: '0 8px 32px rgba(59, 130, 246, 0.3)',
+                           }}
+                           onMouseEnter={(e) => {
+                              e.currentTarget.style.background = 'linear-gradient(135deg, #2563eb 0%, #0891b2 100%)';
+                           }}
+                           onMouseLeave={(e) => {
+                              e.currentTarget.style.background = 'linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%)';
+                           }}
                         >
-                           <span className='flex items-center gap-2'>
+                           <span className='flex items-center justify-center gap-2'>
                               Start Tracking Now
                               <span className='ml-2 group-hover:translate-x-1 transition-transform'>→</span>
                            </span>
-                     </Button>
-                  </Link>
-               </Box>
+                        </button>
+                     </Link>
+                  </Box>
                
-               <Box className='relative 2xl:ml-16 mt-16 lg:mt-0 select-none'>
-                  <Box className='absolute inset-0 bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-3xl blur-2xl transform rotate-6' />
-                  <Image 
-                     priority
-                     className='relative fade-in fade opacity-0 hover-scale-110 hover:brightness-125 rounded-2xl' 
-                     width='500' 
-                     height='500' 
-                     src={demo}
-                     alt='Liftsesh workout log interface demo'
-                  />
+                  <Box className='relative 2xl:ml-16 mt-16 lg:mt-0 select-none'>
+                     <Box className='fade-in fade opacity-0 absolute inset-0 bg-gradient-to-br from-blue-700/20 to-cyan-800/20 rounded-3xl blur-2xl transform rotate-6 ' />
+                        <motion.div
+                           key={demo.src}
+                           initial={{ opacity: 0, y: 50 }}
+                           animate={{ opacity: 1, y: 0 }}
+                           transition={{ delay: 0.5, duration: 0.8, ease: "easeInOut" }}
+                        >
+                           <Image 
+                              priority
+                              className='relative hover-scale-110 hover:brightness-125 rounded-2xl transition-all duration-300 ease-out'  
+                              width='500' 
+                              height='500' 
+                              src={demo}
+                              alt='Liftsesh workout log interface demo'
+                              placeholder="blur"
+                              blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCdABmX/9k="
+                           />
+                        </motion.div>
+                     </Box>
                </Box>
             </Box>
-         </Box>
 
-         <Box id='features' className='relative pt-24 lg:py-32 overflow-hidden'>
+         <Box id='features' className='relative pt-24 lg:py-32 overflow-hidden z-10 bg-gradient-to-b from-black to-blue-900/20'>
             <Box className='relative z-10 max-lg:place-items-center flex flex-col'>
                <Box className='text-center mb-20'>
                   <span className='px-4 py-2 rounded-full bg-white/5 border border-white/10 text-white/70 text-sm font-semibold backdrop-blur-sm fade-in opacity-0 fade mb-6 inline-block'>
@@ -183,7 +228,7 @@ const Page = () => {
                      </Box>
                      <p className='text-sm text-white/70 leading-relaxed group-hover:text-white/80 transition-colors'>
                         See your workout progress update instantly as you log each set and rep. No more waiting or manual refreshes. 
-                        watch your strength gains, volume progression, and personal records appear instantly in your workout log, 
+                        Watch your strength gains, volume progression, and personal records appear instantly in your workout log, 
                         synced across all your devices. Stay motivated with live feedback celebrating every milestone of your fitness journey.
                      </p>
                   </Box>
@@ -245,8 +290,8 @@ const Page = () => {
             </Box>
          </Box>
 
-         <Box id='HowItWorks' className='relative pt-24 lg:pt-32 overflow-hidden'>
-            <Box className='absolute inset-0 bg-gradient-to-t from-blue-900/10 via-transparent to-purple-900/10' />
+         <Box id='HowItWorks' className='relative pt-24 lg:pt-32 overflow-hidden z-10'>
+            <Box className='absolute inset-0 bg-gradient-to-b from-blue-900/20 to-black' />
             
             <Box className='relative z-10 flex flex-col'>
                <Box className='text-center mb-20'>
@@ -254,7 +299,7 @@ const Page = () => {
                      📈 How It Works
                   </span>
                   <h2 className='lg:text-[56px] text-[40px] text-white font-bold fade-in opacity-0 fade text-center'>
-                     Keep up your 
+                     Keep up with your 
                      <br className='max-lg:inline hidden'/> 
                      <span className='lg:ml-3 bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent'>Progress</span>
                   </h2>
@@ -268,7 +313,7 @@ const Page = () => {
                      <Box className='relative lg:w-1/2'>
                         <Box className='absolute inset-0 bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-3xl blur-2xl transform -rotate-3' />
                         <Image 
-                           className='relative rounded-2xl select-none object-cover border-2 border-blue-500/30 fade-in hover-scale-105 hover:shadow-glow shadow-2xl' 
+                           className='relative rounded-2xl select-none object-cover border-2 border-blue-500/30 hover-scale-105 hover:shadow-glow shadow-2xl' 
                            width='500' 
                            height='500' 
                            src={tutorial_1}
@@ -311,7 +356,7 @@ const Page = () => {
                      <Box className='relative lg:w-1/2'>
                         <Box className='absolute inset-0 bg-gradient-to-br from-cyan-500/20 to-blue-600/20 rounded-3xl blur-2xl transform rotate-3' />
                         <Image 
-                           className='relative rounded-2xl select-none object-cover border-2 border-cyan-500/30 fade-in hover-scale-105 hover:shadow-glow shadow-2xl' 
+                           className='relative rounded-2xl select-none object-cover border-2 border-cyan-500/30 hover-scale-105 hover:shadow-glow shadow-2xl' 
                            width='500' 
                            height='500' 
                            src={tutorial_2}
@@ -326,7 +371,7 @@ const Page = () => {
                      <Box className='relative lg:w-1/2'>
                         <Box className='absolute inset-0 bg-gradient-to-br from-blue-600/20 to-indigo-500/20 rounded-3xl blur-2xl transform -rotate-3' />
                         <Image 
-                           className='relative rounded-2xl select-none object-cover border-2 border-blue-600/30 fade-in hover-scale-105 hover:shadow-glow shadow-2xl' 
+                           className='relative rounded-2xl select-none object-cover border-2 border-blue-600/30 hover-scale-105 hover:shadow-glow shadow-2xl' 
                            width='500' 
                            height='500' 
                            src={tutorial_3}
@@ -352,9 +397,34 @@ const Page = () => {
                </Box>
             </Box>
          </Box>
+      </Box>
 
+      <Box id='Reviews' className='relative pt-24 lg:pt-32 overflow-hidden z-10 py-96 bg-black'>
+         <Box className='text-center mb-20'>
+            <span className='px-4 py-2 rounded-full bg-white/5 border border-white/10 text-white/70 text-sm font-semibold backdrop-blur-sm fade-in opacity-0 fade mb-6 inline-block'>
+               📈 Lovely Users
+            </span>
+            <h2 className='lg:text-[56px] text-[40px] text-white font-bold fade-in opacity-0 fade text-center'>
+               What our users say about
+               <br className='max-lg:inline hidden'/> 
+               <span className='lg:ml-3 bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent'>Liftsesh</span>
+            </h2>
+         </Box>
+         <Box className='fade fade-in opacity-0'>
+            <LogoLoop
+               logos={socialReviews}
+               speed={120}
+               direction="left"
+               logoHeight={48}
+               gap={40}
+               pauseOnHover
+               fadeOut
+               ariaLabel="Social Reviews"
+            />
+         </Box>
+      </Box>
          {/* Footer */}
-         <footer className='relative z-[100] max-lg:gap-10 lg:flex-row lg:px-20 flex flex-col justify-between px-10 py-12 bg-zinc-900 pointer-events-auto'>
+         <footer className='relative z-10 max-lg:gap-10 lg:flex-row lg:px-20 flex flex-col justify-between px-10 py-12 bg-black pointer-events-auto'>
             <div className='flex flex-col gap-5'>
                <a href="#about" className='w-fit pointer-events-auto select-none'>
                   <Image width={110} height={50} src={logo} alt="logo image" className='cursor-pointer'/>
@@ -396,7 +466,6 @@ const Page = () => {
                </div>
             </div>
          </footer>
-         </Box>
       </Box>
    </React.Fragment>
   );

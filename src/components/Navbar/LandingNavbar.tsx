@@ -30,7 +30,7 @@ const Page = ( { isScrolling, home }: check) => {
   return (
     <>
       <Box component='nav' className={`lg:block hidden fixed top-0 left-0 right-0 z-50 p-5 transition-all duration-300 ${isScrolling? '2xl:px-96 lg:px-40' : '2xl:px-32 lg:px-10'} select-none`} >
-         <Box className={`h-16 flex text-white rounded-xl backdrop-blur-sm ${isScrolling? 'bg-slate-900/80 shadow-gray-800/80 shadow-sm' : 'bg-transparent'}`}>
+         <Box className={`h-16 flex text-white rounded-xl backdrop-blur-sm  ${isScrolling? 'bg-slate-900/80 border-white/10 border-2' : 'bg-transparent'}`}>
          <Box className={`w-full flex place-items-center`}>
                <Link href='/' className='ml-[50px] text-2xl font-bold cursor-pointer hover:text-white/80 w-[120px] my-auto'>
                   <Image width={120} height={100} src="/images/logo.svg" alt="logo image" style={{ width: 'auto', height: 'auto' }} />
@@ -78,8 +78,8 @@ const Page = ( { isScrolling, home }: check) => {
       </Box>
 
       <Box component='nav' className={`max-lg:block hidden fixed top-0 left-0 right-0 z-50 p-5 transition-all duration-300 select-none`} >
-         <Box className={`relative bg-slate-900/90 backdrop-blur-sm h-14 flex text-white place-items-center rounded-lg 
-            ${isScrolling? 'shadow-gray-800/80 shadow-sm' : ''} ${menu? 'rounded-b-none' : ''}`}>
+         <Box className={`relative backdrop-blur-sm h-14 flex text-white place-items-center rounded-lg
+            ${isScrolling? 'bg-slate-900/80 border-white/10 border-2 ' : 'bg-transparent '} ${menu? 'rounded-b-none' : ''}`}>
             <Box className='mx-[20px] w-full flex place-items-center gap-'>
                <Link href='/' className='flex text-xl font-bold w-[100px] my-auto'>
                   <Image width={20} height={20} src="/images/logo.svg" alt="logo image" style={{ width: 'auto', height: 'auto' }} />
