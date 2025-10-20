@@ -29,6 +29,13 @@ import LogoLoop from '../components/ReactBits/LogoLoop';
 const Page = () => {
 
    const [isScrolling, setIsScrolling] = useState<boolean>(false)
+   const [isLoadedBg, setIsLoadedBg] = useState<boolean>(false)
+
+   const handleLoadCanvas = () => {
+      setTimeout(() => {
+         setIsLoadedBg(true)
+      }, 1000)
+   }
 
    const socialReviews = [
       { node: <SocialReview pfp={nouryx} name='@n0uryx' review='Liftsesh is goated. I&apos;ll never have to pay for a fitness app again.' />, 
@@ -95,12 +102,14 @@ const Page = () => {
   return (
     <React.Fragment>
       <div className="relative z-20">
-        <LandingNavbar isScrolling={isScrolling} home={true}/>
+         {isLoadedBg && (
+            <LandingNavbar isScrolling={isScrolling} home={true}/>
+         )}
       </div>
         <Box className='w-screen h-screen overflow-y-auto custom-scrollbar scroll-smooth relative bg-black'>
             <section id='about' className='min-h-screen min-w-screen flex items-center justify-center relative overflow-hidden z-10'>
                <div className="absolute inset-0 z-0 h-full w-full">
-                  <DarkVeil hueShift={30} speed={1} onLoad={() => {}}/>
+                  <DarkVeil hueShift={30} speed={1} onLoad={() => {handleLoadCanvas()}}/>
                </div>
                <Box className='lg:flex-row flex 2xl:gap-16 flex-col justify-center items-center relative z-10 px-6 2xl:px-16 py-28'>
                   <Box className='flex flex-col max-w-2xl'>

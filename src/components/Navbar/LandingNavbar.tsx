@@ -29,6 +29,14 @@ const Page = ( { isScrolling, home }: check) => {
 
   return (
     <>
+    <AnimatePresence>
+      <motion.div 
+         key='navbar'
+         initial={{ opacity: 0, y: -50 }}
+         animate={{ opacity: 1, y: 0 }}
+         exit={{ opacity: 0, y: -50 }}
+         transition={{ duration: 0.2, ease: "easeOut" }}
+      >
       <Box component='nav' className={`lg:block hidden fixed top-0 left-0 right-0 z-50 p-5 transition-all duration-500 ${isScrolling? '2xl:px-96 lg:px-40' : '2xl:px-32 lg:px-10'} select-none`} >
          <Box className={`h-16 flex text-white rounded-xl ${isScrolling? 'bg-slate-900/80 border-white/10 border-2' : 'bg-transparent backdrop-blur-sm '}`}>
          <Box className={`w-full flex place-items-center`}>
@@ -49,7 +57,11 @@ const Page = ( { isScrolling, home }: check) => {
                                     color: 'black',
                                     borderRadius: '0.5rem',
                                     py: '0.4rem',
-                                    ...hoverMui(grey[400], grey[500])
+                                    ...hoverMui(grey[400], grey[500]),
+                                    '&:hover': {
+                                       transform: 'translateY(-2px)',
+                                       boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+                                    }
                                  }}
                                  >
                                     Get Started
@@ -57,17 +69,17 @@ const Page = ( { isScrolling, home }: check) => {
                         </Link>
                         </li>
                      <li>
-                        <Link href='#HowItWorks' className='bg-transparent py-2 px-5 rounded-lg hover:bg-white/5 active:bg-white/10 transition duration-100 ease-in-out text-white font-medium'>
+                        <Link href='#HowItWorks' className='landing-navbar-btn'>
                            How It Works
                         </Link>
                      </li>
                      <li>
-                        <a href='#features' className='bg-transparent py-2 px-5 rounded-lg hover:bg-white/5 active:bg-white/10 transition duration-100 ease-in-out text-white font-medium'>
+                        <a href='#features' className='landing-navbar-btn'>
                               Features
                         </a>
                      </li>
                      <li>
-                        <a href='#about' className='bg-transparent py-2 px-5 rounded-lg hover:bg-white/5 active:bg-white/10 transition duration-100 ease-in-out text-white font-medium'>
+                        <a href='#about' className='landing-navbar-btn'>
                            About Us
                         </a>
                      </li>
@@ -128,6 +140,8 @@ const Page = ( { isScrolling, home }: check) => {
                </AnimatePresence>
          </Box>
       </Box>
+      </motion.div>
+      </AnimatePresence>
     </>
   )
 }
