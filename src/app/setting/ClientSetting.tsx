@@ -346,11 +346,11 @@ useEffect(()=>{
                <Box className={`md:h-[200px] md:justify-start flex place-items-center justify-center glass h-[150px] w-full ${moreDetail? "rounded-t-xl" : "rounded-xl"} py-4`}>
 
                   <Box className='md:ml-[50px] relative'>
-                     <Box className='rounded-[50%] bg-gradient-to-r from-blue-400 to-cyan-400 p-1 shadow-lg'>
+                     <Box className='rounded-full bg-gradient-to-r from-blue-400 to-cyan-400 p-1 shadow-lg'>
                      <Image
                         width='150' 
                         height='150' 
-                        className='md:size-[150px] size-[100px] rounded-[50%] z-10 object-cover shadow-modern' 
+                        className='md:size-[150px] size-[100px] rounded-full z-10 object-cover shadow-modern' 
                         src={imageUrl} 
                         alt="pfp"
                      />

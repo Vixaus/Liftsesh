@@ -33,7 +33,7 @@ const Page = ({ onClose }: check) => {
       date: '2025-01-15',
       title: 'New Features',
       description: 'Liftsesh version 2.10 is out with the new bodyweight tracking system.',
-      features: ['New Bodyweight Tracking System', 'UI Changes', 'UX Enhancements']
+      features: ['New Bodyweight Tracking System', 'UI Changes', 'UX Enhancements', 'Performance Improvements']
    },
       {
          version: "2.00",

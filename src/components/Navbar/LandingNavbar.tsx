@@ -29,11 +29,11 @@ const Page = ( { isScrolling, home }: check) => {
 
   return (
     <>
-      <Box component='nav' className={`lg:block hidden fixed top-0 left-0 right-0 z-50 p-5 transition-all duration-300 ${isScrolling? '2xl:px-96 lg:px-40' : '2xl:px-32 lg:px-10'} select-none`} >
-         <Box className={`h-16 flex text-white rounded-xl backdrop-blur-sm  ${isScrolling? 'bg-slate-900/80 border-white/10 border-2' : 'bg-transparent'}`}>
+      <Box component='nav' className={`lg:block hidden fixed top-0 left-0 right-0 z-50 p-5 transition-all duration-500 ${isScrolling? '2xl:px-96 lg:px-40' : '2xl:px-32 lg:px-10'} select-none`} >
+         <Box className={`h-16 flex text-white rounded-xl ${isScrolling? 'bg-slate-900/80 border-white/10 border-2' : 'bg-transparent backdrop-blur-sm '}`}>
          <Box className={`w-full flex place-items-center`}>
-               <Link href='/' className='ml-[50px] text-2xl font-bold cursor-pointer hover:text-white/80 w-[120px] my-auto'>
-                  <Image width={120} height={100} src="/images/logo.svg" alt="logo image" style={{ width: 'auto', height: 'auto' }} />
+               <Link href='/' className='ml-[50px] text-2xl font-bold cursor-pointer hover:text-white/80 w-[120px] my-auto bg-transparent'>
+                  <Image width={120} height={100} src="/images/logo.webp" alt="logo image" style={{ width: 'auto', height: 'auto' }} unoptimized />
                </Link>
                {home && (
                   <Box component='ul' className='mr-[50px] flex-1 flex flex-row-reverse gap-5 place-items-center'>
@@ -57,17 +57,17 @@ const Page = ( { isScrolling, home }: check) => {
                         </Link>
                         </li>
                      <li>
-                        <Link href='#HowItWorks' className='bg-transparent py-[6px] px-[15px] rounded-lg hover:bg-white/5 active:bg-white/10 transition duration-100 ease-in-out text-white font-medium'>
+                        <Link href='#HowItWorks' className='bg-transparent py-2 px-5 rounded-lg hover:bg-white/5 active:bg-white/10 transition duration-100 ease-in-out text-white font-medium'>
                            How It Works
                         </Link>
                      </li>
                      <li>
-                        <a href='#features' className='bg-transparent py-[6px] px-[15px] rounded-lg hover:bg-white/5 active:bg-white/10 transition duration-100 ease-in-out text-white font-medium'>
+                        <a href='#features' className='bg-transparent py-2 px-5 rounded-lg hover:bg-white/5 active:bg-white/10 transition duration-100 ease-in-out text-white font-medium'>
                               Features
                         </a>
                      </li>
                      <li>
-                        <a href='#about' className='bg-transparent py-[6px] px-[15px] rounded-lg hover:bg-white/5 active:bg-white/10 transition duration-100 ease-in-out text-white font-medium'>
+                        <a href='#about' className='bg-transparent py-2 px-5 rounded-lg hover:bg-white/5 active:bg-white/10 transition duration-100 ease-in-out text-white font-medium'>
                            About Us
                         </a>
                      </li>
@@ -78,11 +78,11 @@ const Page = ( { isScrolling, home }: check) => {
       </Box>
 
       <Box component='nav' className={`max-lg:block hidden fixed top-0 left-0 right-0 z-50 p-5 transition-all duration-300 select-none`} >
-         <Box className={`relative backdrop-blur-sm h-14 flex text-white place-items-center rounded-lg
-            ${isScrolling? 'bg-slate-900/80 border-white/10 border-2 ' : 'bg-transparent '} ${menu? 'rounded-b-none' : ''}`}>
-            <Box className='mx-[20px] w-full flex place-items-center gap-'>
+         <Box className={`relative h-14 flex text-white place-items-center rounded-lg
+            ${isScrolling || menu? 'bg-slate-900 border-white/10 border-[1px] ' : 'bg-transparent backdrop-blur-sm '} ${menu? 'rounded-b-none' : ''}`}>
+            <Box className='mx-[20px] w-full flex place-items-center gap-5'>
                <Link href='/' className='flex text-xl font-bold w-[100px] my-auto'>
-                  <Image width={20} height={20} src="/images/logo.svg" alt="logo image" style={{ width: 'auto', height: 'auto' }} />
+                  <Image width={20} height={20} src="/images/logo.webp" alt="logo image" style={{ width: 'auto', height: 'auto' }} unoptimized />
                </Link>
                {home && (
                   <button onClick={(e) => handleMenu(e)} className='flex flex-1 flex-row-reverse w-full'>
@@ -109,19 +109,19 @@ const Page = ( { isScrolling, home }: check) => {
                      exit={{ y: -20, opacity: 0, height: 'auto'  }}
                      transition={{ duration: 0.2, ease: "easeOut" }}
                   >
-                     <Box component='ul' className='flex flex-col'>
-                     <li className='p-3 border-t-[1px] border-b-[1px] border-white/20 bg-gray-900/90'>
-                        <a href='#about' className='hover-white-text  bg-gray-900/90'>About us</a>
-                     </li>
-                     <li className='p-3 border-b-[1px] border-white/20  bg-gray-900/90'>
-                        <a href='#features' className='hover-white-text'>Features</a>
-                     </li>
-                     <li className='p-3 border-b-[1px] border-white/20  bg-gray-900/90'>
-                        <a href='#HowItWorks' className='hover-white-text'>How It Works</a>
-                     </li>
-                     <li className={`p-3 border-b-[1px] border-white/20  bg-gray-900/90 ${menu? 'rounded-b-xl' : ''}`}>
-                        <Link href='/login' className='hover-white-text'>Get Started</Link>
-                     </li>
+                     <Box component='ul' className={`flex flex-col rounded-b-xl`}>
+                        <li className='p-3 border-t-[1px] border-b-[1px] border-white/20 bg-slate-900'>
+                           <a href='#about' className='hover-white-text '>About us</a>
+                        </li>
+                        <li className='p-3 border-b-[1px] border-white/20 bg-slate-900'>
+                           <a href='#features' className='hover-white-text'>Features</a>
+                        </li>
+                        <li className='p-3 border-b-[1px] border-white/20 bg-slate-900'>
+                           <a href='#HowItWorks' className='hover-white-text'>How It Works</a>
+                        </li>
+                        <li className={`p-3 border-b-[1px] border-white/20 bg-slate-900 ${menu? 'rounded-b-xl' : ''}`}>
+                           <Link href='/login' className='hover-white-text'>Get Started</Link>
+                        </li>
                      </Box>
                   </motion.div>
                )}
