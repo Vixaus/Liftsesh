@@ -75,6 +75,7 @@ const Page = () => {
    useEffect(() => {
       const observer = new IntersectionObserver((entries) => {
          entries.forEach((entry) => {
+            console.log('Intersection observed:', entry.target.className, entry.isIntersecting)
             if(entry.isIntersecting){
                entry.target.classList.remove('opacity-0')
                entry.target.classList.add('opacity-100')
@@ -89,14 +90,27 @@ const Page = () => {
          rootMargin: '0px 0px -50px 0px'
       })
 
-      const element = document.querySelectorAll<HTMLElement>('.fade')
+      const setupObserver = () => {
+         const element = document.querySelectorAll<HTMLElement>('.fade')
+         console.log('Setting up observer for', element.length, 'fade elements')
+         element.forEach((el) => {
+            observer.observe(el)
+         })
+      }
 
-      element.forEach((el) => {
-         observer.observe(el)
-      })
+      // Initial setup for elements that are always visible
+      setupObserver()
+
+      // Re-setup when preloading completes to include about section elements
+      if (!isPreloading) {
+         const timer = setTimeout(() => {
+            setupObserver()
+         }, 300)
+         return () => clearTimeout(timer)
+      }
 
       return () => observer.disconnect();
-   }, [])
+   }, [isPreloading])
 
    useEffect(() => {
       if(!isPreloading){
@@ -115,7 +129,6 @@ const Page = () => {
          )}
       </Box>
         <Box className='w-screen h-screen overflow-y-auto custom-scrollbar scroll-smooth relative bg-black'>
-            {/* Preloading indicator */}
             {isPreloading && (
               <Box className='w-full h-full flex items-center justify-center'>
                 <CircularProgress/>
@@ -140,11 +153,11 @@ const Page = () => {
                   <Box className='lg:flex-row flex 2xl:gap-16 flex-col justify-center items-center relative z-10 px-6 2xl:px-16 py-28'>
                      <Box className='flex flex-col max-w-2xl' style={{ opacity: isPreloading ? 0 : 1, transition: 'opacity 0.5s ease-in-out' }}>
                      <Box className='mb-6'>
-                        <span className='px-4 py-2 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-200 text-sm font-semibold fade-in fade'>
+                        <span className='px-4 py-2 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-200 text-sm font-semibold fade-in fade opacity-0'>
                            ✨ 100% Free
                         </span>
                      </Box>
-                     <h1 className='2xl:text-[60px] text-[40px] text-white font-bold leading-tight mb-6 fade-in fade'>
+                     <h1 className='2xl:text-[60px] text-[40px] text-white font-bold leading-tight mb-6 fade-in fade opacity-0'>
                         <SplitText
                            text="Track Your Workouts"
                            className=""
@@ -156,7 +169,7 @@ const Page = () => {
                            to={{ opacity: 1, y: 0 }}
                            threshold={0.1}
                            rootMargin="-100px"
-                           textAlign="center"
+                           textAlign="left"
                            onLetterAnimationComplete={() => {}}
                         />
                         <br />
@@ -177,7 +190,7 @@ const Page = () => {
                      </h1>
                      <SplitText
                         text="Liftsesh is the best free workout tracker app to log your workouts and track your progress so you can reach your fitness goals. No paywalls or subscriptions. Just powerful workout logging at no cost."
-                        className="2xl:text-xl text-lg text-white/80 mb-10 leading-relaxed fade-in fade"
+                        className="2xl:text-xl text-lg text-white/80 mb-10 leading-relaxed fade-in fade opacity-0"
                         delay={25}
                         duration={0.2}
                         ease="power3.out"
@@ -190,7 +203,7 @@ const Page = () => {
                         onLetterAnimationComplete={() => {}}
                      />
 
-                        <Link href='/login' className='w-fit fade-in fade'>
+                        <Link href='/login' className='w-fit fade-in fade opacity-0'>
                            <button 
                               className="group w-[280px] lg:w-[320px] h-14 text-lg font-semibold text-white rounded-2xl border border-white/10 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_12px_48px_rgba(59,130,246,0.4)] hover:border-white/20 active:translate-y-0"
                               style={{
@@ -212,11 +225,11 @@ const Page = () => {
                         </Link>
                      </Box>
                   
-                     <Box className='fade-in fade relative 2xl:ml-16 mt-16 lg:mt-0 select-none' style={{ opacity: isPreloading ? 0 : 1, transition: 'opacity 0.5s ease-in-out' }}>
+                     <Box className='fade-in fade opacity-0 relative 2xl:ml-16 mt-16 lg:mt-0 select-none'>
                         <Box className='absolute inset-0' />
                               <Image 
                                  priority
-                                 className='relative hover:brightness-125 rounded-2xl'  
+                                 className='relative rounded-2xl'  
                                  width='525' 
                                  height='525' 
                                  src={demo}
@@ -449,16 +462,16 @@ const Page = () => {
                </h2>
             </Box>
             <Box className='fade fade-in opacity-0'>
-            <LogoLoop
-               logos={socialReviews}
-               speed={120}
-               direction="left"
-               logoHeight={48}
-               gap={40}
-               pauseOnHover
-               fadeOut
-               fadeOutColor="black"
-               ariaLabel="Technology partners"
+               <LogoLoop
+                  logos={socialReviews}
+                  speed={120}
+                  direction="left"
+                  logoHeight={48}
+                  gap={40}
+                  pauseOnHover
+                  fadeOut
+                  fadeOutColor="black"
+                  ariaLabel="Technology partners"
                />
             </Box>
          </section>
