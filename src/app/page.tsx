@@ -19,23 +19,23 @@ import { Box } from '@mui/material'
 import EmojiEventsOutlinedIcon from '@mui/icons-material/EmojiEventsOutlined';
 import QueryBuilderOutlinedIcon from '@mui/icons-material/QueryBuilderOutlined';
 import QueryStatsIcon from '@mui/icons-material/QueryStats';
+import CircularProgress from '@mui/material/CircularProgress';
 // Components
 import LandingNavbar from '../components/Navbar/LandingNavbar'
 import SocialReview from '../components/SocialReview'
 // React Bits
 import DarkVeil from '../components/ReactBits/DarkVeil';
 import LogoLoop from '../components/ReactBits/LogoLoop';
+import SplitText from '../components/ReactBits/SplitText';
+// Framer Motion
+import { motion } from 'framer-motion';
 
 const Page = () => {
 
    const [isScrolling, setIsScrolling] = useState<boolean>(false)
-   const [isLoadedBg, setIsLoadedBg] = useState<boolean>(false)
+   const [loadNavbar, setLoadNavbar] = useState<boolean>(false)
+   const [isPreloading, setIsPreloading] = useState<boolean>(true)
 
-   const handleLoadCanvas = () => {
-      setTimeout(() => {
-         setIsLoadedBg(true)
-      }, 1000)
-   }
 
    const socialReviews = [
       { node: <SocialReview pfp={nouryx} name='@n0uryx' review='Liftsesh is goated. I&apos;ll never have to pay for a fitness app again.' />, 
@@ -51,7 +51,6 @@ const Page = () => {
          title: "React", 
       }
     ];
-    
 
    useEffect(() => {
       const handleScroll = () => {
@@ -99,73 +98,134 @@ const Page = () => {
       return () => observer.disconnect();
    }, [])
 
+   useEffect(() => {
+      if(!isPreloading){
+         const preloadTimer = setTimeout(() => {
+            setLoadNavbar(true)
+         }, 1000)
+         return () => clearTimeout(preloadTimer)
+      }
+   },[isPreloading])
+
   return (
     <React.Fragment>
-      <div className="relative z-20">
-         {isLoadedBg && (
+      <Box className="relative z-20">
+         {loadNavbar && (
             <LandingNavbar isScrolling={isScrolling} home={true}/>
          )}
-      </div>
+      </Box>
         <Box className='w-screen h-screen overflow-y-auto custom-scrollbar scroll-smooth relative bg-black'>
-            <section id='about' className='min-h-screen min-w-screen flex items-center justify-center relative overflow-hidden z-10'>
-               <div className="absolute inset-0 z-0 h-full w-full">
-                  <DarkVeil hueShift={30} speed={1} onLoad={() => {handleLoadCanvas()}}/>
-               </div>
-               <Box className='lg:flex-row flex 2xl:gap-16 flex-col justify-center items-center relative z-10 px-6 2xl:px-16 py-28'>
-                  <Box className='flex flex-col max-w-2xl'>
-                  <Box className='mb-6'>
-                     <span className='px-4 py-2 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-200 text-sm font-semibold fade-in fade'>
-                        ✨ 100% Free
-                     </span>
-                  </Box>
-                  <h1 className='2xl:text-[60px] text-[40px] text-white font-bold leading-tight mb-6 fade-in fade'>
-                     Track Your Workouts 
-                     <br />
-                     <span className='bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent'>
-                        Seamlessly
-                     </span>
-                  </h1>
-                  <p className='2xl:text-xl text-lg text-white/80 mb-10 leading-relaxed fade-in fade'>
-                     Liftsesh is the best free workout tracker app to log your workouts and track your progress so you can reach your fitness goals.
-                     <br className='hidden lg:block' />
-                     No paywalls or subscriptions. Just powerful workout logging at no cost. 
-                  </p>
-
-                     <Link href='/login' className='w-fit fade-in fade'>
-                        <button 
-                           className="group w-[280px] lg:w-[320px] h-14 text-lg font-semibold text-white rounded-2xl border border-white/10 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_12px_48px_rgba(59,130,246,0.4)] hover:border-white/20 active:translate-y-0"
-                           style={{
-                              background: 'linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%)',
-                              boxShadow: '0 8px 32px rgba(59, 130, 246, 0.3)',
-                           }}
-                           onMouseEnter={(e) => {
-                              e.currentTarget.style.background = 'linear-gradient(135deg, #2563eb 0%, #0891b2 100%)';
-                           }}
-                           onMouseLeave={(e) => {
-                              e.currentTarget.style.background = 'linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%)';
-                           }}
-                        >
-                           <span className='flex items-center justify-center gap-2'>
-                              Start Tracking Now
-                              <span className='ml-2 group-hover:translate-x-1 transition-transform'>→</span>
-                           </span>
-                        </button>
-                     </Link>
-                  </Box>
-               
-                  <Box className='fade-in fade relative 2xl:ml-16 mt-16 lg:mt-0 select-none'>
-                     <Box className='absolute inset-0' />
-                           <Image 
-                              priority
-                              className='relative hover:brightness-125 hover-scale-105 rounded-2xl transition-all duration-300 ease-out'  
-                              width='525' 
-                              height='525' 
-                              src={demo}
-                              alt='Liftsesh workout log interface demo'
-                           />
-                     </Box>
+            {/* Preloading indicator */}
+            {isPreloading && (
+              <Box className='w-full h-full flex items-center justify-center'>
+                <CircularProgress/>
+              </Box>
+            )}
+               <Box className="absolute inset-0 z-0 h-full w-full" style={{ opacity: isPreloading ? 0 : 1, transition: 'opacity 0.5s ease-in-out' }}>
+                  <DarkVeil 
+                     hueShift={30} 
+                     speed={1} 
+                     onLoad={() => {setIsPreloading(false)}}
+                  />
                </Box>
-            </section>
+            {!isPreloading && (
+               <motion.section 
+                  id='about' 
+                  className='min-h-screen min-w-screen flex items-center justify-center relative overflow-hidden z-10'
+                  initial={{ opacity: 0, y: 50 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -50 }}
+                  transition={{ duration: 0.5, ease: "easeOut" }}
+               >
+                  <Box className='lg:flex-row flex 2xl:gap-16 flex-col justify-center items-center relative z-10 px-6 2xl:px-16 py-28'>
+                     <Box className='flex flex-col max-w-2xl' style={{ opacity: isPreloading ? 0 : 1, transition: 'opacity 0.5s ease-in-out' }}>
+                     <Box className='mb-6'>
+                        <span className='px-4 py-2 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-200 text-sm font-semibold fade-in fade'>
+                           ✨ 100% Free
+                        </span>
+                     </Box>
+                     <h1 className='2xl:text-[60px] text-[40px] text-white font-bold leading-tight mb-6 fade-in fade'>
+                        <SplitText
+                           text="Track Your Workouts"
+                           className=""
+                           delay={50}
+                           duration={0.2}
+                           ease="power3.out"
+                           splitType="chars"
+                           from={{ opacity: 0, y: 40 }}
+                           to={{ opacity: 1, y: 0 }}
+                           threshold={0.1}
+                           rootMargin="-100px"
+                           textAlign="center"
+                           onLetterAnimationComplete={() => {}}
+                        />
+                        <br />
+                        <SplitText
+                           text="Seamlessly"
+                           className="text-cyan-400"
+                           delay={50}
+                           duration={0.2}
+                           ease="power3.out"
+                           splitType="chars"
+                           from={{ opacity: 0, y: 40 }}
+                           to={{ opacity: 1, y: 0 }}
+                           threshold={0.1}
+                           rootMargin="0"
+                           textAlign="center"
+                           onLetterAnimationComplete={() => {}}
+                        />
+                     </h1>
+                     <SplitText
+                        text="Liftsesh is the best free workout tracker app to log your workouts and track your progress so you can reach your fitness goals. No paywalls or subscriptions. Just powerful workout logging at no cost."
+                        className="2xl:text-xl text-lg text-white/80 mb-10 leading-relaxed fade-in fade"
+                        delay={25}
+                        duration={0.2}
+                        ease="power3.out"
+                        splitType="words"
+                        from={{ opacity: 0, y: 40 }}
+                        to={{ opacity: 1, y: 0 }}
+                        threshold={0.1}
+                        rootMargin="0"
+                        textAlign="left"
+                        onLetterAnimationComplete={() => {}}
+                     />
+
+                        <Link href='/login' className='w-fit fade-in fade'>
+                           <button 
+                              className="group w-[280px] lg:w-[320px] h-14 text-lg font-semibold text-white rounded-2xl border border-white/10 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_12px_48px_rgba(59,130,246,0.4)] hover:border-white/20 active:translate-y-0"
+                              style={{
+                                 background: 'linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%)',
+                                 boxShadow: '0 8px 32px rgba(59, 130, 246, 0.3)',
+                              }}
+                              onMouseEnter={(e) => {
+                                 e.currentTarget.style.background = 'linear-gradient(135deg, #2563eb 0%, #0891b2 100%)';
+                              }}
+                              onMouseLeave={(e) => {
+                                 e.currentTarget.style.background = 'linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%)';
+                              }}
+                           >
+                              <span className='flex items-center justify-center gap-2'>
+                                 Start Tracking Now
+                                 <span className='ml-2 group-hover:translate-x-1 transition-transform'>→</span>
+                              </span>
+                           </button>
+                        </Link>
+                     </Box>
+                  
+                     <Box className='fade-in fade relative 2xl:ml-16 mt-16 lg:mt-0 select-none' style={{ opacity: isPreloading ? 0 : 1, transition: 'opacity 0.5s ease-in-out' }}>
+                        <Box className='absolute inset-0' />
+                              <Image 
+                                 priority
+                                 className='relative hover:brightness-125 rounded-2xl'  
+                                 width='525' 
+                                 height='525' 
+                                 src={demo}
+                                 alt='Liftsesh workout log interface demo'
+                              />
+                        </Box>
+                  </Box>        
+            </motion.section>
+         )}
 
          <section id='features' className='lg:py-32 py-24 relative overflow-hidden z-10 bg-gradient-to-b from-black to-blue-900/20'>
             <Box className='relative z-10 max-lg:place-items-center flex flex-col'>
@@ -289,7 +349,7 @@ const Page = () => {
                         <Box className='absolute inset-0 bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-3xl blur-2xl transform -rotate-3' />
                         <Image
                            placeholder='blur'
-                           className='relative rounded-2xl select-none object-cover border-2 border-blue-500/30 hover-scale-105 hover:shadow-glow shadow-2xl' 
+                           className='relative rounded-2xl select-none object-cover border-2 border-blue-500/30' 
                            width='450' 
                            height='450' 
                            src={tutorial_1}
@@ -333,7 +393,7 @@ const Page = () => {
                         <Box className='absolute inset-0 bg-gradient-to-br from-cyan-500/20 to-blue-600/20 rounded-3xl blur-2xl transform rotate-3' />
                         <Image
                            placeholder='blur'
-                           className='relative rounded-2xl select-none object-cover border-2 border-cyan-500/30 hover-scale-105 hover:shadow-glow shadow-2xl' 
+                           className='relative rounded-2xl select-none object-cover border-2 border-cyan-500/30' 
                            width='450' 
                            height='450' 
                            src={tutorial_2}
@@ -349,7 +409,7 @@ const Page = () => {
                         <Box className='absolute inset-0 bg-gradient-to-br from-blue-600/20 to-indigo-500/20 rounded-3xl blur-2xl transform -rotate-3' />
                            <Image 
                               placeholder='blur'
-                              className='relative rounded-2xl select-none object-cover border-2 border-blue-600/30 hover-scale-105 hover:shadow-glow shadow-2xl' 
+                              className='relative rounded-2xl select-none object-cover border-2 border-blue-600/30' 
                               width='450' 
                               height='450' 
                               src={tutorial_3}
@@ -423,20 +483,20 @@ const Page = () => {
 
          {/* Footer */}
          <footer className='relative z-10 max-lg:gap-10 lg:flex-row lg:px-20 flex flex-col justify-between px-10 py-12 bg-black pointer-events-auto'>
-            <div className='flex flex-col gap-5'>
+            <Box className='flex flex-col gap-5'>
                <a href="#about" className='w-fit pointer-events-auto select-none'>
                   <Image width={110} height={50} src={logo} alt="logo image" className='cursor-pointer'/>
                </a>
                <p className='text-white/60'>Track your strength, achieve your best results with Liftsesh, <br/> the free workout tracker for everyone.</p>
-            </div>
+            </Box>
 
-            <div className='flex gap-20'>
-               <div className='flex flex-col gap-3'>
+            <Box className='flex gap-20'>
+               <Box className='flex flex-col gap-3'>
                   <a href="#about" className='text-white/60 hover:text-white transition-colors cursor-pointer w-fit pointer-events-auto'>About</a>
                   <a href="#features" className='text-white/60 hover:text-white transition-colors cursor-pointer w-fit pointer-events-auto'>Features</a>
                   <a href="#HowItWorks" className='text-white/60 hover:text-white transition-colors cursor-pointer w-fit pointer-events-auto'>How It Works</a>
-               </div>
-               <div className='flex flex-col gap-3'>
+               </Box>
+               <Box className='flex flex-col gap-3'>
                   <a 
                      target='_blank'
                      rel="noopener noreferrer"
@@ -461,8 +521,8 @@ const Page = () => {
                   >
                      Tiktok
                   </a>
-               </div>
-            </div>
+               </Box>
+            </Box>
          </footer>
       </Box>
    </React.Fragment>

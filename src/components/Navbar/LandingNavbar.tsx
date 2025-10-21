@@ -35,7 +35,7 @@ const Page = ( { isScrolling, home }: check) => {
          initial={{ opacity: 0, y: -50 }}
          animate={{ opacity: 1, y: 0 }}
          exit={{ opacity: 0, y: -50 }}
-         transition={{ duration: 0.2, ease: "easeOut" }}
+         transition={{ duration: 0.5, ease: "easeOut" }}
       >
       <Box component='nav' className={`lg:block hidden fixed top-0 left-0 right-0 z-50 p-5 transition-all duration-500 ${isScrolling? '2xl:px-96 lg:px-40' : '2xl:px-32 lg:px-10'} select-none`} >
          <Box className={`h-16 flex text-white rounded-xl ${isScrolling? 'bg-slate-900/80 border-white/10 border-2' : 'bg-transparent backdrop-blur-sm '}`}>
