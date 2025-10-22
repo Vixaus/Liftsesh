@@ -49,7 +49,7 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
    const [selectedExercise, setSelectedExercise] = useState<string>("")
    const [selectList, setSelectList] = useState<fetchAPI[]>([{name: 'Create My Own Exercise', id: 'createNewExercise'}])
    const [createOwnExercise, setCreateOwnExercise] = useState<boolean>(false)
-   const [displayedCount, setDisplayedCount] = useState<number>(10)
+   const [displayedCount, setDisplayedCount] = useState<number>(20)
    const [searchQuery, setSearchQuery] = useState("")
    const [enterRep, setEnterRep] = useState<number>(0)
    const [enterWeight, setEnterWeight] = useState<number>(0)
@@ -91,13 +91,12 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
 
    const handleScroll = (e: React.UIEvent<HTMLElement>) => {
       const list = e.currentTarget
-      const isBottom = list.scrollTop + list.clientHeight >= list.scrollHeight - 10
+      const isBottom = list.scrollTop + list.clientHeight >= list.scrollHeight
 
-      // Save current scroll position
-      setScrollPosition(list.scrollTop)
 
       if(isBottom && displayedCount < filteredList.length){
-         setDisplayedCount((prev) => Math.min(prev + 20, filteredList.length))
+         setDisplayedCount((prev) => Math.min(prev + 50, filteredList.length))
+         setScrollPosition(list.scrollTop)
       }
    }
 
@@ -133,7 +132,6 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
 
    // Reset displayedCount when search query changes
    useEffect(() => {
-      setDisplayedCount(10)
       setScrollPosition(0)
    }, [searchQuery])
 

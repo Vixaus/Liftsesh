@@ -42,7 +42,7 @@ const InputComponent = ({section, placeholder, onChangeValue, id, validatedEmail
                   endAdornment: (
                      <InputAdornment position="end">
                         <Box onClick={() => closeIcon?.()} className='cursor-pointer'>
-                           <CloseIcon sx={{color: 'white'}}/>
+                           <CloseIcon sx={{color: 'white', opacity: 0.5}}/>
                         </Box>
                      </InputAdornment>
                   ),

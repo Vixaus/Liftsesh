@@ -22,7 +22,7 @@ const csp = [
   "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:",
 
   // การเรียก API/Realtime
-  `connect-src 'self' ${SITE_ORIGIN} ${SUPABASE_ORIGIN} https://*.supabase.co wss://*.supabase.co`,
+  `connect-src 'self' ${SITE_ORIGIN} ${SUPABASE_ORIGIN} https://*.supabase.co wss://*.supabase.co https://raw.githubusercontent.com`,
 
   // ส่งฟอร์ม
   `form-action 'self' ${SUPABASE_ORIGIN}`,
