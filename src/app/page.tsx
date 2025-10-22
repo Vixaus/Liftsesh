@@ -19,22 +19,20 @@ import { Box } from '@mui/material'
 import EmojiEventsOutlinedIcon from '@mui/icons-material/EmojiEventsOutlined';
 import QueryBuilderOutlinedIcon from '@mui/icons-material/QueryBuilderOutlined';
 import QueryStatsIcon from '@mui/icons-material/QueryStats';
-import CircularProgress from '@mui/material/CircularProgress';
 // Components
 import LandingNavbar from '../components/Navbar/LandingNavbar'
 import SocialReview from '../components/SocialReview'
 // React Bits
-import DarkVeil from '../components/ReactBits/DarkVeil';
 import LogoLoop from '../components/ReactBits/LogoLoop';
 import SplitText from '../components/ReactBits/SplitText';
+import Aurora from '../components/ReactBits/Aurora'
 // Framer Motion
 import { motion } from 'framer-motion';
 
 const Page = () => {
 
    const [isScrolling, setIsScrolling] = useState<boolean>(false)
-   const [loadNavbar, setLoadNavbar] = useState<boolean>(false)
-   const [isPreloading, setIsPreloading] = useState<boolean>(true)
+   const [loaded, setLoaded] = useState<boolean>(false)
 
 
    const socialReviews = [
@@ -75,7 +73,6 @@ const Page = () => {
    useEffect(() => {
       const observer = new IntersectionObserver((entries) => {
          entries.forEach((entry) => {
-            console.log('Intersection observed:', entry.target.className, entry.isIntersecting)
             if(entry.isIntersecting){
                entry.target.classList.remove('opacity-0')
                entry.target.classList.add('opacity-100')
@@ -90,68 +87,58 @@ const Page = () => {
          rootMargin: '0px 0px -50px 0px'
       })
 
-      const setupObserver = () => {
-         const element = document.querySelectorAll<HTMLElement>('.fade')
-         console.log('Setting up observer for', element.length, 'fade elements')
-         element.forEach((el) => {
-            observer.observe(el)
-         })
-      }
+      const element = document.querySelectorAll<HTMLElement>('.fade')
 
-      // Initial setup for elements that are always visible
-      setupObserver()
-
-      // Re-setup when preloading completes to include about section elements
-      if (!isPreloading) {
-         const timer = setTimeout(() => {
-            setupObserver()
-         }, 300)
-         return () => clearTimeout(timer)
-      }
+      element.forEach((el) => {
+         observer.observe(el)
+      })
 
       return () => observer.disconnect();
-   }, [isPreloading])
+   }, [loaded])
 
    useEffect(() => {
-      if(!isPreloading){
-         const preloadTimer = setTimeout(() => {
-            setLoadNavbar(true)
-         }, 1000)
-         return () => clearTimeout(preloadTimer)
-      }
-   },[isPreloading])
+     
+     const heroTimer = setTimeout(async () => {
+      setLoaded(true)
+      }, 1000)
+
+      return () => clearTimeout(heroTimer)
+   },[])
 
   return (
     <React.Fragment>
-      <Box className="relative z-20">
-         {loadNavbar && (
-            <LandingNavbar isScrolling={isScrolling} home={true}/>
-         )}
-      </Box>
-        <Box className='w-screen h-screen overflow-y-auto custom-scrollbar scroll-smooth relative bg-black'>
-            {isPreloading && (
-              <Box className='w-full h-full flex items-center justify-center'>
-                <CircularProgress/>
-              </Box>
+         <Box className="relative z-20">
+            {loaded && (
+               <LandingNavbar isScrolling={isScrolling} home={true}/>
             )}
-               <Box className="absolute inset-0 z-0 h-full w-full" style={{ opacity: isPreloading ? 0 : 1, transition: 'opacity 0.5s ease-in-out' }}>
-                  <DarkVeil 
-                     hueShift={30} 
-                     speed={1} 
-                     onLoad={() => {setIsPreloading(false)}}
-                  />
-               </Box>
-            {!isPreloading && (
-               <motion.section 
-                  id='about' 
-                  className='min-h-screen min-w-screen flex items-center justify-center relative overflow-hidden z-10'
+         </Box>
+         <Box className='w-screen h-screen overflow-y-auto custom-scrollbar scroll-smooth relative bg-black'>
+            <section  id='about' className='min-h-screen min-w-screen flex items-center justify-center relative overflow-hidden z-10'
+            >
+               {loaded ? (
+                  <Box className='absolute inset-0 z-0'>
+                     <Aurora
+                        colorStops={["#023475", "#03459c", "#03459c"]}
+                        blend={0.5}
+                        amplitude={1.0}
+                        speed={0.5}
+                     />
+                  </Box>
+               ):(
+                  <Box className='absolute inset-0 z-0'>
+                     <div className='w-full h-full bg-black' />
+                  </Box>
+               )}
+  
+               {loaded && (
+               <motion.div
+                  className='lg:flex-row flex 2xl:gap-16 flex-col justify-center items-center relative px-6 2xl:px-16 py-28 z-10'
                   initial={{ opacity: 0, y: 50 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -50 }}
                   transition={{ duration: 0.5, ease: "easeOut" }}
-               >
-                  <Box className='lg:flex-row flex 2xl:gap-16 flex-col justify-center items-center relative z-10 px-6 2xl:px-16 py-28'>
-                     <Box className='flex flex-col max-w-2xl' style={{ opacity: isPreloading ? 0 : 1, transition: 'opacity 0.5s ease-in-out' }}>
+                  >
+                     <Box className='flex flex-col max-w-2xl'>
                      <Box className='mb-6'>
                         <span className='px-4 py-2 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-200 text-sm font-semibold fade-in fade opacity-0'>
                            ✨ 100% Free
@@ -236,9 +223,9 @@ const Page = () => {
                                  alt='Liftsesh workout log interface demo'
                               />
                         </Box>
-                  </Box>        
-            </motion.section>
-         )}
+               </motion.div> 
+               )}
+            </section>
 
          <section id='features' className='lg:py-32 py-24 relative overflow-hidden z-10 bg-gradient-to-b from-black to-blue-900/20'>
             <Box className='relative z-10 max-lg:place-items-center flex flex-col'>
