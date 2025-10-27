@@ -130,11 +130,18 @@ const Page = ({ user_id }: { user_id: any }) => {
         <div className='space-y-4'>
           <TextField
             type="number"
+            slotProps={{ htmlInput: { min: 0, max: 1000, step: 0.1 } }}
             placeholder="Enter your goal weight"
             value={formData.goal_weight}
-            onChange={(e) => setFormData({...formData, goal_weight: e.target.value})}
+            onChange={(e) => {
+              const value = e.target.value;
+              if (value === '' || (parseFloat(value) >= 0 && parseFloat(value) <= 1000)) {
+                setFormData({...formData, goal_weight: value});
+              }
+            }}
             variant="outlined"
             sx={{
+               width: '100%',
               '& .MuiOutlinedInput-root': {
                 backgroundColor: 'rgba(255, 255, 255, 0.1)',
                 borderRadius: '12px',
@@ -311,7 +318,7 @@ const Page = ({ user_id }: { user_id: any }) => {
             {currentStep === steps.length - 1 ? (
               <Button
                 onClick={handleFinish}
-                disabled={!isStepValid()}
+                disabled={isStepValid()}
                 variant="contained"
                 endIcon={<ArrowForwardIcon />}
                 sx={{

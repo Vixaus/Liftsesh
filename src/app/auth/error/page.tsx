@@ -19,7 +19,8 @@ function ErrorContent() {
          Authentication Error
        </h4>
        <p className='md:text-xl text-xl text-white/70 mb-6'>
-         {error || 'An error occurred during authentication'}
+         {error || 'An error occurred during authentication'} <br/>
+         <span>Please try again.</span>
        </p>
        <Button 
          href='/login'
@@ -29,7 +30,7 @@ function ErrorContent() {
            background: 'linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%)',
            fontSize: { xs: '16px', md: '18px' },
            color: 'white',
-           borderRadius: '12px',
+           borderRadius: '8px',
            fontWeight: '600',
            textTransform: 'none',
            marginTop: '30px',

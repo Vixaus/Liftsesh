@@ -33,6 +33,9 @@ export const metadata = {
           },
       ],
    },
+   icons: {
+      icon: [{ url: '/favicon.ico' }],
+    },
  };
  
 export const viewport: Viewport = { themeColor: '#111827' }
