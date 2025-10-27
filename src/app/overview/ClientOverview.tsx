@@ -74,7 +74,7 @@ const Page = ({ currentUserId, imageUrl }: any) => {
          title: "Placeholder",
          description: "For any bussiness inquiries, please contact us at",
          description2: "info@liftsesh.com",
-         icon: <FitnessCenterIcon sx={{ fontSize: {xs: 26, md: 45}, color: 'white' }} />,
+         icon: <FitnessCenterIcon sx={{ fontSize: {xs: 26, xl: 45}, color: 'white' }} />,
          gradient: "from-blue-900 to-purple-800",
          action: "Buy Now"
       },
@@ -83,7 +83,7 @@ const Page = ({ currentUserId, imageUrl }: any) => {
          title: "Placeholder",
          description: "For any bussiness inquiries, please contact us at",
          description2: "info@liftsesh.com",
-         icon: <RestaurantIcon sx={{ fontSize: {xs: 26, md: 45}, color: 'white' }} />,
+         icon: <RestaurantIcon sx={{ fontSize: {xs: 26, xl: 45}, color: 'white' }} />,
          gradient: "from-green-800 to-blue-900",
          action: "Buy Now"
       },
@@ -524,7 +524,7 @@ const Page = ({ currentUserId, imageUrl }: any) => {
                            
                            {/* Action Button */}
                            <motion.button
-                              className="bg-white/20 backdrop-blur-sm text-white px-2 py-1 sm:px-3 sm:py-1.5 md:px-4 md:py-2 mb-2 sm:mb-3 md:mb-5 rounded-lg text-[10px] sm:text-xs md:text-sm font-medium hover:bg-white/30 transition-colors duration-200 self-start"
+                              className="absolute bottom-2 right-10 bg-white/20 backdrop-blur-sm text-white px-2 py-1 sm:px-3 sm:py-1.5 md:px-4 md:py-2 mb-2 sm:mb-3 md:mb-5 rounded-lg text-[10px] sm:text-xs md:text-base font-medium hover:bg-white/30 transition-colors duration-200 self-start"
                               whileHover={{ scale: 1.05 }}
                               whileTap={{ scale: 0.95 }}
                            >
