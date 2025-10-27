@@ -33,6 +33,14 @@ export const metadata = {
           },
       ],
    },
+   twitter: {
+      card: 'summary_large_image',
+      title: 'Liftsesh – Free Workout Tracker',
+      description: 'Liftsesh is a free online workout tracker and fitness app to log workouts, track progress, and reach your fitness goals. Analyze stats and see results — all for free.',
+      images: [
+         { url: `https://www.liftsesh.com/images/og.jpg` },
+      ],
+   },
    icons: {
       icon: [{ url: '/favicon.ico' }],
     },
