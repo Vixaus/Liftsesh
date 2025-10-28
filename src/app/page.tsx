@@ -84,7 +84,7 @@ const Page = () => {
          })
       }, {
          threshold: 0.2,
-         rootMargin: '0px 0px 0px 0px'
+         rootMargin: '0px 0px -50px 0px'
       })
 
       const element = document.querySelectorAll<HTMLElement>('.fade')
@@ -342,11 +342,11 @@ const Page = () => {
                      Simple steps to transform your fitness journey
                   </p>
                </Box>
-               <Box className='flex flex-col place-items-center fade-in opacity-0 fade'>
+               <Box className='flex flex-col place-items-center'>
                <Box className='relative max-w-6xl mx-auto mb-24'>
                   <Box className='lg:flex-row flex-col-reverse flex items-center gap-12 px-6'>
-                     <Box className='relative lg:w-1/2'>
-                        <Box className='absolute inset-0 bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-3xl blur-2xl transform -rotate-3' />
+                     <Box className='relative lg:w-1/2 fade-in opacity-0 fade'>
+                     <Box className='absolute inset-0 bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-3xl blur-2xl transform -rotate-3' />
                         <Image
                            placeholder='blur'
                            className='relative rounded-2xl select-none object-cover border-2 border-blue-500/30' 
@@ -356,7 +356,7 @@ const Page = () => {
                            alt='Creating a custom workout routine screenshot'
                         />
                      </Box>
-                     <Box className='lg:w-1/2 flex flex-col'>
+                     <Box className='lg:w-1/2 flex flex-col fade-in opacity-0 fade'>
                         <Box className='flex items-center mb-6'>
                            <Box className='w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center text-white font-bold text-2xl shadow-lg'>
                               1
@@ -373,9 +373,9 @@ const Page = () => {
                   </Box>
                </Box>
 
-               <Box className='relative max-w-6xl mx-auto mb-24 fade-in opacity-0 fade'>
+               <Box className='relative max-w-6xl mx-auto mb-24'>
                   <Box className='lg:flex-row flex-col flex items-center gap-12 px-6'>
-                     <Box className='lg:w-1/2 flex flex-col'>
+                     <Box className='lg:w-1/2 flex flex-col fade-in opacity-0 fade'>
                         <Box className='flex items-center mb-6'>
                            <Box className='w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white font-bold text-2xl shadow-lg'>
                               2
@@ -389,7 +389,7 @@ const Page = () => {
                            Easily add exercises to your routine from our extensive exercise library, ensuring you always have the right moves for your training.
                         </p>
                      </Box>
-                     <Box className='relative lg:w-1/2'>
+                     <Box className='relative lg:w-1/2 fade-in opacity-0 fade'>
                         <Box className='absolute inset-0 bg-gradient-to-br from-cyan-500/20 to-blue-600/20 rounded-3xl blur-2xl transform rotate-3' />
                         <Image
                            placeholder='blur'
@@ -405,7 +405,7 @@ const Page = () => {
 
                <Box className='relative max-w-6xl mx-auto mb-24 fade-in opacity-0 fade'>
                   <Box className='lg:flex-row flex-col-reverse flex items-center gap-12 px-6'>
-                     <Box className='relative lg:w-1/2'>
+                     <Box className='relative lg:w-1/2 fade-in opacity-0 fade'>
                         <Box className='absolute inset-0 bg-gradient-to-br from-blue-600/20 to-indigo-500/20 rounded-3xl blur-2xl transform -rotate-3' />
                            <Image 
                               placeholder='blur'
@@ -416,7 +416,7 @@ const Page = () => {
                               alt='Logging sets and reps workout screenshot'
                            />
                         </Box>
-                        <Box className='lg:w-1/2 flex flex-col'>
+                        <Box className='lg:w-1/2 flex flex-col fade-in opacity-0 fade'>
                            <Box className='flex items-center mb-6'>
                               <Box className='w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-500 flex items-center justify-center text-white font-bold text-2xl shadow-lg'>
                                  3
