@@ -41,6 +41,15 @@ export const metadata = {
          { url: `https://www.liftsesh.com/images/og.jpg` },
       ],
    },
+   robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        ['max-image-preview']: 'none',
+      },
+    },
    icons: {
       icon: [{ url: '/favicon.ico' }],
     },
