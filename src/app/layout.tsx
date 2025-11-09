@@ -58,12 +58,25 @@ export const metadata = {
 export const viewport: Viewport = { themeColor: '#111827' }
 
 export default function RootLayout({children}: {children: React.ReactNode}) {
+
+   const siteNameLd = {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Liftsesh",
+      "alternateName": ["Liftsesh Workout Tracker"],
+      "url": "https://www.liftsesh.com/",
+    }
+
+    
   return (
     <html lang="en" className={`${roboto.variable} scroll-smooth`}>
       <head>
          <link rel="preconnect" href="https://mcresoxmqsbkfzytxjtg.supabase.co" />
          <link rel="dns-prefetch" href="https://static.vecteezy.com" />
-         <link rel="preload" href="/images/transparent.png" as="image" />
+         <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(siteNameLd) }}
+         />
       </head>
       <body className='min-h-dvh bg-[#111827]'>
          <Providers>
