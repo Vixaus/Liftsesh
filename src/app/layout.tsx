@@ -47,12 +47,12 @@ export const metadata = {
       googleBot: {
         index: true,
         follow: true,
-        ['max-image-preview']: 'standard',
+        ['max-image-preview']: 'none',
       },
     },
     icons: {
       icon: [
-        { url: "/favicon.ico", sizes: "48x48", type: "image/x-icon" },
+        { url: "/favicon.ico", sizes: "32x32", type: "image/x-icon" },
         { url: "/icon.png", sizes: "192x192", type: "image/png" },
       ],
       apple: [
