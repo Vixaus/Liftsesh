@@ -47,12 +47,18 @@ export const metadata = {
       googleBot: {
         index: true,
         follow: true,
-        ['max-image-preview']: 'none',
+        ['max-image-preview']: 'standard',
       },
     },
-   icons: {
-      icon: [{ url: '/favicon.ico' }],
-    },
+    icons: {
+      icon: [
+        { url: "/favicon.ico", sizes: "48x48", type: "image/x-icon" },
+        { url: "/icon.png", sizes: "192x192", type: "image/png" },
+      ],
+      apple: [
+        { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
+      ],
+    },    
  };
  
 export const viewport: Viewport = { themeColor: '#111827' }
