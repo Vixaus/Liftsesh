@@ -28,6 +28,6 @@ export default async function ProtectedRoute() {
    }
 
   return (
-    <ClientWelcome user_id={user?.id}/>
+    <ClientWelcome user_id={user?.id} email={user?.email}/>
   )
 }

@@ -24,7 +24,7 @@ interface checkAlert {
    alertType: alert
 }
 
-const Page = ({ user_id }: { user_id: any }) => {
+const Page = ({ user_id, email }: { user_id: any, email: any }) => {
   const [currentStep, setCurrentStep] = useState(0)
   const [alertTable, setAlertTable] = useState<checkAlert[]>([])
   const [startInterval, setStartInterval] = useState(false)
@@ -219,7 +219,7 @@ const Page = ({ user_id }: { user_id: any }) => {
   }
 
   const handleFinish = async () => {
-    const errorPfp = await upsert('user_profile', {user_id, username: formData.name, goal_weight: formData.goal_weight}, 'user_id')
+    const errorPfp = await upsert('user_profile', {email, user_id, username: formData.name, goal_weight: formData.goal_weight}, 'user_id')
     const errorSetting = await upsert('user_setting', {user_id, unit_measure: formData.unit_measure}, 'user_id')
     const errorStreak = await upsert('streak', {user_id, restDay: formData.rest_day}, 'user_id')
 
