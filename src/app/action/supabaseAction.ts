@@ -10,6 +10,7 @@ export const insert = async (table: string, data: object) => {
       .insert(data)
 
    if (error) {
+      console.log(error)
     return (error)
   }
 }
@@ -26,6 +27,7 @@ export const upsert = async (table: string, data: object, baseOn: string) => {
       )
       
    if(errorTable){
+      console.log(errorTable)
       return (errorTable)
    }
 }
@@ -42,6 +44,7 @@ export const update = async (table: string, data: object, eq: string, eqTo: any)
       
       
    if(error){
+      console.log(error)
       return (error)
    }
 }
@@ -83,6 +86,7 @@ export const remove = async (table: string, eq: string, eqTo: any) => {
       .eq(eq, eqTo)
   
    if(error){
+      console.log(error)
       return (error)
    }
 }

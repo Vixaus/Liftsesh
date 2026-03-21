@@ -664,7 +664,7 @@ useEffect(()=>{
 
          {visibleConfirm &&
             <ConfirmPopup title={confirmTitle} message={confirmMessage} onConfirm={() => handleRemoveAllRoutine()} onClose={() => setVisibleConfirm(false)} buttonTitle={confirmButtonTitle}
-            setAlertTable={setAlertTable} setStartInterval={setStartInterval} />
+            setAlertTable={setAlertTable} setStartInterval={setStartInterval} user_id={currentUserId}/>
          }
          {visibleUpdateLog &&
             <UpdateLog onClose={() => setVisibleUpdateLog(false)} />

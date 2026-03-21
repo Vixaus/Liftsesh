@@ -29,6 +29,6 @@ export default async function ProtectedRoute() {
 
 
   return (
-    <ClientStreak/>
+    <ClientStreak user_id={user?.id}/>
   )
 }

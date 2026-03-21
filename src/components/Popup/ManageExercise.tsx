@@ -156,7 +156,7 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
       if(arg === 'currentStreak'){
          const yesterday = subDays(new Date(), 1).toISOString()
          const lastSessionLength = FetchedStreak?.dateStreak?.length ?? 0
-         const lastSession = new Date(FetchedStreak?.dateStreak[lastSessionLength - 1] ?? new Date())
+         const lastSession = new Date(FetchedStreak?.dateStreak?.[lastSessionLength - 1] ?? new Date())
 
          if ( calculateRestDay() && isSameDay(startOfDay(lastSession), yesterday) ) return data + 1
          return 1
@@ -178,19 +178,18 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
    }
 
    const upsertStreak = async () => {
-      // const lastSessionLength = FetchedStreak?.dateStreak?.length ?? 0
-      // const lastSession = new Date(FetchedStreak?.dateStreak[lastSessionLength - 1] ?? subDays(new Date(), 1))
-
-      // if(isSameDay(lastSession, new Date().toISOString())) return
 
       const error = await upsert('streak', 
-         {  currentStreak: getStreak('currentStreak'), 
+         {  
+            user_id,
+            currentStreak: getStreak('currentStreak'), 
             longestStreak: getStreak('longestStreak'), 
             totalWorkouts: getStreak('totalWorkouts'), 
             thisWeek: getStreak('thisWeek'), 
             dateStreak: getDateStreak(),
             restDay: getStreak('restDay')
-         }, 'user_id')
+         }
+         , 'user_id')
 
       if(error) throw error
 
@@ -207,12 +206,10 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
          setAlertTable((e) => [...e, {id: Date.now(), message: 'Failed to create a new record', alertType: 'error'}])
       }
       else{
+         console.log(FetchedStreak)
          const lastSessionLength = FetchedStreak?.dateStreak?.length ?? 0
-          const lastSession = new Date(FetchedStreak?.dateStreak[lastSessionLength - 1] ?? new Date())
+         const lastSession = new Date(FetchedStreak?.dateStreak?.[lastSessionLength - 1] ?? new Date())
          if( isEqual(startOfDay(lastSession), startOfDay(new Date())) ){
-            upsertStreak()
-         }
-         else{
             upsertStreak()
          }
          setAlertTable((e) => [...e, {id: Date.now(), message: 'Successfully created a new record', alertType: 'success'}])

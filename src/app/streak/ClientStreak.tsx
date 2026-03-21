@@ -38,7 +38,7 @@ interface checkStreak {
 }
 
 
-const Page = () => {
+const Page = ({ user_id }: any) => {
 
   useAuthListener()
 
@@ -110,7 +110,7 @@ const Page = () => {
 
   const handleRestDayChange = async (event: SelectChangeEvent) => {
     setRestDay(event.target.value)
-    const error = await upsert('streak', { restDay: Number(event.target.value) }, 'user_id')
+    const error = await upsert('streak', { user_id, restDay: Number(event.target.value) }, 'user_id')
 
     if(error){
       setAlertTable((e) => [...e, {id: Date.now(), message: 'Failed to update a new rest day', alertType: 'error'}])

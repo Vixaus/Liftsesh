@@ -27,6 +27,6 @@ export default async function ProtectedRoute() {
     }
 
    return (
-      <ClientWeight user_id={user.id}/>
+      <ClientWeight user_id={user?.id} email={user?.email}/>
    )
 }

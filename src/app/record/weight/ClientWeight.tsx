@@ -48,7 +48,7 @@ interface checkAlert {
    alertType: alert
 }
 
-const ClientWeight = ( { user_id }: any) => {
+const ClientWeight = ( { user_id, email }: any) => {
 
    const [visAddNew, setVisAddNew] = useState(false);
    const [visEdit, setVisEdit] = useState(false);
@@ -68,7 +68,6 @@ const ClientWeight = ( { user_id }: any) => {
       if(userData?.current_weight) {
          setFilteredWeight(userData.current_weight)
       }
-      console.log(userData)
    }, [userData?.current_weight, userData])
 
    const handleFilterWeight = (e:any) => {
@@ -90,7 +89,6 @@ const ClientWeight = ( { user_id }: any) => {
    const handleChangeTS = (e:any) => {
       if(userData?.current_weight.length === 0) return
       handleFilterWeight(e)
-      console.log(filteredWeight)
    }
 
    const menuProps = [
@@ -104,7 +102,7 @@ const ClientWeight = ( { user_id }: any) => {
 
 
    const handleAddNewWeight = async (weight: number) => {
-      const error = await upsert("user_profile", {user_id, current_weight: [{date: new Date().toISOString(), weight: weight}, ...(userData?.current_weight || [])]}, "user_id")
+      const error = await upsert("user_profile", {email, user_id, current_weight: [{date: new Date().toISOString(), weight}, ...(userData?.current_weight || [])]}, "user_id")
       if(error){
          setAlertTable((e) => [...e, {id: Date.now(), message: 'Failed to add new weight', alertType: 'error'}])
          setStartInterval(true)
@@ -118,7 +116,7 @@ const ClientWeight = ( { user_id }: any) => {
    }
 
    const handleRemoveWeight = async (date: string) => {
-      const error = await upsert("user_profile", {user_id, current_weight: (userData?.current_weight || []).filter((e) => e.date !== date)}, "user_id")
+      const error = await upsert("user_profile", {email, user_id, current_weight: (userData?.current_weight || []).filter((e) => e.date !== date)}, "user_id")
       if(error){
          setAlertTable((e) => [...e, {id: Date.now(), message: 'Failed to remove weight', alertType: 'error'}])
          setStartInterval(true)
@@ -150,10 +148,11 @@ const ClientWeight = ( { user_id }: any) => {
    }
 
    useEffect(() => {
-      if(!userData?.goal_weight) return
-      const highestWeight = userData?.current_weight.reduce((max, weight) => Math.max(max, weight.weight), 0)
-      const calculated = Math.round((highestWeight / userData?.goal_weight) * 100)
-      setGoalWeight(calculated)
+      if(userData?.goal_weight && userData?.current_weight) {
+         const highestWeight = userData?.current_weight.reduce((max, weight) => Math.max(max, weight.weight), 0)
+         const calculated = Math.round((highestWeight / userData?.goal_weight) * 100)
+         setGoalWeight(calculated)
+      }
    },[userData?.goal_weight, userData?.current_weight])
 
   return (

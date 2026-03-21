@@ -25,8 +25,8 @@ export default async function ProtectedRoute() {
    if(!user){
       redirect('/login')
     }
-
+    
    return (
-      <ClientRoutine user_id={user.id}/>
+      <ClientRoutine user_id={user?.id} email={user?.email}/>
    )
 }

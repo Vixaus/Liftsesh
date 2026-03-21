@@ -25,9 +25,10 @@ interface check{
    buttonTitle: string
    setAlertTable: (e: checkAlert[]) => void
    setStartInterval: (e: boolean) => void
+   user_id: any
 }
 
-const Page = ({message, title, onClose, buttonTitle, setStartInterval, setAlertTable}: check) => {
+const Page = ({message, title, onClose, buttonTitle, setStartInterval, setAlertTable, user_id}: check) => {
 
   const [visible, setVisible] = useState(true)
   const router = useRouter()
@@ -49,7 +50,7 @@ const handleRemoveAllRoutine = async () => {
 }
 
 const handleResetStreak = async () => {
-   const error = await upsert("streak", {currentStreak: 0, longestStreak: 0, totalWorkouts: 0, thisWeek: 0, dateStreak: []}, "user_id")
+   const error = await upsert("streak", {user_id, currentStreak: 0, longestStreak: 0, totalWorkouts: 0, thisWeek: 0, dateStreak: []}, "user_id")
    if(error){
       setAlertTable([{id: Date.now(), message: 'Failed to reset streak', alertType: 'error'}])
    }
