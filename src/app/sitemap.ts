@@ -8,35 +8,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
          lastModified: new Date(),
          priority: 1,
       },
-      {
-         url: `${getBaseUrl()}/login`,
-         lastModified: new Date(),
-         priority: 0.8,
-      },
-      {
-         url: `${getBaseUrl()}/overview`,
-         lastModified: new Date(),
-         priority: 0.5,
-      },
-      {
-         url: `${getBaseUrl()}/record/routine`,
-         lastModified: new Date(),
-         priority: 0.5,
-      },
-      {
-         url: `${getBaseUrl()}/record/weight`,
-         lastModified: new Date(),
-         priority: 0.5,
-      },
-      {
-         url: `${getBaseUrl()}/streak`,
-         lastModified: new Date(),
-         priority: 0.5,
-      },
-      {
-         url: `${getBaseUrl()}/setting`,
-         lastModified: new Date(),
-         priority: 0.5,
-      },
    ]
 }
