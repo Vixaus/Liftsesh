@@ -19,6 +19,7 @@ import EmojiEventsOutlinedIcon from '@mui/icons-material/EmojiEventsOutlined';
 import QueryBuilderOutlinedIcon from '@mui/icons-material/QueryBuilderOutlined';
 import QueryStatsIcon from '@mui/icons-material/QueryStats';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import GitHubIcon from '@mui/icons-material/GitHub';
 // Components
 import LandingNavbar from '../components/Navbar/LandingNavbar'
 import SocialReview from '../components/SocialReview'
@@ -69,7 +70,7 @@ const steps = [
    },
 ]
 
-const footerLink = 'text-[15px] text-white/55 hover:text-white transition-colors w-fit'
+const footerLink = 'py-1 text-[15px] text-white/55 hover:text-white transition-colors w-fit'
 
 const Page = () => {
 
@@ -280,25 +281,28 @@ const Page = () => {
 
          {/* Footer */}
          <footer className='relative border-t border-white/[0.08] bg-black'>
-            <div className='mx-auto flex max-w-6xl flex-col gap-10 px-5 md:px-8 py-12 lg:flex-row lg:justify-between'>
-               <div className='flex flex-col gap-4'>
-                  <a href="#about" className='w-fit select-none'>
-                     <Image width={110} height={32} src={logo} alt="Liftsesh" style={{ width: 'auto', height: '26px' }}/>
-                  </a>
-                  <p className='max-w-xs text-[15px] leading-relaxed text-white/55'>Track your strength, achieve your best results with Liftsesh, the free workout tracker for everyone.</p>
-               </div>
+            <div className='mx-auto max-w-6xl px-5 md:px-8 pt-10 pb-6'>
+               <div className='flex flex-col gap-6 md:flex-row md:items-start md:justify-between'>
+                  <div className='flex flex-col gap-3'>
+                     <a href="#about" className='w-fit select-none'>
+                        <Image width={110} height={32} src={logo} alt="Liftsesh" style={{ width: 'auto', height: '26px' }}/>
+                     </a>
+                     <p className='max-w-sm text-sm leading-relaxed text-white/55'>Track your strength, achieve your best results with Liftsesh, the free workout tracker for everyone.</p>
+                  </div>
 
-               <div className='flex gap-16 sm:gap-20'>
-                  <nav aria-label='Site' className='flex flex-col gap-3'>
-                     <a href="#about" className={footerLink}>About</a>
-                     <a href="#features" className={footerLink}>Features</a>
-                     <a href="#HowItWorks" className={footerLink}>How It Works</a>
-                  </nav>
-                  <nav aria-label='Social' className='flex flex-col gap-3'>
+                  <nav aria-label='Social' className='flex flex-wrap gap-x-8 gap-y-2 md:pt-0.5'>
                      <a target='_blank' rel="noopener noreferrer" href="https://www.youtube.com/@liftsesh" className={footerLink}>Youtube</a>
                      <a target='_blank' rel="noopener noreferrer" href="https://www.instagram.com/liftsesh0/" className={footerLink}>Instagram</a>
                      <a target='_blank' rel="noopener noreferrer" href="https://www.tiktok.com/@liftsesh" className={footerLink}>Tiktok</a>
                   </nav>
+               </div>
+
+               <div className='mt-8 flex flex-col-reverse gap-2 border-t border-white/[0.08] pt-5 sm:flex-row sm:items-center sm:justify-between'>
+                  <p className='text-sm text-white/50'>© {new Date().getFullYear()} Liftsesh</p>
+                  <a target='_blank' rel="noopener noreferrer" href="https://github.com/Vixaus" className='inline-flex w-fit items-center gap-2 py-1 text-sm text-white/55 hover:text-white transition-colors'>
+                     <GitHubIcon sx={{ fontSize: 18 }} aria-hidden='true'/>
+                     Built by Vixaus
+                  </a>
                </div>
             </div>
          </footer>
