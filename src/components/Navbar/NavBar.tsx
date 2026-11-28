@@ -5,198 +5,145 @@ import { useState, useRef } from 'react'
 // Next
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import Logo from '@/public/images/logo.webp';
 // Framer Motion
 import { AnimatePresence, motion } from 'framer-motion'
 // Mui
-import { Box, Menu, MenuItem, ListItemIcon, ListItemText } from '@mui/material'
+import { Menu, MenuItem, ListItemIcon, ListItemText } from '@mui/material'
 import MenuIcon from '@mui/icons-material/Menu';
+import CloseIcon from '@mui/icons-material/Close';
 import AddBoxIcon from '@mui/icons-material/AddBox';
 import WhatshotIcon from '@mui/icons-material/Whatshot';
 import SettingsIcon from '@mui/icons-material/Settings';
 import SpaceDashboardIcon from '@mui/icons-material/SpaceDashboard';
 import FitnessCenterIcon from '@mui/icons-material/FitnessCenter';
 import ScaleIcon from '@mui/icons-material/Scale';
-import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 // Component
 import NavBarIcon from './NavBarIcon';
 
+const mobileLink = 'flex items-center gap-3 px-5 h-12 text-[15px] transition-colors duration-150'
+
 const NavBar = () => {
 
+    const pathname = usePathname()
     const [menu, setMenu] = useState<boolean>(false)
     const [recordAnchorEl, setRecordAnchorEl] = useState<null | HTMLElement>(null)
-    const [mobileRecordAnchorEl, setMobileRecordAnchorEl] = useState<boolean>(false)
-    const recordRef = useRef<HTMLDivElement>(null)
+    const [mobileRecordOpen, setMobileRecordOpen] = useState<boolean>(pathname.startsWith('/record'))
+    const recordRef = useRef<HTMLButtonElement>(null)
 
-    const handleMenu = () => {
-      setMenu(!menu)
-    }
-
+    const isActive = (href: string) => pathname.startsWith(href)
+    const mobileItem = (href: string) => `${mobileLink} ${isActive(href) ? 'text-white bg-white/[0.04]' : 'text-ls-muted hover:text-white'}`
 
   return (
     <>
-    <Box className='md:flex hidden fixed min-h-full glass-blue justify-end px-5 w-[75px] select-none border-r border-white/10'>
-      <Box className='relative top-3 right-1/2 translate-x-1/2 translate-y-3'>
-        <Box component='ul' className='h-full flex flex-col mt-10 gap-8'>
-          <li>
-            <Link href='/overview'>
-               <NavBarIcon Icon={SpaceDashboardIcon} TextIcon='Overview'/>
-            </Link>
-          </li>
-           <li>
-             <Box 
-               ref={recordRef}
-               component='div' 
-               onClick={() => setRecordAnchorEl(recordRef.current)}
-               className='cursor-pointer'
-             >
-               <NavBarIcon Icon={AddBoxIcon} TextIcon='Record'/>
-             </Box>
-           </li>
-          <li>
-            <Link href='/streak'>
-               <NavBarIcon Icon={WhatshotIcon} TextIcon='Streak'/>
-            </Link>
-          </li>
-          <Box component='ul' className='h-[100%] flex flex-col-reverse pb-[100px] gap-5 mb-10'>
-            <li>
-               <Link href='/setting'>
-                  <NavBarIcon Icon={SettingsIcon} TextIcon='Setting'/>
-               </Link>
-            </li>
-          </Box>
-        </Box>
-      </Box>
-    </Box>
+    {/* Desktop rail */}
+    <nav aria-label='Main' className='md:flex hidden fixed inset-y-0 left-0 z-40 w-[76px] flex-col items-center justify-between py-6 bg-ls-surface border-r border-white/[0.06] select-none'>
+      <ul className='flex flex-col items-center gap-2'>
+        <li>
+          <Link href='/overview' aria-current={isActive('/overview') ? 'page' : undefined}>
+             <NavBarIcon Icon={SpaceDashboardIcon} TextIcon='Overview' active={isActive('/overview')}/>
+          </Link>
+        </li>
+        <li>
+          <button
+            ref={recordRef}
+            type='button'
+            aria-haspopup='menu'
+            aria-expanded={Boolean(recordAnchorEl)}
+            onClick={() => setRecordAnchorEl(recordRef.current)}
+          >
+            <NavBarIcon Icon={AddBoxIcon} TextIcon='Record' active={isActive('/record')}/>
+          </button>
+        </li>
+        <li>
+          <Link href='/streak' aria-current={isActive('/streak') ? 'page' : undefined}>
+             <NavBarIcon Icon={WhatshotIcon} TextIcon='Streak' active={isActive('/streak')}/>
+          </Link>
+        </li>
+      </ul>
+      <Link href='/setting' aria-current={isActive('/setting') ? 'page' : undefined}>
+         <NavBarIcon Icon={SettingsIcon} TextIcon='Setting' active={isActive('/setting')}/>
+      </Link>
+    </nav>
 
     {/* Desktop Record Dropdown */}
     <Menu
       anchorEl={recordAnchorEl}
       open={Boolean(recordAnchorEl)}
       onClose={() => setRecordAnchorEl(null)}
-      anchorOrigin={{
-        vertical: 'top',
-        horizontal: 'right',
-      }}
-      transformOrigin={{
-        vertical: 'top',
-        horizontal: 'left',
-      }}
-      slotProps={{
-        paper: {
-          sx: {
-            bgcolor: 'rgba(17, 24, 39, 0.95)',
-            backdropFilter: 'blur(10px)',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
-            borderRadius: '12px',
-            mt: 1,
-            minWidth: 160,
-          }
-        }
-      }}
+      anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
+      transformOrigin={{ vertical: 'top', horizontal: 'left' }}
+      slotProps={{ paper: { sx: { ml: 1, minWidth: 180 } } }}
     >
-      <MenuItem 
-        component={Link} 
-        href="/record/routine"
-        onClick={() => setRecordAnchorEl(null)}
-        sx={{ 
-          color: 'white',
-          '&:hover': { bgcolor: 'rgba(255, 255, 255, 0.1)' }
-        }}
-      >
-        <ListItemIcon>
-          <FitnessCenterIcon sx={{ color: 'white' }} />
-        </ListItemIcon>
+      <MenuItem component={Link} href="/record/routine" selected={isActive('/record/routine')} onClick={() => setRecordAnchorEl(null)}>
+        <ListItemIcon><FitnessCenterIcon fontSize='small' /></ListItemIcon>
         <ListItemText primary="Routine" />
       </MenuItem>
-      <MenuItem 
-        component={Link} 
-        href="/record/weight"
-        onClick={() => setRecordAnchorEl(null)}
-        sx={{ 
-          color: 'white',
-          '&:hover': { bgcolor: 'rgba(255, 255, 255, 0.1)' }
-        }}
-      >
-        <ListItemIcon>
-          <ScaleIcon sx={{ color: 'white' }} />
-        </ListItemIcon>
+      <MenuItem component={Link} href="/record/weight" selected={isActive('/record/weight')} onClick={() => setRecordAnchorEl(null)}>
+        <ListItemIcon><ScaleIcon fontSize='small' /></ListItemIcon>
         <ListItemText primary="Weight" />
       </MenuItem>
     </Menu>
 
-    <Box className='max-md:flex hidden relative z-40 min-w-full bg-gray-900 justify-start h-14 gap-3 border-b border-white/20 select-none'>
-      <Link href='/home' className='ml-5 my-auto w-[100px]'>
-        <Image width={100} height={100} src={Logo} alt="logo image" style={{ width: 'auto', height: 'auto' }} unoptimized />
+    {/* Mobile top bar */}
+    <div className='max-md:flex hidden sticky top-0 z-40 h-14 items-center justify-between px-4 bg-ls-bg/90 backdrop-blur-md border-b border-white/[0.06] select-none'>
+      <Link href='/overview' className='flex items-center'>
+        <Image width={96} height={28} src={Logo} alt="Liftsesh" style={{ width: 'auto', height: '22px' }} unoptimized />
       </Link>
-      <button onClick={handleMenu} className='flex flex-1 flex-row-reverse mr-10'>
-        <NavBarIcon Icon={MenuIcon}/>
+      <button type='button' onClick={() => setMenu(!menu)} aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} className='ls-icon-btn -mr-2 text-ls-ink'>
+        {menu ? <CloseIcon /> : <MenuIcon />}
       </button>
       <AnimatePresence>
         {menu && (
-          <motion.div 
-            className='absolute w-screen top-[54px] bg-gray-900 text-white shadow-modern'
-            layout
+          <motion.nav
+            aria-label='Main'
+            className='absolute left-0 right-0 top-14 bg-ls-surface border-b border-white/[0.06] shadow-modern'
             key='navbar'
-            initial={{ y: -20, opacity: 0, height: 'auto' }}
+            initial={{ y: -8, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -20, opacity: 0, height: 'auto'  }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
+            exit={{ y: -8, opacity: 0 }}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
           >
-
-            <Box component='ul' className={`flex flex-col`}>
-              <li className='p-3 border-t-[1px] border-b-[1px] border-white/20'>
-                <Link href='/overview' className='text-left hover-white-text'>Overview</Link>
+            <ul className='flex flex-col py-2'>
+              <li>
+                <Link href='/overview' className={mobileItem('/overview')}><SpaceDashboardIcon fontSize='small'/> Overview</Link>
               </li>
-              <li  onClick={() => setMobileRecordAnchorEl(!mobileRecordAnchorEl)} className='relative p-3 border-b-[1px] border-white/20 flex flex-row-reverse'>
-                <span 
-                  className='text-left hover-white-text w-full'
-                >
-                  Record
-                </span>
-                <ArrowDropDownIcon 
-                  sx={{
-                    position: 'absolute', 
-                    right: 20, 
-                    top: '15%', 
-                    transform: mobileRecordAnchorEl ? 'translateY(15%) rotate(180deg)' : 'translateY(15%) rotate(0deg)',
-                    transition: 'transform 0.3s ease-in-out',
-                    color: 'white'
-                  }} 
-                />
+              <li>
+                <button type='button' onClick={() => setMobileRecordOpen(!mobileRecordOpen)} aria-expanded={mobileRecordOpen}
+                  className={`${mobileItem('/record')} w-full`}>
+                  <AddBoxIcon fontSize='small'/> Record
+                  <KeyboardArrowDownIcon fontSize='small' className='ml-auto transition-transform duration-200' style={{ transform: mobileRecordOpen ? 'rotate(180deg)' : 'none' }}/>
+                </button>
               </li>
-               <AnimatePresence>
-                 {mobileRecordAnchorEl && (
-                   <motion.div
-                     initial={{ height: 0, opacity: 0 }}
-                     animate={{ height: 'auto', opacity: 1 }}
-                     exit={{ height: 0, opacity: 0 }}
-                     transition={{ duration: 0.2, ease: 'easeInOut' }}
-                     style={{ overflow: 'hidden' }}
-                   >
-                     <ul className='flex flex-col bg-gray-800'>
-                        <li className='p-3 border-b-[1px] border-white/20'>
-                           <Link href='/record/routine' className='text-left hover-white-text'>Routine</Link>
-                        </li>
-                        <li className='p-3 border-b-[1px] border-white/20'>
-                           <Link href='/record/weight' className='text-left hover-white-text'>Weight</Link>
-                        </li>
-                     </ul>
-                   </motion.div>
-                 )}
-               </AnimatePresence>
-              <li className='p-3 border-b-[1px] border-white/20'>
-                <Link href='/streak' className='text-left hover-white-text'>Streak</Link>
+              <AnimatePresence initial={false}>
+                {mobileRecordOpen && (
+                  <motion.li
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.18, ease: 'easeOut' }}
+                    style={{ overflow: 'hidden' }}
+                  >
+                    <ul>
+                      <li><Link href='/record/routine' className={`${mobileItem('/record/routine')} pl-14`}>Routine</Link></li>
+                      <li><Link href='/record/weight' className={`${mobileItem('/record/weight')} pl-14`}>Weight</Link></li>
+                    </ul>
+                  </motion.li>
+                )}
+              </AnimatePresence>
+              <li>
+                <Link href='/streak' className={mobileItem('/streak')}><WhatshotIcon fontSize='small'/> Streak</Link>
               </li>
-              <li className='p-3 border-b-[1px] border-white/20'>
-                <Link href='/setting' className='text-left hover-white-text'>Setting</Link>
+              <li>
+                <Link href='/setting' className={mobileItem('/setting')}><SettingsIcon fontSize='small'/> Setting</Link>
               </li>
-            </Box>
-
-          </motion.div>
+            </ul>
+          </motion.nav>
         )}
       </AnimatePresence>
-    </Box>
+    </div>
   </>
   )
 }

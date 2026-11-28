@@ -22,8 +22,8 @@ export default async function Page() {
 
 
    return (
-      <div className="flex justify-center items-center h-screen w-screen select-none">
-         <span className="text-white/30 text-2xl font-bold">Redirecting...</span>
+      <div className="flex justify-center items-center min-h-dvh select-none">
+         <span className="text-ls-muted text-[15px]">Redirecting…</span>
       </div>
    )
 }

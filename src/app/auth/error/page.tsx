@@ -4,7 +4,9 @@ import React, { Suspense } from 'react'
 // Next
 import { useSearchParams } from 'next/navigation'
 // Mui
-import { Box, Button, CircularProgress } from '@mui/material'
+import Link from 'next/link'
+import { Box, CircularProgress } from '@mui/material'
+import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline'
 // Components
 import LandingNavbar from '../../../components/Navbar/LandingNavbar'
 
@@ -13,48 +15,32 @@ function ErrorContent() {
   const error = searchParams.get('message')
 
   return (
-   <Box className='min-h-screen bg-gradient-to-br from-gray-900 via-gray-900 to-blue-900/20 flex items-center justify-center'>
-     <Box className='md:p-10 max-w-md mx-auto p-8 md:bg-gray-800 md:rounded-2xl md:shadow-modern'>
-       <h4 className='md:text-[2rem] text-white font-bold mb-4 text-2xl'>
+   <main className='min-h-dvh flex items-center justify-center px-4 pt-20 pb-10'>
+     <Box className='w-full max-w-[420px] ls-card p-7 md:p-8 shadow-modern'>
+       <Box className='size-11 rounded-full grid place-items-center bg-ls-danger/10 text-ls-danger mb-5'>
+         <ErrorOutlineIcon />
+       </Box>
+       <h1 className='text-2xl font-semibold tracking-tight text-ls-ink'>
          Authentication Error
-       </h4>
-       <p className='md:text-xl text-xl text-white/70 mb-6'>
-         {error || 'An error occurred during authentication'} <br/>
-         <span>Please try again.</span>
+       </h1>
+       <p className='mt-2 text-[15px] leading-relaxed text-ls-muted'>
+         {error || 'An error occurred during authentication'}. Please try again.
        </p>
-       <Button 
-         href='/login'
-         variant='contained'
-         className='w-full'
-         sx={{
-           background: 'linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%)',
-           fontSize: { xs: '16px', md: '18px' },
-           color: 'white',
-           borderRadius: '8px',
-           fontWeight: '600',
-           textTransform: 'none',
-           marginTop: '30px',
-           padding: '12px',
-           '&:hover': {
-             background: 'linear-gradient(135deg, #2563eb 0%, #0891b2 100%)',
-           }
-         }}
-       >
+       <Link href='/login' className='ls-btn-primary w-full mt-7'>
          Back to Login
-       </Button>
+       </Link>
      </Box>
-   </Box>
+   </main>
  )
 }
 
 function LoadingFallback() {
  return (
-   <Box className='min-h-screen bg-gradient-to-br from-gray-900 via-gray-900 to-blue-900/20 flex items-center justify-center'>
-     <CircularProgress sx={{ color: '#3b82f6' }} />
+   <Box className='min-h-dvh flex items-center justify-center'>
+     <CircularProgress />
    </Box>
  )
 }
-
 export default function AuthErrorPage() {
  return (
    <>

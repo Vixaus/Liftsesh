@@ -7,14 +7,12 @@ import { supabase } from "@/src/supabase/client";
 // Next
 import { useRouter } from "next/navigation";
 // Mui
-import { Box, Button } from "@mui/material"
-import { grey } from "@mui/material/colors";
+import { Box, CircularProgress } from "@mui/material"
 import { TextField, InputAdornment } from '@mui/material';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
 // Lib
 import { muiTextArea } from "@/src/lib/muiTextArea";
-import { hoverMui } from "@/src/lib/hoverMui";
 import { validatePassword, validateConfirmPassword } from "@/src/lib/validation";
 // Component
 import NotiPopup from "@/src/components/Popup/NotiPopup";
@@ -74,7 +72,7 @@ const PasswordReset = () => {
             setPopupType('check')
             setMsg("The password has been updated. Redirecting to home page...")
             const timer = setTimeout(() => {
-               router.push('/home')
+               router.push('/overview')
             }, 2000)
             return () => clearTimeout(timer)
          }
@@ -105,118 +103,71 @@ const PasswordReset = () => {
 
    useLayoutEffect(() => {
       document.title = "Liftsesh - Password Reset"
-      
+
       const metaDescription = document.querySelector('meta[name="description"]')
       if (metaDescription) {
         metaDescription.setAttribute('content', 'Reset your password with our password reset page.')
       }
    }, [])
 
+  const revealButton = (shown: boolean, toggle: () => void) => (
+     <InputAdornment position="end">
+        <button type='button' onClick={toggle} aria-label={shown ? 'Show password' : 'Hide password'} className='ls-icon-btn -mr-2'>
+           {shown ? <VisibilityIcon sx={{ fontSize: 20 }}/> : <VisibilityOffIcon sx={{ fontSize: 20 }}/>}
+        </button>
+     </InputAdornment>
+  )
+
   if(isLoading){
      return (
-        <Box className='bg-[#111827] w-screen h-screen flex'>
-           <h1 className='md:text-[5rem] mx-auto my-auto text-[2rem] text-white/30 '>Loading...</h1>
+        <Box className='min-h-dvh grid place-items-center' aria-busy='true'>
+           <CircularProgress />
         </Box>
      )
     }
     else{
       return (
          <>
-            <Box className='w-screen h-screen bg-[#111827] flex place-items-center justify-center'>
-               <Box component='form' onSubmit={(e) => setNewPassword(e)} className='md:border-gray-200/10 md:border-2 md:p-10 md:size-[520px] md:bg-[#0E1E37] md:rounded-xl flex flex-col w-full p-[50px] md:shadow-modern'>
-                  <h1 className="md:text-3xl md:mx-auto max-md:mb-10 text-xl font-bold text-white">Liftsesh - Password Reset</h1>
-                  <Box className='flex flex-col md:my-[85px]'>
-                     <label htmlFor="newPass" className="md:text-xl md:mb-3 text-lg text-white mb-2">Enter New Password</label>
+            <main className='min-h-dvh flex items-center justify-center px-4 py-10'>
+               <Box component='form' onSubmit={(e) => setNewPassword(e)} className='w-full max-w-[440px] flex flex-col sm:ls-card sm:p-8 sm:shadow-modern'>
+                  <h1 className="text-2xl md:text-[28px] font-semibold tracking-tight text-ls-ink">Reset your password</h1>
+                  <p className='mt-1.5 text-[15px] text-ls-muted'>Choose a new password for your Liftsesh account.</p>
+
+                  <Box className='flex flex-col gap-1 mt-8'>
+                     <label htmlFor="newPass" className="ls-label mb-1">New Password</label>
                      <TextField
                         error={!validatedPass}
                         helperText={validatedPass? " " : passwordMessage}
                         id="newPass"
                         type= {showPassword ? 'password' : 'text'}
                         placeholder='Enter Your Password'
-                        size='small'
+                        autoComplete='new-password'
                         onChange={(e) => checkPassword(e)}
                         value={password}
-                        sx={{...muiTextArea}}
-                        slotProps={{
-                           input: {
-                              endAdornment: (
-                              <InputAdornment position="end">
-                                 <Box onClick={() => setShowPassword(!showPassword)} className='cursor-pointer'>
-                                    {showPassword? 
-                                       <VisibilityIcon sx={{color: 'white'}}/> 
-                                       : 
-                                       <VisibilityOffIcon sx={{color: 'white'}}/>
-                                    }
-                                 </Box>
-                              </InputAdornment>
-                              )
-                           }
-                        }}
+                        sx={muiTextArea}
+                        slotProps={{ input: { endAdornment: revealButton(showPassword, () => setShowPassword(!showPassword)) } }}
                      />
-                     <label htmlFor="confirmPass" className=" md:text-xl md:my-3 text-lg text-white my-3">Confirm New Password</label>
+                     <label htmlFor="confirmPass" className="ls-label mt-2 mb-1">Confirm New Password</label>
                      <TextField
                         error={!passIsTheSame}
                         helperText={passIsTheSame? " " : confirmPasswordMessage}
                         id="confirmPass"
                         type= {showConfirmPass ? 'password' : 'text'}
                         placeholder='Confirm your password'
-                        size='small'
+                        autoComplete='new-password'
                         onChange={(e) => checkConfirmPass(e)}
                         value={confirmPass}
-                        sx={{...muiTextArea, fontSize:{
-                           xs: '10px'
-                        }}}
-                        slotProps={{
-                           input: {
-                              endAdornment: (
-                              <InputAdornment position="end">
-                                 <Box onClick={() => setShowConfirmPass(!showConfirmPass)} className='cursor-pointer'>
-                                    {showConfirmPass? 
-                                      <VisibilityIcon sx={{color: 'white'}}/> 
-                                       : 
-                                       <VisibilityOffIcon sx={{color: 'white'}}/>
-                                    }
-                                 </Box>
-                              </InputAdornment>
-                              )
-                           }
-                        }}
-                        FormHelperTextProps={{
-                           sx: { 
-                              margin: '8px 0 0 0',
-                              fontSize: '0.75rem',
-                              color: !passIsTheSame ? '#f44336' : 'rgba(255, 255, 255, 0.7)'
-                           }
-                        }}
+                        sx={muiTextArea}
+                        slotProps={{ input: { endAdornment: revealButton(showConfirmPass, () => setShowConfirmPass(!showConfirmPass)) } }}
                      />
-                    
-                     <Button
-                        variant="contained"
-                        type="submit"
-                        sx={{
-                           fontSize: {
-                              xs: '14px',
-                              md: '18px'
-                           },
-                           mt: {
-                              xs: '30px',
-                              md: '50px'
-                           },
-                           backgroundColor: grey[100],
-                           color: 'black',
-                           borderRadius: '0.5rem',
-                           px: '1rem',
-                           py: '0.4rem',
-                           ...hoverMui(grey[400], grey[500])
-                        }}
-                        >
-                           Submit
-                     </Button>
 
+                     <button type="submit" className='ls-btn-primary w-full mt-4'>
+                        Submit
+                     </button>
                   </Box>
                </Box>
-            </Box>
-            {loadPopup && 
+            </main>
+            {loadPopup &&
                <NotiPopup vis={loadPopup} message={msg}  type={popupType} onClose={() => {setLoadPopup(false)}}/>
             }
          </>

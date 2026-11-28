@@ -2,15 +2,15 @@
 // React
 import { useEffect, useState } from 'react'
 // Framer Motion
-import { motion, AnimatePresence } from 'framer-motion'
+import { AnimatePresence } from 'framer-motion'
 // Mui
 import { Box, Autocomplete } from '@mui/material'
 import { muiTextArea } from '../../lib/muiTextArea'
 import TextField from '@mui/material/TextField';
-import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
 // Component
 import { AddNewButton } from '../AddNewButton';
 import InputComponent from '../InputComponent';
+import PopupShell from './PopupShell';
 // Lib
 import { validateEmail } from '../../lib/validation'
 
@@ -156,256 +156,123 @@ export default function AddNew({onClose, handleAddNew = () => {}, handleNewRecor
       return
    }
 
+   const numberField = {
+      ...muiTextArea,
+      '& input[type=number]': { MozAppearance: 'textfield' },
+      '& input[type=number]::-webkit-outer-spin-button, & input[type=number]::-webkit-inner-spin-button': { WebkitAppearance: 'none', margin: 0 },
+   }
+
    return(
       <AnimatePresence onExitComplete={onClose}>
          {visible && (
-               <Box onClick={() => {setVisible(false)}} className={`fixed inset-0 z-50 min-h-screen grid place-items-center bg-black/5 backdrop-blur-md`}>
-                  <motion.div
-                     layout
-                     onClick={(e) => {e.stopPropagation()}}
-                     className='md:size-[500px] w-[325px] h-[400px] p-6 rounded-2xl bg-[#0E1E37] flex flex-col text-white shadow-glow select-none' 
-                     key='New'
-                     initial={{ y: 40, opacity: 0, scale: 0.95}}
-                     animate={{ y: 0, opacity: 1, scale: 1}}
-                     exit={{ y: 40, opacity: 0, scale: 0.95}}
-                     transition={{ duration: 0.1, ease: "easeOut" }}
-                  >
-                     <Box className='md:my-7 gap-2 text-xl mb-7 mt-2 ml-2 flex place-items-center'>
-                        <button 
-                           onClick={() => {setVisible(false)}}
-                           className='p-2 rounded-full hover:bg-white/10 transition-all duration-200 hover-scale-105'
-                        >
-                           <ArrowBackIosIcon sx={{fontSize:28, color: 'lightblue'}}/>
-                        </button>
-                        <h2 className='md:text-[2rem] text-2xl font-bold text-white'>{title}</h2>
-                     </Box>
-                     <Box component='form' onSubmit={(e) => {handleSubmit(e)}} className='md:gap-6 mt-6 gap-3 px-3 flex flex-col'>
-                        {title === "Add New Exercise" || title === "Edit Exercise Name"? (
-                           createOwnExercise ? (
-                             <>
-                                 <InputComponent id='exerciseName' section='Create My Own Exercise' placeholder='Enter An Exercise Name' onChangeValue={(value) => setSelectedExercise(String(value))} 
-                                 closeIcon={() => setCreateOwnExercise(false)} />
-                             </>
-                           ) : (
-                              <>
-                                 <Box component='label' htmlFor='exerciseName' className='md:text-[1.5rem] md:mb-2 ml-1 text-lg font-semibold text-white/90'>{section}</Box>
-                                 <Autocomplete
-                                    options={displayedList}
-                                    getOptionLabel={(option) =>  option.name}
-                                    onChange={(e, value) => handleExerciseOnChange(e, value)}
-                                    noOptionsText="No Exercise"
-                                    renderOption={(props, option, { index }) => (
-                                    <li {...props} key={`${option.id}-${index}`}>
-                                       <span style={{ color: 'white' }}>{option.name}</span>
-                                    </li>
-                                    )}
-                                    renderInput={(params) => (
-                                    <TextField 
-                                       {...params}
-                                       variant="outlined"
-                                       placeholder='Select An Exercise'
-                                       onChange={(e) => setSearchQuery(e.target.value)}
-                                       sx={{
-                                          '& .MuiOutlinedInput-root': {
-                                             backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                                             borderRadius: '16px',
-                                             border: '1px solid rgba(255, 255, 255, 0.1)',
-                                             backdropFilter: 'blur(10px)',
-                                             color: 'white',
-                                             fontSize: { xs: '1rem', md: '1.1rem' },
-                                             fontWeight: '600',
-                                             padding: { md: '10px' },
-                                             transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                                             '&:hover': {
-                                                backgroundColor: 'rgba(255, 255, 255, 0.08)',
-                                                borderColor: 'rgba(66, 165, 245, 0.3)',
-                                                transform: 'translateY(-2px)',
-                                                boxShadow: '0 8px 25px rgba(66, 165, 245, 0.2)',
-                                             },
-                                             '&.Mui-focused': {
-                                                backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                                                borderColor: '#42a5f5',
-                                                boxShadow: '0 8px 25px rgba(66, 165, 245, 0.4)',
-                                                transform: 'translateY(-2px)',
-                                             },
-                                             '& fieldset': {
-                                                border: 'none',
-                                             },
-                                             '& input': {
-                                                color: 'white',
-                                                padding: { xs: '12px', md: '20px' },
-                                                '&::placeholder': {
-                                                   color: 'rgba(255, 255, 255, 0.7)',
-                                                   opacity: 1,
-                                                }
-                                             }
-                                          },
-                                          '& .MuiAutocomplete-endAdornment svg': {
-                                             color: 'rgba(255, 255, 255, 0.7)',
-                                             fontSize: { xs: '1.5rem', md: '1.8rem' },
-                                             right: '12px',
-                                             transition: 'all 0.3s ease',
-                                          },
-                                          '&:hover .MuiAutocomplete-endAdornment svg': {
-                                             color: '#42a5f5',
-                                             transform: 'scale(1.1)',
-                                          },
-                                          '& .MuiAutocomplete-noOptions': {
-                                             color: '#42a5f5 !important',
-                                             fontSize: { xs: '1rem', md: '1.1rem' },
-                                             fontWeight: '500',
-                                             padding: { xs: '8px 16px', md: '12px 20px' },
-                                             textAlign: 'center'
-                                          }
-                                       }}
-                                    />
-                                 )}
-                                 slotProps={{
-                                    paper: {
-                                       component: ({ children, ...other }) => (
-                                          <div
-                                             {...other}
-                                             style={{
-                                                backgroundColor: 'rgba(30, 30, 30, 0.95)',
-                                                backdropFilter: 'blur(20px)',
-                                                borderRadius: '16px',
-                                                border: '1px solid rgba(255, 255, 255, 0.1)',
-                                                boxShadow: '0 20px 40px rgba(0, 0, 0, 0.3)',
-                                                marginTop: '8px',
-                                             }}
-                                          >
-                                             {children}
-                                          </div>
-                                       )
-                                    },
-                                    listbox: {
-                                       onScroll: handleScroll,
-                                       style: { maxHeight: 210, overflow: 'auto' },
-                                       className: 'custom-scrollbar',
-                                       sx: {
-                                          '& .MuiAutocomplete-option': {
-                                             color: 'white',
-                                             fontSize: { xs: '1rem', md: '1.1rem' },
-                                             fontWeight: '500',
-                                             padding: { xs: '8px 16px', md: '12px 20px' },
-                                             borderRadius: '12px',
-                                             margin: '4px 8px',
-                                             transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                                             '&:hover': {
-                                                backgroundColor: 'rgba(66, 165, 245, 0.15)',
-                                                boxShadow: '0 4px 12px rgba(66, 165, 245, 0.2)',
-                                             },
-                                             '&.Mui-focused': {
-                                                backgroundColor: 'rgba(66, 165, 245, 0.2)',
-                                                color: '#42a5f5',
-                                                fontWeight: '600',
-                                             },
-                                             '& .MuiAutocomplete-noOptions': {
-                                                color: '#42a5f5',
-                                                fontWeight: 600,
-                                                textAlign: 'center',
-                                                padding: '12px',
-                                             },
-                                          },
-                                       }
-                                    }
-                                 }}
-                                 />
-                              </>
-                           )
-                        ) : title == 'Add New Routine' || title === "Edit Routine Name"? (
-                           <>
-                             <InputComponent id='routineName' section="Create My Own Routine" placeholder={placeholder ?? ""} onChangeValue={(value) => setRoutineName(String(value))} />
-                           </>
-                        ): title == 'Reset Password' ? (
-                           <>
-                              <InputComponent id='resetPassword' section="Reset Password" placeholder={placeholder ?? ""} onChangeValue={(value) => emailValidation({target: {value}} as React.ChangeEvent<HTMLInputElement>)} validatedEmail={validatedEmail} />
-                           </>
-                        ) : title === "Add New Weight"  || title === "Edit Weight" ? (
-                           <InputComponent id='weight' section="Weight" placeholder={placeholder ?? ""} onChangeValue={(value) => setWeight(Number(value))} />
-                        ) : (
-                           <>
-                              <Box className='flex gap-2'>
-                                 <Box className='flex flex-col gap-1'>
-                                    <Box component='label' htmlFor='rep' className='md:text-xl ml-1 text-sm font-semibold text-white/90'>Enter Rep</Box>
-                                    <TextField
-                                       onChange={(e) => {setEnterRep(Number(e.target.value))}}
-                                       id='rep'
-                                       placeholder='0'
-                                       slotProps={{
-                                             htmlInput:{
-                                                type:'number',
-                                                step: "any",
-                                                min: 0,
-                                                max: 9999
-                                             }
-                                       }}
-                                       sx={{
-                                             '& input': {
-                                                padding: {
-                                                   xs: "10px",
-                                                   md: "16px"
-                                                }
-                                             },
-                                             ...muiTextArea
-                                       }}
-                                    />
-                                 </Box>
-                                 <Box className='flex flex-col gap-1'>
-                                    <Box component='label' htmlFor='weight' className='md:text-xl ml-1 text-sm font-semibold text-white/90'>Enter Weight ({unit_measure})</Box>
-                                    <TextField
-                                       onChange={(e) => {setEnterWeight(Number(e.target.value))}}
-                                       id='weight'
-                                       placeholder='0'
-                                       slotProps={{
-                                             htmlInput:{
-                                                type:'number',
-                                                step: "any",
-                                                min: 0,
-                                                max: 9999
-                                             }
-                                       }}
-                                       sx={{
-                                             '& input': {
-                                                padding: {
-                                                   xs: "10px",
-                                                   md: "16px"
-                                                }
-                                             },
-                                             ...muiTextArea
-                                       }}
-                                    />
-                                 </Box>
-                              </Box>
-                              <Box className='flex flex-col mt-1'>
-                                 <Box component='label' htmlFor='weight' className='md:text-xl ml-1 text-md mb-1 font-semibold text-white/90'>Note</Box>
-                                 <TextField
-                                    id='note'
-                                    placeholder='Add your record note?'
-                                    onChange={(e) => setNote(e.target.value)}
-                                    slotProps={{
-                                    htmlInput:{
-                                       type:'text'}
-                                    }}
-                                    sx={{
-                                       '& input': {
-                                             padding: {
-                                                xs: "10px",
-                                                md: "16px"
-                                             }
-                                       },
-                                       ...muiTextArea
-                                    }}
-                                 />
-                              </Box>
-                           </>
-                        )}
-                        <Box className={` ${title == 'Set New Record' ? 'my-8 md:my-10' : 'my-20 md:my-24'}`}>
-                           <AddNewButton handleClick={handleSubmit} buttonTitle={buttonTitle}/>
+            <PopupShell key='New' onDismiss={() => setVisible(false)} title={title} className='max-w-[460px]'>
+               <Box component='form' onSubmit={(e) => {handleSubmit(e)}} className='flex flex-col gap-5 px-5 pb-5 md:px-6 md:pb-6'>
+                  {title === "Add New Exercise" || title === "Edit Exercise Name"? (
+                     createOwnExercise ? (
+                        <InputComponent id='exerciseName' section='Create My Own Exercise' placeholder='Enter An Exercise Name' onChangeValue={(value) => setSelectedExercise(String(value))}
+                        closeIcon={() => setCreateOwnExercise(false)} />
+                     ) : (
+                        <Box className='flex flex-col gap-2'>
+                           <Box component='label' htmlFor='exerciseName' className='ls-label'>{section}</Box>
+                           <Autocomplete
+                              id='exerciseName'
+                              options={displayedList}
+                              getOptionLabel={(option) =>  option.name}
+                              onChange={(e, value) => handleExerciseOnChange(e, value)}
+                              noOptionsText="No Exercise"
+                              renderOption={(props, option, { index }) => (
+                              <li {...props} key={`${option.id}-${index}`}
+                                 className={`${props.className} ${option.id === 'createNewExercise' ? '!text-ls-accent-ink !font-medium' : ''}`}>
+                                 {option.name}
+                              </li>
+                              )}
+                              renderInput={(params) => (
+                              <TextField
+                                 {...params}
+                                 autoFocus
+                                 variant="outlined"
+                                 placeholder='Search exercises'
+                                 onChange={(e) => setSearchQuery(e.target.value)}
+                                 sx={muiTextArea}
+                              />
+                           )}
+                           slotProps={{
+                              listbox: {
+                                 onScroll: handleScroll,
+                                 style: { maxHeight: 240, overflow: 'auto' },
+                                 className: 'custom-scrollbar',
+                              }
+                           }}
+                           />
                         </Box>
-                     </Box>
-                  </motion.div>
+                     )
+                  ) : title == 'Add New Routine' || title === "Edit Routine Name"? (
+                     <InputComponent id='routineName' section={section ?? "Routine Name"} placeholder={placeholder ?? ""} onChangeValue={(value) => setRoutineName(String(value))} />
+                  ): title == 'Reset Password' ? (
+                     <InputComponent id='resetPassword' section="Email" placeholder={placeholder ?? ""} onChangeValue={(value) => emailValidation({target: {value}} as React.ChangeEvent<HTMLInputElement>)} validatedEmail={validatedEmail} />
+                  ) : title === "Add New Weight"  || title === "Edit Weight" ? (
+                     <InputComponent id='weight' section="Weight" placeholder={placeholder ?? ""} onChangeValue={(value) => setWeight(Number(value))} />
+                  ) : (
+                     <>
+                        <Box className='grid grid-cols-2 gap-3'>
+                           <Box className='flex flex-col gap-2'>
+                              <Box component='label' htmlFor='rep' className='ls-label'>Reps</Box>
+                              <TextField
+                                 autoFocus
+                                 onChange={(e) => {setEnterRep(Number(e.target.value))}}
+                                 id='rep'
+                                 placeholder='0'
+                                 slotProps={{
+                                       htmlInput:{
+                                          type:'number',
+                                          inputMode: 'numeric',
+                                          step: "any",
+                                          min: 0,
+                                          max: 9999
+                                       }
+                                 }}
+                                 sx={numberField}
+                              />
+                           </Box>
+                           <Box className='flex flex-col gap-2'>
+                              <Box component='label' htmlFor='weight' className='ls-label'>Weight ({unit_measure})</Box>
+                              <TextField
+                                 onChange={(e) => {setEnterWeight(Number(e.target.value))}}
+                                 id='weight'
+                                 placeholder='0'
+                                 slotProps={{
+                                       htmlInput:{
+                                          type:'number',
+                                          inputMode: 'decimal',
+                                          step: "any",
+                                          min: 0,
+                                          max: 9999
+                                       }
+                                 }}
+                                 sx={numberField}
+                              />
+                           </Box>
+                        </Box>
+                        <Box className='flex flex-col gap-2'>
+                           <Box component='label' htmlFor='note' className='ls-label'>Note <span className='text-ls-subtle font-normal'>(optional)</span></Box>
+                           <TextField
+                              id='note'
+                              placeholder='Add your record note?'
+                              onChange={(e) => setNote(e.target.value)}
+                              slotProps={{
+                              htmlInput:{
+                                 type:'text'}
+                              }}
+                              sx={muiTextArea}
+                           />
+                        </Box>
+                     </>
+                  )}
+                  <Box className='mt-2'>
+                     <AddNewButton handleClick={handleSubmit} buttonTitle={buttonTitle}/>
+                  </Box>
                </Box>
+            </PopupShell>
          )}
       </AnimatePresence>
     )

@@ -4,16 +4,12 @@ import React, { FormEvent, useEffect, useState } from 'react'
 // Next
 import { useRouter } from 'next/navigation'
 // Framer motion
-import { AnimatePresence, motion } from 'framer-motion'
+import { motion } from 'framer-motion'
 // Mui
-import Button from '@mui/material/Button'
 import { Box, CircularProgress } from '@mui/material'
 import { TextField, InputAdornment } from '@mui/material';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
-import { grey, lightBlue } from '@mui/material/colors';
-import AccountCircle from '@mui/icons-material/AccountCircle';
-import LockIcon from '@mui/icons-material/Lock';
 import GoogleIcon from '@mui/icons-material/Google';
 // Components
 import NotiPopup from '../../components/Popup/NotiPopup'
@@ -21,7 +17,6 @@ import LandingNavBar from '../../components/Navbar/LandingNavbar'
 import AlertPopup from '@/src/components/Popup/AlertPopup'
 // Lib
 import { muiTextArea } from '../../lib/muiTextArea';
-import { hoverMui } from '../../lib/hoverMui'
 import { validateEmail, validatePassword } from '../../lib/validation'
 import AddNew from '../../components/Popup/AddNew'
 // API
@@ -73,7 +68,7 @@ const Page = ( { session }: any) => {
 
       if (signUpError){
         setPopupType('x')
-        setMsg("Failed to sign up")
+        setMsg(signUpError)
 
       }
       else{
@@ -166,7 +161,7 @@ const Page = ( { session }: any) => {
   
   if(isLoading){
    return (
-      <Box className='bg-gray-900 w-screen h-screen flex select-none place-items-center justify-center'>
+      <Box className='min-h-dvh grid place-items-center' aria-busy='true'>
          <CircularProgress/>
       </Box>
    )
@@ -175,153 +170,94 @@ const Page = ( { session }: any) => {
    return (
    <>
       <LandingNavBar/>
-      <Box className="flex flex-col justify-center place-items-center bg-[#111827] select-none h-screen w-screen">
-         <AlertPopup setAlertTable={setAlertTable} alertTable={alertTable} startInterval={startInterval} setStartInterval={setStartInterval} intervalDelay={7500}/>
-         <AnimatePresence>
-            <motion.div
-               layout
-               key='page'
-               initial={{ y: 0, opacity: 0 }}
-               animate={{ y: 0, opacity: 1 }}
-               exit={{ y: 0, opacity: 0 }}
-               transition={{ duration: 0.25 }}
-               className='will-change-transform'
-            >
-               <Box className='md:w-[600px] md:h-[650px] md:mt-16 md:px-10 md:py-0 md:bg-[#0E1E37] md:backdrop-blur-xl md:shadow-xl md:shadow-gray-800 md:border-2 md:border-gray-200/10
-                        p-10 w-screen flex flex-col rounded-xl overflow-hidden text-white'>
-                  <Box className="my-10">
-                     <h1 className='md:mb-2 text-[2rem] md:text-[40px] font-semibold bg-customBlue'>{AuthCheck? "Sign Up":"Login"}</h1>
-                     <Box className="flex flex-row gap-3">
-                        <span className='md:text-[20px] flex flex-row'>{AuthCheck? "Already have an account?" : " Don't have an account?"}</span>
-                        <button className="md:text-[20px] underline hover:cursor-pointer transition duration-100 ease-in-out hover:text-white/80 active:text-white/70"
-                           onClick={() => handleAuth()}
-                        >
-                           {AuthCheck? "Login" : "Sign Up"}
-                        </button>
-                     </Box>
-                  </Box>
+      <AlertPopup setAlertTable={setAlertTable} alertTable={alertTable} startInterval={startInterval} setStartInterval={setStartInterval} intervalDelay={7500}/>
+      <main className="min-h-dvh flex items-center justify-center px-4 pt-24 pb-10 select-none">
+         <motion.div
+            key='page'
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className='w-full max-w-[440px]'
+         >
+            <Box className='sm:ls-card sm:p-8 sm:shadow-modern text-ls-ink'>
+               <h1 className='text-2xl md:text-[28px] font-semibold tracking-tight'>{AuthCheck? "Sign Up":"Login"}</h1>
+               <p className="mt-1.5 text-[15px] text-ls-muted">
+                  {AuthCheck? "Already have an account?" : "Don't have an account?"}{' '}
+                  <button type='button' className="ls-link" onClick={() => handleAuth()}>
+                     {AuthCheck? "Login" : "Sign Up"}
+                  </button>
+               </p>
 
-                  <Box component='form' className=" flex flex-col gap-3" onSubmit={handleSubmit}>
-                     <Box className="flex flex-col">
-                        <label htmlFor="email" className="md:text-[23px] mb-[0.5rem]"><AccountCircle sx={{fontSize:{md:'30px'}, marginBottom:'5px'}}></AccountCircle> Email</label>
-                        <TextField
-                           error={!validatedEmail}
-                           helperText={validatedEmail? " " : emailMessage}
-                           id="email"
-                           placeholder='Enter Your Email'
-                           size='small'
-                           onChange={(e) => handleEmailOnChange(e)}
-                           value={email}
-                           sx={{...muiTextArea}}
-                           FormHelperTextProps={{
-                              sx: { 
-                                 margin: '8px 0 0 0',
-                                 fontSize: '0.75rem'
-                              }
-                           }}
-                        />
-                     </Box>
+               <Box component='form' className="flex flex-col gap-1 mt-8" onSubmit={handleSubmit} noValidate>
+                  <label htmlFor="email" className="ls-label mb-1">Email</label>
+                  <TextField
+                     error={!validatedEmail}
+                     helperText={validatedEmail? " " : emailMessage}
+                     id="email"
+                     type='email'
+                     autoComplete='email'
+                     placeholder='Enter Your Email'
+                     onChange={(e) => handleEmailOnChange(e)}
+                     value={email}
+                     sx={muiTextArea}
+                  />
 
-                     <Box className="flex flex-col">
-                     <label htmlFor="password" className="md:text-[23px] mb-[0.5rem]"><LockIcon sx={{ marginBottom:'5px'}}></LockIcon> Password</label>
-                     <TextField
-                        error={!validatedPass}
-                         helperText={validatedPass? " " : passwordMessage}
-                        id="password"
-                        type= {showPassword ? 'password' : 'text'}
-                        placeholder='Enter Your Password'
-                        size='small'
-                        onChange={(e) => handlePasswordOnChange(e)}
-                        value={password}
-                        sx={{...muiTextArea}}
-                        FormHelperTextProps={{
-                           sx: { 
-                              margin: '8px 0 0 0',
-                              fontSize: '0.75rem'
-                           }
-                        }}
-                        slotProps={{
-                           input: {
-                              endAdornment: (
-                                 <InputAdornment position="end">
-                                    <Box onClick={() => setShowPassword(!showPassword)} className='cursor-pointer'>
-                                       {showPassword? 
-                                          <VisibilityIcon sx={{color: 'white'}}/> 
-                                          : 
-                                          <VisibilityOffIcon sx={{color: 'white'}}/>
-                                       }
-                                    </Box>
-                                 </InputAdornment>
-                              ),
-                           }
-                        }}
-                     />
-                  </Box>
-
-                  <Box className='w-full flex flex-row-reverse'>
-                     <Box onClick={() => {setForgotPassword(true)}}
-                        className='font-semibold underline transition duration-100 ease-in-out hover:text-white/80 active:text-white/70 inline-block md:text-[18px] cursor-pointer'>
+                  <Box className='flex items-baseline justify-between mt-2 mb-1'>
+                     <label htmlFor="password" className="ls-label">Password</label>
+                     <button type='button' onClick={() => {setForgotPassword(true)}} className='text-sm font-medium text-ls-muted hover:text-ls-ink transition-colors'>
                         Forgot password?
-                     </Box>
+                     </button>
                   </Box>
-                     <Button 
-                        variant="contained"
-                        type="submit"
-                        sx={{
-                           fontSize: {
-                              xs: '14px',
-                              md: '18px'
-                           },
-                           backgroundColor: grey[100],
-                           color: 'black',
-                           borderRadius: '0.5rem',
-                           px: '1rem',
-                           py: '0.4rem',
-                           ...hoverMui(grey[400], grey[500])
-                        }}
-                        >
-                           {AuthCheck?"Sign Up":"Sign In"}
-                     </Button>
-                     
-                  </Box>
+                  <TextField
+                     error={!validatedPass}
+                     helperText={validatedPass? " " : passwordMessage}
+                     id="password"
+                     type= {showPassword ? 'password' : 'text'}
+                     autoComplete={AuthCheck ? 'new-password' : 'current-password'}
+                     placeholder='Enter Your Password'
+                     onChange={(e) => handlePasswordOnChange(e)}
+                     value={password}
+                     sx={muiTextArea}
+                     slotProps={{
+                        input: {
+                           endAdornment: (
+                              <InputAdornment position="end">
+                                 <button type='button' onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? 'Show password' : 'Hide password'} className='ls-icon-btn -mr-2'>
+                                    {showPassword?
+                                       <VisibilityIcon sx={{ fontSize: 20 }}/>
+                                       :
+                                       <VisibilityOffIcon sx={{ fontSize: 20 }}/>
+                                    }
+                                 </button>
+                              </InputAdornment>
+                           ),
+                        }
+                     }}
+                  />
 
-                  <span className='md:text-[1.2rem] mx-auto m-2 text-white/80'>or</span>
-                  <Button 
-                        onClick={(e) => handleGoogleLogin(e)}
-                        variant="contained"
-                        type="submit"
-                        sx={{
-                           fontSize: {
-                              xs: '14px',
-                              md: '18px'
-                           },
-                           backgroundColor: lightBlue[700],
-                           color: 'white',
-                           borderRadius: '0.5rem',
-                           px: '1rem',
-                           py: '0.4rem',
-                           ...hoverMui(lightBlue[800], lightBlue[900])
-                        }}
-                     > 
-                        <GoogleIcon sx={{
-                           fontSize:{
-                              xs: '20px',
-                              md: '26px'
-                           },
-                           marginRight: 1
-                        }}/>
-                        Sign in with Google
-                  </Button>
-                  <br />
+                  <button type="submit" className='ls-btn-primary w-full mt-4'>
+                     {AuthCheck?"Sign Up":"Sign In"}
+                  </button>
                </Box>
-            </motion.div>
-         </AnimatePresence>
-      </Box>
+
+               <Box className='flex items-center gap-3 my-5 text-[13px] text-ls-subtle' aria-hidden='true'>
+                  <span className='h-px flex-1 bg-white/10'></span>
+                  or
+                  <span className='h-px flex-1 bg-white/10'></span>
+               </Box>
+
+               <button type='button' onClick={(e) => handleGoogleLogin(e)} className='ls-btn-secondary w-full'>
+                  <GoogleIcon sx={{ fontSize: 19 }}/>
+                  Sign in with Google
+               </button>
+            </Box>
+         </motion.div>
+      </main>
       {loadPopup &&
          <NotiPopup vis={loadPopup} message={msg}  type={popupType} onClose={() => {setLoadPopup(false)}}/>
       }
       {forgotPassword &&
-         <AddNew onClose={() => setForgotPassword(false)} vis={forgotPassword} handleAddNew={(e) => handleForgotPassword(e as string)} 
+         <AddNew onClose={() => setForgotPassword(false)} vis={forgotPassword} handleAddNew={(e) => handleForgotPassword(e as string)}
          section='Enter an email ' title='Reset Password' placeholder='send request to this email' buttonTitle='Send Request'/>
       }
    </>

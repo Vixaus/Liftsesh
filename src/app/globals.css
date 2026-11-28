@@ -1,18 +1,72 @@
-/* Tailwind CSS directives - these are processed by PostCSS */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-html{
-  font-family: var(--font-roboto), sans-serif;
+/* ─── Design tokens ──────────────────────────────────────────────
+   Channels (r g b) so Tailwind opacity modifiers work: bg-ls-accent/10 */
+:root {
+  --ls-bg: 17 24 39;          /* page            #111827 */
+  --ls-surface: 24 33 50;     /* cards / panels  #182132 */
+  --ls-raised: 32 43 64;      /* rows, inputs    #202b40 */
+  --ls-line: 255 255 255;     /* borders, used at 6–14% */
+  --ls-ink: 236 240 246;      /* primary text */
+  --ls-muted: 160 173 192;    /* secondary text */
+  --ls-subtle: 124 138 160;   /* tertiary text, captions */
+  --ls-accent: 37 99 235;     /* fills (white text passes AA) */
+  --ls-accent-hover: 29 78 216;
+  --ls-accent-ink: 96 165 250;/* accent text + icons on dark */
+  --ls-danger: 248 113 113;
+  --ls-success: 52 211 153;
+  --ls-streak: 251 146 60;
+
+  --ls-radius: 14px;
+  --ls-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  color-scheme: dark;
+}
+
+html {
+  font-family: var(--font-roboto), system-ui, sans-serif;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: #111827;
+  background: rgb(var(--ls-bg));
+  color: rgb(var(--ls-ink));
   min-height: 100vh;
 }
 
-/* Modern scrollbar styling */
+/* ─── Browser surfaces ───────────────────────────────────────── */
+::selection {
+  background: rgb(var(--ls-accent) / 0.45);
+  color: #fff;
+}
+
+input, textarea {
+  caret-color: rgb(var(--ls-accent-ink));
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--ls-accent-ink));
+  outline-offset: 2px;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Scrollbars */
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
@@ -22,357 +76,135 @@ body {
   scrollbar-width: none;
 }
 
-/* Custom scrollbar for visible scrollbars */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--ls-line) / 0.14) transparent;
+}
+
 .custom-scrollbar::-webkit-scrollbar {
-  width: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 10px;
+  background: transparent;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: linear-gradient(45deg, #4c6981 0%, #355474 100%);
-  border-radius: 10px;
+  background: rgb(var(--ls-line) / 0.14);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(45deg, #84aacc 0%, #436c9b 100%);
+  background: rgb(var(--ls-line) / 0.24);
+  background-clip: padding-box;
 }
 
-/* Fade animation for scroll effects */
+/* Landing scroll reveal */
 .fade {
-   transition: opacity 0.6s ease-in-out;
+  transition: opacity 0.6s var(--ls-ease), transform 0.6s var(--ls-ease);
 }
 
-/* Prevent layout shift during image loading */
-img {
-   will-change: transform;
-   backface-visibility: hidden;
-   transform: translateZ(0);
+.fade.opacity-0 {
+  transform: translateY(12px);
 }
 
-/* Tutorial image loading improvements */
-.tutorial-image {
-   background: linear-gradient(45deg, #1e293b, #334155);
-   background-size: 200% 200%;
-   animation: shimmer 2s infinite;
-}
-
-@keyframes shimmer {
-   0% {
-      background-position: -200% 0;
-   }
-   100% {
-      background-position: 200% 0;
-   }
-}
-
-/* Image loading states */
-img[data-loaded="false"] {
-   opacity: 0;
-   transition: opacity 0.3s ease-in-out;
-}
-
-img[data-loaded="true"] {
-   opacity: 1;
-   transition: opacity 0.3s ease-in-out;
-}
-
-/* Smooth scrolling and prevent jank */
-html {
-   scroll-behavior: smooth;
-}
-
-* {
-   -webkit-font-smoothing: antialiased;
-   -moz-osx-font-smoothing: grayscale;
-}
-
-/* Prevent content jumping */
-.motion-div {
-   contain: layout style paint;
-}
-
-/* Modern hover effects */
-
-.hover-scale-105 {
-   transition: all 200ms ease-out;
-}
-
-.hover-scale-105:hover {
-   transform: scale(1.05);
-}
-
-.hover-scale-101 {
-   transition: all 200ms ease-out;
-}
-
-.hover-scale-101:hover {
-   transform: scale(1.01);
-}
-
-.hover-scale-110 {
-   transition: all 200ms ease-out;
-}
-.hover-scale-110:hover {
-   transform: scale(1.1);
-}
-
-.hover-scale-115 {
-   transition: all 200ms ease-out;
-}
-.hover-scale-115:hover {
-   transform: scale(1.15);
-}
-
-/* Responsive hover scale variants */
-@media (min-width: 768px) {
-  .md\:hover-scale-115:hover {
-    transform: scale(1.15);
-  }
-}
-
-
-.hover-white-text {
-   transition: color 200ms ease-out;
-}
-.hover-white-text:hover {
-   color: rgba(255, 255, 255, 0.9);
-}
-.hover-white-text:active {
-   color: rgba(255, 255, 255, 0.7);
-}
-
-/* Glassmorphism utilities */
-.glass {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.glass-dark {
-  background: rgba(0, 0, 0, 0.2);
-  backdrop-filter: blur(15px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.glass-blue {
-   background: rgba(0, 57, 122, 0.2);
-   backdrop-filter: blur(15px);
- }
- 
-
-/* Modern gradient backgrounds */
-.gradient-primary {
-  background: linear-gradient(135deg, #42a5f5 0%, #1976d2 100%);
-}
-
-.gradient-secondary {
-  background: linear-gradient(135deg, #66bb6a 0%, #8deb92 100%);
-}
-
-.gradient-accent {
-  background: linear-gradient(135deg, #ffa726 0%, #f57c00 100%);
-}
-
-.gradient-dark {
-  background: linear-gradient(135deg, #424242 0%, #212121 100%);
-}
-
-/* Modern shadows */
-.shadow-modern {
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(190, 190, 190, 0.2);
-}
-
-.shadow-glow {
-  box-shadow: 0 0 5px rgba(66, 165, 245, 0.4), 0 0 40px rgba(25, 118, 210, 0.2);
-}
-
-/* Animation utilities */
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-.animate-pulse-slow {
-  animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-}
-
-/* Modern button styles */
-.btn-modern {
-  position: relative;
-  overflow: hidden;
-  border-radius: 0.75rem;
-  padding: 0.75rem 1.5rem;
-  font-weight: 600;
-  color: white;
-  transition: all 300ms ease-out;
-  background: linear-gradient(135deg, #42a5f5 0%, #1976d2 100%);
-  box-shadow: 0 4px 15px rgba(66, 165, 245, 0.4);
-}
-
-.btn-modern:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(66, 165, 245, 0.6);
-}
-
-.btn-modern:active {
-  transform: translateY(0);
-}
-
-/* Modern input styles */
-.input-modern {
-  border-radius: 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.1);
-  padding: 0.75rem 1rem;
-  color: white;
-  backdrop-filter: blur(4px);
-  transition: all 200ms ease-out;
-}
-
-.input-modern::placeholder {
-  color: rgba(255, 255, 255, 0.6);
-}
-
-.input-modern:focus {
-  outline: none;
-  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
-  background: rgba(255, 255, 255, 0.15);
-  border-color: rgba(66, 165, 245, 0.5);
-}
-
-/* Modern Calendar workout indicators */
+/* Streak calendar: workout day marker */
 .workout-day::after {
   content: '';
   position: absolute;
-  top: 4px;
-  right: 4px;
-  width: 8px;
-  height: 8px;
+  bottom: 5px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #ff6b35 0%, #ff8a65 100%);
-  box-shadow: 0 0 8px rgba(255, 107, 53, 0.8), 0 0 16px rgba(255, 107, 53, 0.4);
-  z-index: 100;
-  animation: pulse-glow 2s infinite;
+  background: rgb(var(--ls-streak));
+  z-index: 2;
 }
 
-@media (min-width: 768px) {
-  .workout-day::after {
-    top: 6px;
-    right: 6px;
-    width: 10px;
-    height: 10px;
-    box-shadow: 0 0 12px rgba(255, 107, 53, 0.8), 0 0 24px rgba(255, 107, 53, 0.4);
-  }
-}
-
-@keyframes pulse-glow {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.2);
-    opacity: 0.8;
-  }
-}
-
-/* Ensure workout indicators are always visible on selected days */
 .Mui-selected.workout-day::after {
-  z-index: 1000 !important;
+  background: #fff;
 }
 
-.fade-in {
-  transition: opacity 0.3s ease-in-out;
-}
-
-.fade-in.fade {
-  transition: opacity 0.5s ease-in-out;
-}
-
-.icon-bg {
-  @apply md:size-[30px] size-[28px] rounded-lg flex place-items-center justify-center;
-}
-
-.setting-card {
-  @apply glass w-full rounded-xl px-4 py-4 flex flex-col gap-4 border border-white/10;
-}
-
-.landing-navbar-btn {
-  @apply inline-block bg-transparent py-1 px-5 rounded-lg hover:bg-white/5 active:bg-white/10 transition duration-200 ease-in-out text-white font-medium hover:translate-y-[-2px] transform hover:shadow-sm hover:shadow-white/20;
-}
-
-
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 0 0% 9%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 45.1%;
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 0 0% 3.9%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
+/* ─── Components ─────────────────────────────────────────────── */
+@layer components {
+  .ls-card {
+    @apply rounded-[var(--ls-radius)] border border-white/[0.07] bg-ls-surface;
   }
-  .dark {
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
+
+  .ls-row {
+    @apply rounded-xl border border-white/[0.06] bg-ls-raised/60;
+  }
+
+  .ls-page {
+    @apply md:ml-[76px] flex flex-col text-ls-ink px-4 pt-5 pb-6 md:px-8 md:pt-8 md:pb-8;
+  }
+
+  .ls-page-title {
+    @apply text-2xl md:text-[28px] font-semibold tracking-tight text-ls-ink;
+  }
+
+  .ls-page-subtitle {
+    @apply mt-1 text-sm md:text-base text-ls-muted;
+  }
+
+  .ls-section-title {
+    @apply text-base md:text-lg font-semibold text-ls-ink;
+  }
+
+  .ls-label {
+    @apply text-sm font-medium text-ls-muted;
+  }
+
+  .ls-btn {
+    @apply inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl text-[15px] font-semibold
+           whitespace-nowrap select-none transition-colors duration-150
+           disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .ls-btn-primary {
+    @apply ls-btn bg-ls-accent text-white hover:bg-ls-accent-hover active:bg-ls-accent-hover/90;
+  }
+
+  .ls-btn-secondary {
+    @apply ls-btn bg-white/[0.06] text-ls-ink border border-white/10 hover:bg-white/10 active:bg-white/[0.14];
+  }
+
+  .ls-btn-danger {
+    @apply ls-btn bg-ls-danger/10 text-ls-danger border border-ls-danger/25 hover:bg-ls-danger/15;
+  }
+
+  .ls-icon-btn {
+    @apply inline-grid place-items-center size-9 rounded-lg text-ls-muted
+           transition-colors duration-150 hover:bg-white/[0.08] hover:text-ls-ink;
+  }
+
+  .ls-icon-btn-danger {
+    @apply ls-icon-btn hover:bg-ls-danger/10 hover:text-ls-danger;
+  }
+
+  .ls-link {
+    @apply font-medium text-ls-accent-ink hover:underline underline-offset-4;
+  }
+
+  /* Legacy names, remapped to the token system */
+  .setting-card {
+    @apply ls-card w-full p-4 md:p-5 flex flex-col gap-4;
+  }
+
+  .landing-navbar-btn {
+    @apply inline-block py-2 px-4 rounded-lg text-[15px] font-medium text-white/75 hover:text-white hover:bg-white/[0.06] transition-colors duration-150;
+  }
+
+  .hover-white-text {
+    @apply transition-colors duration-150 hover:text-white;
   }
 }
 
-
-
-@layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
+/* Soft, offset elevation for overlays and floating UI */
+.shadow-modern {
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -12px rgb(0 0 0 / 0.55);
 }

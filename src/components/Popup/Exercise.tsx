@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from 'react'
 // Mui
 import { Box, CircularProgress } from '@mui/material'
-import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
 // Framer Motion
 import { motion, AnimatePresence, useInView } from 'framer-motion'
 // Components
@@ -11,6 +10,7 @@ import WorkoutList from '../WorkoutList'
 import { AddNewButton } from '../AddNewButton'
 import AddNew from './AddNew';
 import AlertPopup from './AlertPopup';
+import PopupShell from './PopupShell';
 // Hook 
 import { useFetchData } from '@/src/app/hooks/useFetchData';
 // Server Action
@@ -107,60 +107,46 @@ export default function Exercise({routine_id, routineName, vis, onClose}: check)
    <AlertPopup setAlertTable={setAlertTable} alertTable={alertTable} setStartInterval={setStartInterval} startInterval={startInterval}/>
    <AnimatePresence onExitComplete={onClose}>
       {visible && (
-         <Box onClick={() => {setVisible(false)}} className="fixed inset-0 z-50 w-screen h-screen flex place-items-center justify-center bg-black/5 backdrop-blur-sm">  
-            <motion.div
-               layout
-               onClick={(e) => {e.stopPropagation()}}
-               className="md:h-[90%] relative bg-[#0E1E37] rounded-xl w-[90%] h-[85%] flex flex-col shadow-md shadow-gray-700"
-               key='exercise'
-               initial={{ y: 40, opacity: 0, scale: 0.95}}
-               animate={{ y: 0, opacity: 1, scale: 1}}
-               exit={{ y: 40, opacity: 0, scale: 0.95}}
-               transition={{ duration: 0.1, ease: "easeOut" }}
-            >            
-               <Box className='flex gap-3 m-5 place-items-center'>
-                  <button onClick={() => {setVisible(false)}}>
-                     <ArrowBackIosIcon sx={{fontSize:28}}/>
-                  </button>
-                  <h2 className='text-[2rem] mb-2 font-bold mt-2'>{routineName}</h2>
-               </Box>
-
-               <Box className='md:justify-center flex gap-5 px-5'>
-                  <Box className='md:py-5 py-2 md:w-[50%] w-[60%] absolute bottom-[1rem] md:bottom-[0.5rem] left-1/2 -translate-x-1/2'>
-                     <AddNewButton handleClick={handleOpenNewExercise} buttonTitle='New Exercise'/>
+         <PopupShell key='exercise' onDismiss={() => setVisible(false)} title={routineName} className='max-w-3xl h-[85dvh]'>
+            <Box className='flex-1 min-h-0 overflow-y-auto overflow-x-hidden custom-scrollbar px-3 md:px-4'>
+               {isLoading?(
+                  <Box className='flex h-full justify-center place-items-center'>
+                     <CircularProgress/>
                   </Box>
-               </Box>
-
-               <Box className='md:pb-28 bg-transparent rounded-xl w-full h-full flex flex-col overflow-y-auto custom-scrollbar pb-20 px-4'>
-                  <Box className='md:px-4 px-2 flex flex-col h-full w-full overflow-y-auto overflow-x-hidden custom-scrollbar gap-3'>
-                     {isLoading?(
-                        <Box className='flex h-full justify-center place-items-center'>
-                           <CircularProgress sx={{fontSize:'60'}}/>
-                        </Box>
-                     ):(
-                        <AnimatePresence>
-                           {exerciseList?.map((list) => (
-                              <motion.div
-                                 layout
-                                 key={list.id}
-                                 initial={{ opacity: 0, y: -10 }}
-                                 animate={{ opacity: 1, y: 0 }}
-                                 exit={{ opacity: 0, y: 10 }}
-                                 transition={{ duration: 0.25 }}
-                              >
-                                 <WorkoutList handleRemove={handleRemove} exercise_id={list.id} remove_key={list.id} key={list.id} title={list.exercise_name} page={2}
-                                 setAlertTable={setAlertTable} setStartInterval={setStartInterval}/>
-                              </motion.div>
-                              ))}
-                        </AnimatePresence>
-                     )}
-                     <Box ref={bottomRef} className='flex justify-center'>
-                        {isFetchingNextPage && <CircularProgress size={50} />}
-                     </Box>
+               ): exerciseList && exerciseList.length > 0 ? (
+                  <Box className='flex flex-col gap-2 pb-3'>
+                     <AnimatePresence>
+                        {exerciseList.map((list) => (
+                           <motion.div
+                              layout
+                              key={list.id}
+                              initial={{ opacity: 0, y: -6 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              exit={{ opacity: 0, y: 6 }}
+                              transition={{ duration: 0.2 }}
+                           >
+                              <WorkoutList handleRemove={handleRemove} exercise_id={list.id} remove_key={list.id} key={list.id} title={list.exercise_name} page={2}
+                              setAlertTable={setAlertTable} setStartInterval={setStartInterval}/>
+                           </motion.div>
+                           ))}
+                     </AnimatePresence>
                   </Box>
+               ) : (
+                  <Box className='flex h-full flex-col items-center justify-center text-center px-6'>
+                     <p className='text-ls-ink font-medium'>No exercises in this routine yet</p>
+                     <p className='mt-1 text-sm text-ls-muted'>Add one to start logging sets.</p>
+                  </Box>
+               )}
+               <Box ref={bottomRef} className='flex justify-center'>
+                  {isFetchingNextPage && <CircularProgress size={24} />}
                </Box>
-            </motion.div>
-         </Box>
+            </Box>
+            <Box className='px-5 py-4 md:px-6 border-t border-white/[0.06] flex justify-center'>
+               <Box className='w-full sm:w-72'>
+                  <AddNewButton handleClick={handleOpenNewExercise} buttonTitle='New Exercise'/>
+               </Box>
+            </Box>
+         </PopupShell>
       )}
    </AnimatePresence>
    {openAddNew && (

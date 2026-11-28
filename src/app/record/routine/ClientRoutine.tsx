@@ -4,7 +4,7 @@ import { useState, createContext, useContext, useRef, useEffect } from 'react'
 // Framer Motion
 import { AnimatePresence, motion, useInView } from 'framer-motion'
 // Mui
-import { Box, CircularProgress } from '@mui/material'
+import { Box, CircularProgress, Skeleton } from '@mui/material'
 // Components
 import NavBar from '../../../components/Navbar/NavBar'
 import WorkoutList from '../../../components/WorkoutList'
@@ -106,37 +106,40 @@ const Page = ({ user_id, email }: any ) => {
       <userIdContext.Provider value={user_id}>
          <AlertPopup setAlertTable={setAlertTable} alertTable={alertTable} startInterval={startInterval} setStartInterval={setStartInterval}/>
          <NavBar/>
-         <AnimatePresence>
-            <motion.div
-               layout
-               className='md:ml-[75px] h-[calc(100vh-110px)] px-3 py-2 text-white
-                           md:px-5 md:h-[calc(100vh-70px)] select-none'
-               key='page'
-               initial={{ x: 0, opacity: 0}}
-               animate={{ x: 0, opacity: 1 }}
-               exit={{ x: 0, opacity: 0 }}
-               transition={{ duration: 0.5 }}
-            >
+         <motion.main
+            className='ls-page select-none'
+            key='page'
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.25 }}
+         >
+            <Box className='w-full max-w-4xl mx-auto flex flex-col gap-4 md:gap-5'>
+               <Box className='flex items-end justify-between gap-4 mb-2'>
+                  <Box>
+                     <h1 className='ls-page-title'>Routine</h1>
+                     <p className='ls-page-subtitle'>Open a routine to add exercises and log your sets.</p>
+                  </Box>
+                  <Box className='shrink-0 max-sm:hidden'>
+                     <AddNewButton handleClick={handleOpenNewRoutine} buttonTitle='New Routine'/>
+                  </Box>
+               </Box>
 
-            <h1 className='md:text-[2rem] text-[1.6rem] font-bold mb-2 text-white'>Routine</h1>
-
-            <Box className='relative h-full min-h-0 rounded-2xl bg-[#0E1E37] shadow-modern'>
-               <Box className='md:p-4 p-2 h-full flex flex-col'>
-                  <Box className='md:mb-24 md:px-4 px-2 mb-16 flex flex-col flex-1 w-full overflow-y-auto overflow-x-hidden custom-scrollbar gap-3 '>
-                     {isLoading?(
-                     <Box className='flex h-full justify-center place-items-center'>
-                        <CircularProgress sx={{fontSize:'60'}}/>
+               <Box component='section' aria-label='Your routines' className='ls-card p-2 md:p-3'>
+                  {isLoading?(
+                     <Box className='flex flex-col gap-2' aria-busy='true'>
+                        {[0, 1, 2].map((i) => <Skeleton key={i} variant='rounded' height={58} sx={{ borderRadius: '12px' }} />)}
                      </Box>
-                     ):(
-                        <AnimatePresence>
-                           {routineList?.map((list) => (
+                  ): routineList && routineList.length > 0 ? (
+                     <Box className='flex flex-col gap-2'>
+                        <AnimatePresence initial={false}>
+                           {routineList.map((list) => (
                               <motion.div
                                  layout
                                  key={list.id}
-                                 initial={{ opacity: 0, y: -10 }}
+                                 initial={{ opacity: 0, y: -6 }}
                                  animate={{ opacity: 1, y: 0 }}
-                                 exit={{ opacity: 0, y: 10 }}
-                                 transition={{ duration: 0.25 }}
+                                 exit={{ opacity: 0, y: 6 }}
+                                 transition={{ duration: 0.2 }}
                               >
                                  <WorkoutList key={list.id} remove_key={list.id} handleRemove={handleRemoveRoutine} title={list.routine_name} page={1} setAlertTable={setAlertTable}
                                  setStartInterval={setStartInterval}
@@ -144,21 +147,26 @@ const Page = ({ user_id, email }: any ) => {
                               </motion.div>
                            ))}
                         </AnimatePresence>
-                     )}
-                     <Box ref={bottomRef} className='flex justify-center'>
-                        {isFetchingNextPage && <CircularProgress size={50} />}
                      </Box>
+                  ) : (
+                     <Box className='flex flex-col items-center justify-center text-center py-14 px-6'>
+                        <p className='text-ls-ink font-medium'>No routines yet</p>
+                        <p className='mt-1 text-sm text-ls-muted'>Create a routine like &ldquo;Push day&rdquo; or &ldquo;Legs&rdquo; to get started.</p>
+                     </Box>
+                  )}
+                  <Box ref={bottomRef} className='flex justify-center'>
+                     {isFetchingNextPage && <CircularProgress size={24} />}
                   </Box>
                </Box>
-               <Box className='md:w-[50%] md:py-5 py-2 absolute bottom-[0.5rem] left-1/2 -translate-x-1/2 w-[60%]'>
+
+               <Box className='sm:hidden sticky bottom-4'>
                   <AddNewButton handleClick={handleOpenNewRoutine} buttonTitle='New Routine'/>
                </Box>
             </Box>
-            </motion.div>
-         </AnimatePresence>
-         
+         </motion.main>
+
          {openAddNew && (
-            <AddNew onClose={() => {setOpenAddNew(false)}} handleAddNew={(name) => handleAddNew(String(name))} vis={openAddNew} 
+            <AddNew onClose={() => {setOpenAddNew(false)}} handleAddNew={(name) => handleAddNew(String(name))} vis={openAddNew}
             title='Add New Routine' buttonTitle='Confirm' section='Routine Name' placeholder='Enter A Routine Name' setAlertTable={setAlertTable} setStartInterval={setStartInterval}/>
          )}
       </userIdContext.Provider>

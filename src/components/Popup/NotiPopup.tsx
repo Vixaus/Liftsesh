@@ -2,26 +2,13 @@
 // React
 import { useState } from 'react'
 // Framer Motion
-import { motion, AnimatePresence } from 'framer-motion'
+import { AnimatePresence } from 'framer-motion'
 // Mui
-import { CircularProgress, Box, useMediaQuery, useTheme  } from '@mui/material'
+import { CircularProgress, Box } from '@mui/material'
 import Check from '@mui/icons-material/Check'
 import CloseIcon from '@mui/icons-material/Close';
-import Button from '@mui/material/Button'
-import { grey } from '@mui/material/colors';
-import { createTheme, ThemeProvider } from '@mui/material/styles';
-
-const theme = createTheme({
-  breakpoints: {
-    values: {
-      xs: 0,
-      sm: 640,
-      md: 768,
-      lg: 1024,
-      xl: 1280,
-    },
-  },
-});
+// Component
+import PopupShell from './PopupShell'
 
 interface Popup {
   vis?: boolean
@@ -37,82 +24,44 @@ export default function NotiPopup({vis=false, message="progressing", type = "pro
    message = message?? "progressing"
    type = type?? "progress"
 
-   const themes = useTheme();
-   const isMd = useMediaQuery(themes.breakpoints.up('md'));
-
  const handleIcon = () => {
   switch (type) {
     case 'progress':
-      return <CircularProgress size={isMd? 120 : 80}/>
+      return <CircularProgress size={40}/>
     case 'check' :
-      return <Check sx={{fontSize: {xs:80, md:120}, color:'green'}}/>
+      return (
+        <Box className='size-14 rounded-full grid place-items-center bg-ls-success/10 text-ls-success'>
+          <Check sx={{fontSize: 30}}/>
+        </Box>
+      )
     case 'x' :
-      return <CloseIcon sx={{fontSize: {xs:80, md:120}, color:'red'}}/>
+      return (
+        <Box className='size-14 rounded-full grid place-items-center bg-ls-danger/10 text-ls-danger'>
+          <CloseIcon sx={{fontSize: 30}}/>
+        </Box>
+      )
     default: return
   }
  }
 
- const handleMessageType = () => {
-  switch (type) {
-    case 'progress':
-      return <h3 className='md:text-2xl md:mb-0 font-bold text-xl mb-2'>Checking Please Wait</h3>
-    case 'check' :
-      return <h3 className='md:text-2xl md:mb-0 font-bold text-xl mb-2'>Successfully</h3>
-    case 'x' :
-      return <h3 className='md:text-2xl md:mb-0 font-bold text-xl mb-2'>Failed</h3>
-    default: return
-  }
- }
+ const heading = type === 'check' ? 'Success' : type === 'x' ? 'Something went wrong' : 'Checking, please wait'
 
   return (
     <AnimatePresence onExitComplete={onClose}>
     {visible && (
-      <ThemeProvider theme={theme}>
-        <Box onClick={() => setVisible(false)} className='fixed inset-0 z-50 bg-black/30 backdrop-blur-sm min-h-screen grid place-items-center'>
-            <motion.div 
-                layout
-                onClick={(e) => {e.stopPropagation()}}
-                className='md:size-[500px] w-[325px] h-[375px] bg-white rounded-xl flex flex-col place-items-center justify-center shadow-modern'
-                key='noti'
-                initial={{ y: 40, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                exit={{ y: 40, opacity: 0 }}
-                transition={{ duration: 0.15 }}
-            >
-                
-              <h1 className='md:mb-5 md:text-3xl text-xl font-bold mb-2'>Liftsesh - Progress</h1>
+      <PopupShell key='noti' onDismiss={() => setVisible(false)} hideClose className='max-w-[380px]'>
+        <Box className='flex flex-col items-center text-center px-6 pt-8 pb-6' aria-live='polite'>
+          <Box className='h-14 grid place-items-center mb-5'>
+            {handleIcon()}
+          </Box>
+          <h2 className='text-lg font-semibold text-ls-ink'>{heading}</h2>
+          {type !== 'progress' && <p className='mt-2 text-[15px] leading-relaxed text-ls-muted'>{message}</p>}
 
-              <Box className='md:size-[120px] md:m-[50px] m-4 size-[80px]'>
-                {handleIcon()}
-              </Box>
-
-              <Box className='md:mb-0 text-center mb-5'>
-                  {handleMessageType()}
-                  <p className='md:m-5 md:px-0 md:text-xl text-base px-2'>{message}</p>
-              </Box>
-
-              <Button 
-                variant="contained"
-                onClick={() => setVisible(false)}
-                sx={{
-                  backgroundColor: grey[900],
-                  width:{
-                    xs:'120px',
-                    md:'150px'
-                  },
-                  fontSize:{
-                    xs:'1.1rem',
-                    md:'1.2rem',
-                  },
-                  borderRadius: '0.5rem',
-                  mt: '1rem',
-                  }}
-                >
-                  Okay !
-              </Button>
-            </motion.div>
+          <button type='button' onClick={() => setVisible(false)} className='ls-btn-secondary w-full mt-7'>
+            OK
+          </button>
         </Box>
-      </ThemeProvider>
+      </PopupShell>
     )}
    </AnimatePresence>
   )

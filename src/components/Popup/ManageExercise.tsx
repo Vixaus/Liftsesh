@@ -5,7 +5,6 @@ import { useEffect, useRef, useState, useMemo } from 'react';
 import { supabase } from '@/src/supabase/client';
 // Mui
 import { Box, CircularProgress } from '@mui/material'
-import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
 // Framer Motion
 import { motion, AnimatePresence, useInView } from 'framer-motion'
 // Date-fns
@@ -15,6 +14,7 @@ import { AddNewButton } from '../AddNewButton'
 import ExerciseHistory from '../ExerciseHistory'
 import AddNew from './AddNew';
 import AlertPopup from './AlertPopup';
+import PopupShell from './PopupShell';
 // Hook
 import { useFetchData, useFetchStreak, useFetchUserSetting } from '@/src/app/hooks/useFetchData';
 // Lib
@@ -206,7 +206,6 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
          setAlertTable((e) => [...e, {id: Date.now(), message: 'Failed to create a new record', alertType: 'error'}])
       }
       else{
-         console.log(FetchedStreak)
          const lastSessionLength = FetchedStreak?.dateStreak?.length ?? 0
          const lastSession = new Date(FetchedStreak?.dateStreak?.[lastSessionLength - 1] ?? new Date())
          if( isEqual(startOfDay(lastSession), startOfDay(new Date())) ){
@@ -291,60 +290,46 @@ export default function ManageExercise({exerciseName, exercise_id, vis, onClose}
    <AlertPopup setAlertTable={setAlertTable} alertTable={alertTable} setStartInterval={setStartInterval} startInterval={startInterval}/>
     <AnimatePresence onExitComplete={onClose}>
     {visible && (
-        <Box onClick={() => {setVisible(false)}} className="fixed inset-0 z-50 w-screen h-screen flex place-items-center justify-center">
-            <motion.div
-                layout
-                onClick={(e) => {e.stopPropagation()}}
-                className="md:h-[90%] relative bg-[#0E1E37] rounded-xl w-[90%] h-[85%] flex flex-col shadow-md shadow-gray-700"
-                key='manage'
-                initial={{ y: 40, opacity: 0, scale: 0.95}}
-                animate={{ y: 0, opacity: 1, scale: 1}}
-                exit={{ y: 40, opacity: 0, scale: 0.95}}
-                transition={{ duration: 0.1, ease: "easeOut" }}
-            >
-                <Box className='flex gap-3 m-5 place-items-center'>
-                    <button onClick={() => {setVisible(false)}}>
-                        <ArrowBackIosIcon sx={{fontSize:28}}/>
-                    </button>
-                    <h2 className='text-[2rem] mb-2 font-bold mt-2'>{exerciseName}</h2>
-                </Box>
-
-                  <Box className='md:justify-center flex gap-5 px-5'>
-                    <Box className='md:py-5 py-2 md:w-[50%] w-[60%] absolute bottom-[1rem] md:bottom-[0.5rem] left-1/2 -translate-x-1/2'>
-                        <AddNewButton handleClick={handleOpenNewRecord} buttonTitle='New Record'/>
-                    </Box>
-                </Box>   
-                            
-                <Box className='md:pb-28 bg-transparent rounded-xl w-full h-full flex flex-col overflow-y-auto custom-scrollbar pb-20 px-4'>
-                    <Box className='flex flex-col h-full w-full overflow-auto custom-scrollbar gap-3'>
-                        {isLoading?(
-                           <Box className='flex h-full justify-center place-items-center'>
-                              <CircularProgress sx={{fontSize:'60'}}/>
-                           </Box>
-                        ):(
-                           <AnimatePresence>
-                              {recordList.map((list) => (
-                                 <motion.div
-                                    layout
-                                    key={list.id}
-                                    initial={{ opacity: 0, y: 10 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    exit={{ opacity: 0, y: 10 }}
-                                    transition={{ duration: 0.25 }}
-                                 >
-                                    <ExerciseHistory removeList={handleRemove} upDateList={handleUpdate} key={list.id} exercise_id={list.id} rep={list.rep} weight={list.weight} 
-                                                      date={list.date} time={list.time} note={list.note} unit_measure={FetchedUserSetting?.unit_measure}/>
-                                 </motion.div>
-                              ))}
-                           </AnimatePresence>
-                        )}
-                        <Box ref={bottomRef} className='flex justify-center'>
-                           {isFetchingNextPage && <CircularProgress size={50} />}
-                        </Box>
-                    </Box>
-                </Box>
-            </motion.div>
-        </Box>
+      <PopupShell key='manage' onDismiss={() => setVisible(false)} title={exerciseName} className='max-w-3xl h-[85dvh]'>
+         <Box className='flex-1 min-h-0 overflow-y-auto overflow-x-hidden custom-scrollbar px-3 md:px-4'>
+            {isLoading?(
+               <Box className='flex h-full justify-center place-items-center'>
+                  <CircularProgress/>
+               </Box>
+            ): recordList.length > 0 ? (
+               <Box className='flex flex-col pb-3'>
+                  <AnimatePresence>
+                     {recordList.map((list) => (
+                        <motion.div
+                           layout
+                           key={list.id}
+                           initial={{ opacity: 0, y: 6 }}
+                           animate={{ opacity: 1, y: 0 }}
+                           exit={{ opacity: 0, y: 6 }}
+                           transition={{ duration: 0.2 }}
+                        >
+                           <ExerciseHistory removeList={handleRemove} upDateList={handleUpdate} key={list.id} exercise_id={list.id} rep={list.rep} weight={list.weight}
+                                             date={list.date} time={list.time} note={list.note} unit_measure={FetchedUserSetting?.unit_measure}/>
+                        </motion.div>
+                     ))}
+                  </AnimatePresence>
+               </Box>
+            ) : (
+               <Box className='flex h-full flex-col items-center justify-center text-center px-6'>
+                  <p className='text-ls-ink font-medium'>No sets logged yet</p>
+                  <p className='mt-1 text-sm text-ls-muted'>Log your first set to start tracking progress.</p>
+               </Box>
+            )}
+            <Box ref={bottomRef} className='flex justify-center'>
+               {isFetchingNextPage && <CircularProgress size={24} />}
+            </Box>
+         </Box>
+         <Box className='px-5 py-4 md:px-6 border-t border-white/[0.06] flex justify-center'>
+            <Box className='w-full sm:w-72'>
+               <AddNewButton handleClick={handleOpenNewRecord} buttonTitle='New Record'/>
+            </Box>
+         </Box>
+      </PopupShell>
     )}
    </AnimatePresence>
 

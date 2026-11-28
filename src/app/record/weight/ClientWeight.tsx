@@ -12,7 +12,8 @@ import { format, subMonths, subWeeks } from 'date-fns'
 import NavBar from '@/src/components/Navbar/NavBar'
 import MuiSelect from '@/src/components/MuiSelect'
 import EditIcon from '@mui/icons-material/Edit';
-import CloseIcon from '@mui/icons-material/Close';
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import { chartSx, chartColors } from '@/src/lib/muiTheme';
 import AddNew from '@/src/components/Popup/AddNew';
 import { AddNewButton } from '@/src/components/AddNewButton';
 import AlertPopup from '@/src/components/Popup/AlertPopup';
@@ -159,22 +160,31 @@ const ClientWeight = ( { user_id, email }: any) => {
    <>
      <AlertPopup setAlertTable={setAlertTable} alertTable={alertTable} startInterval={startInterval} setStartInterval={setStartInterval}/>
       <NavBar/>
-      <AnimatePresence>
-         <motion.div
-            className='md:ml-[75px] h-[calc(100vh-110px)] px-3 py-2 text-white
-                        md:px-5 md:h-[calc(100vh-70px)] select-none'
-            key='page'
-            initial={{ x: 0, opacity: 0 , transition: { duration: 0 }}}
-            animate={{ x: 0, opacity: 1 }}
-            exit={{ x: 0, opacity: 0, transition: { duration: 0.5 } }}
-         >
-             <h1 className='md:text-[2rem] text-[1.6rem] font-bold mb-2 text-white'>Weight</h1>
-            <Box className='w-full h-full bg-[#0E1E37] rounded-2xl p-4 flex flex-col gap-3'>
-               <Box className='flex gap-5 w-full place-items-center'>
-                  <MuiSelect onChange={handleChangeTS} defaultValue='0' menuProps={menuProps} />
-                  <p className='md:text-base text-white/80 text-sm'>{goalWeight >= 100 ? 'Goal Reached' : `${goalWeight}% From Your Goal`}</p>
+      <motion.main
+         className='ls-page select-none'
+         key='page'
+         initial={{ opacity: 0 }}
+         animate={{ opacity: 1 }}
+         transition={{ duration: 0.25 }}
+      >
+         <Box className='w-full max-w-5xl mx-auto flex flex-col gap-4 md:gap-5'>
+            <Box className='flex items-end justify-between gap-4 mb-2'>
+               <Box>
+                  <h1 className='ls-page-title'>Weight</h1>
+                  <p className='ls-page-subtitle'>{goalWeight >= 100 ? 'Goal Reached' : `${goalWeight}% From Your Goal`}</p>
                </Box>
-               <Box className='md:h-[350px] h-[250px] w-full flex justify-center rounded-2xl glass-dark shadow-modern flex-shrink-0'>
+               <Box className='shrink-0 max-sm:hidden'>
+                  <AddNewButton handleClick={() => setVisAddNew(true)} buttonTitle='Add New Weight'/>
+               </Box>
+            </Box>
+
+            {/* Chart */}
+            <Box component='section' className='ls-card p-4 md:p-5 flex flex-col gap-3'>
+               <Box className='flex items-center justify-between gap-3'>
+                  <h2 className='ls-section-title'>Progress</h2>
+                  <MuiSelect onChange={handleChangeTS} defaultValue='0' menuProps={menuProps} />
+               </Box>
+               <Box className='h-[240px] md:h-[340px] w-full flex justify-center'>
                    {!userData ? (
                         <CircularProgress className='mx-auto my-auto'/>
                      ) : filteredWeight && filteredWeight.length > 0 ? (
@@ -186,120 +196,83 @@ const ClientWeight = ( { user_id, email }: any) => {
                         xAxis={[{
                            scaleType: 'time',
                            dataKey: 'date',
-                           tickNumber: 6,
-                           valueFormatter: (v) => format(v as Date, 'd MMM yy'),
-                           tickLabelStyle: { fontSize: 12, fill: 'rgba(255, 255, 255, 0.8)' }
+                           tickNumber: 5,
+                           valueFormatter: (v) => format(v as Date, 'd MMM'),
                         }]}
-
                         series={[
                            {
                               dataKey: 'weight',
                               label: `Weight (${userSetting?.unit_measure})`,
-                              color: '#42a5f5',
+                              color: chartColors.primary,
                               showMark: false,
+                              area: true,
                            },
                         ]}
-
-                        margin={{
-                           left: 0,
-                           right: 40,
-                           top: 20,
-                           bottom: 10,
-                        }}
-
-                        sx={{
-                           width: '100%',
-                           height: '100%',
-                           '& .MuiChartsAxis-line':      { stroke: 'rgba(255, 255, 255, 0.4) !important', strokeWidth: 2 },
-                           '& .MuiChartsAxis-tick':      { stroke: 'rgba(255, 255, 255, 0.4) !important', strokeWidth: 1.5 },
-                           '& .MuiChartsAxis-tickLabel': { fill: 'rgba(255, 255, 255, 0.9) !important', fontSize: '13px', fontWeight: '500' },
-                           '& .MuiChartsAxis-label':     { fill: 'white !important', fontSize: '16px', fontWeight: '700' },
-                           '& .MuiChartsGrid-line':      { stroke: 'rgba(255, 255, 255, 0.15) !important', strokeWidth: 1 },
-                           '& .MuiChartsLegend-root':    { color: 'white !important', fontSize: '14px', fontWeight: '600' },
-                           '& .MuiChartsTooltip-root':   { 
-                              backgroundColor: 'rgba(0, 0, 0, 0.9) !important', 
-                              border: '1px solid rgba(255, 255, 255, 0.3) !important', 
-                              borderRadius: '12px !important',
-                              backdropFilter: 'blur(10px) !important',
-                              boxShadow: '0 8px 32px rgba(0, 0, 0, 0.5) !important'
-                           },
-                           '& .MuiChartsLine-root':      { strokeWidth: 3 },
-                           '& .MuiChartsMark-root':      { 
-                              fill: 'white !important',
-                              stroke: 'white !important',
-                              strokeWidth: 2,
-                              r: 6
-                           }
-                        }}
-                     />
+                        margin={{ left: 0, right: 16, top: 16, bottom: 0 }}
+                        sx={{ ...chartSx, '& .MuiAreaElement-root': { fill: 'url(#weightFill)' } }}
+                     >
+                        <defs>
+                           <linearGradient id='weightFill' x1='0' y1='0' x2='0' y2='1'>
+                              <stop offset='0%' stopColor={chartColors.primary} stopOpacity={0.22} />
+                              <stop offset='100%' stopColor={chartColors.primary} stopOpacity={0} />
+                           </linearGradient>
+                        </defs>
+                     </LineChart>
                   ):(
-                    <span className='text-white/60 text-center my-auto'>No data available</span>
+                    <Box className='my-auto flex flex-col items-center text-center px-6'>
+                      <p className='text-ls-ink font-medium'>No weight logged yet</p>
+                      <p className='mt-1 text-sm text-ls-muted'>Add your first entry to see your trend.</p>
+                    </Box>
                   )}
                </Box>
-               <h2 className='md:text-2xl text-xl text-white ml-2 font-bold'>Weight Record</h2>
-               <Box className='md:p-6 md:gap-4 w-full flex-1 glass-dark rounded-2xl p-4 flex flex-col overflow-auto gap-2 custom-scrollbar' >
-                  {/* Header */}
-                  <Box className='w-full grid grid-cols-3 gap-4 border-b border-white/10 pb-2'>
-                     <h3 className='md:text-xl text-lg text-white font-bold'>Date</h3>
-                     <h3 className='md:text-xl text-lg text-white font-bold'>Weight</h3>
-                  </Box>
-                  <AnimatePresence>
-                     {!userData ? (
-                        <CircularProgress className='mx-auto my-auto'/>
-                     ) : filteredWeight && filteredWeight.length > 0 ? (
-                        filteredWeight?.map((data) => (
+            </Box>
+
+            {/* Records */}
+            <Box component='section' className='ls-card flex flex-col'>
+               <h2 className='ls-section-title px-4 pt-4 md:px-5 md:pt-5 pb-3'>Weight Record</h2>
+               <Box className='grid grid-cols-[1fr_1fr_auto] gap-4 px-4 md:px-5 pb-2 text-[13px] font-medium text-ls-subtle border-b border-white/[0.06]'>
+                  <span>Date</span>
+                  <span>Weight</span>
+                  <span className='w-[76px]' aria-hidden='true'></span>
+               </Box>
+               <Box className='max-h-[420px] overflow-y-auto custom-scrollbar'>
+                  {!userData ? (
+                     <Box className='flex justify-center py-10'><CircularProgress/></Box>
+                  ) : filteredWeight && filteredWeight.length > 0 ? (
+                     <AnimatePresence initial={false}>
+                        {filteredWeight?.map((data) => (
                            <motion.div
                               layout
                               key={data.date}
-                              initial={{ opacity: 0, y: -10 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              exit={{ opacity: 0, y: 10 }}
-                              transition={{ duration: 0.25 }}
-                              className='w-full grid grid-cols-3 gap-4 border border-white/10 rounded-lg p-3 
-                                       hover:bg-white/10 transition-all duration-200 hover-scale-101 hover:border-white/30'>
-                                 <h4 className='md:text-lg text-base text-white font-medium'>{format(data.date, 'dd/MM/yy')}</h4>
-                                 <h4 className='md:text-lg text-base text-white font-medium'>{data.weight} {userSetting?.unit_measure}</h4>
-                                 <Box className='flex justify-end gap-2 mr-2'>
-                                    <button onClick={() => {setVisEdit(true); setEditDate(data.date); setCurrentWeight(data.weight)}} 
-                                       className={`bg-gradient-to-r from-green-500 to-green-600 icon-bg hover-scale-110 shadow-modern transition-all duration-200`}>
-
-                                       <EditIcon 
-                                          sx={{
-                                             color:'white', 
-                                             opacity: 0.8,
-                                             fontSize: {
-                                                xs: 22,
-                                                md: 26
-                                             }
-                                          }}/>
+                              initial={{ opacity: 0 }}
+                              animate={{ opacity: 1 }}
+                              exit={{ opacity: 0 }}
+                              transition={{ duration: 0.2 }}
+                              className='grid grid-cols-[1fr_1fr_auto] items-center gap-4 px-4 md:px-5 py-2 border-b border-white/[0.04] last:border-b-0 transition-colors hover:bg-white/[0.03]'>
+                                 <span className='text-[15px] tabular-nums text-ls-muted'>{format(data.date, 'dd/MM/yy')}</span>
+                                 <span className='text-[15px] font-medium tabular-nums text-ls-ink'>{data.weight} <span className='font-normal text-ls-subtle'>{userSetting?.unit_measure}</span></span>
+                                 <Box className='flex justify-end gap-1 w-[76px]'>
+                                    <button type='button' aria-label='Edit entry' onClick={() => {setVisEdit(true); setEditDate(data.date); setCurrentWeight(data.weight)}} className='ls-icon-btn'>
+                                       <EditIcon sx={{ fontSize: 18 }}/>
                                     </button>
-                                    <button onClick={() => handleRemoveWeight(data.date)}
-                                       className={`bg-gradient-to-r from-red-500 to-red-600 icon-bg hover-scale-110 shadow-modern transition-all duration-200`}>
-                                       <CloseIcon 
-                                          sx={{
-                                             color:'white', 
-                                             opacity: 0.8,
-                                             fontSize: {
-                                                xs: 22,
-                                                md: 26
-                                             }
-                                          }}
-                                       />
+                                    <button type='button' aria-label='Delete entry' onClick={() => handleRemoveWeight(data.date)} className='ls-icon-btn-danger'>
+                                       <DeleteOutlineIcon sx={{ fontSize: 20 }}/>
                                     </button>
                                  </Box>
                            </motion.div>
-                        ))
-                     ) : (
-                        <span className='text-white/60 text-center my-auto'>No data available</span>
-                     )}
-                  </AnimatePresence>
-               </Box>
-               <Box className='md:[w-50%] w-[60%] mx-auto' >
-                  <AddNewButton handleClick={() => setVisAddNew(true)} buttonTitle='Add New Weight'/>
+                        ))}
+                     </AnimatePresence>
+                  ) : (
+                     <p className='py-10 text-center text-sm text-ls-muted'>No data available</p>
+                  )}
                </Box>
             </Box>
-      </motion.div>
-      </AnimatePresence>
+
+            <Box className='sm:hidden sticky bottom-4'>
+               <AddNewButton handleClick={() => setVisAddNew(true)} buttonTitle='Add New Weight'/>
+            </Box>
+         </Box>
+      </motion.main>
       {
          visAddNew && <AddNew vis={visAddNew} onClose={() => setVisAddNew(false)} title='Add New Weight' buttonTitle='Add New Weight' placeholder={`Enter Weight (${userSetting?.unit_measure})`}
          handleAddNew={(weight) => handleAddNewWeight(Number(weight))}/>

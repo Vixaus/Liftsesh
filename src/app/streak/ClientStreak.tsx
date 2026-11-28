@@ -3,9 +3,9 @@
 // React
 import { useState, useEffect } from 'react'
 // Framer Motion
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 // Mui
-import { Box, Typography, FormControl, Select, MenuItem, SelectChangeEvent } from '@mui/material'
+import { Box, FormControl, Select, MenuItem, SelectChangeEvent } from '@mui/material'
 import { DateCalendar } from '@mui/x-date-pickers/DateCalendar'
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider'
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns'
@@ -131,462 +131,136 @@ const Page = ({ user_id }: any) => {
     { value: '7', label: '7' },
   ]
 
+  const stats = [
+    { label: 'Current Streak', value: streakData?.currentStreak ?? 0, caption: `+${streakData?.thisWeek ?? 0} days this week`, Icon: LocalFireDepartmentIcon, tone: 'bg-ls-streak/10 text-ls-streak' },
+    { label: 'Longest Streak', value: streakData?.longestStreak ?? 0, caption: 'Personal Best', Icon: EmojiEventsIcon, tone: 'bg-amber-400/10 text-amber-300' },
+    { label: 'Total Workouts', value: streakData?.totalWorkouts ?? 0, caption: 'All time', Icon: TrendingUpIcon, tone: 'bg-ls-accent/15 text-ls-accent-ink' },
+    { label: 'This Week', value: streakData?.thisWeek ?? 0, caption: `${streakData?.thisWeek ?? 0}/${7 - Number(restDay)} days`, Icon: CalendarTodayIcon, tone: 'bg-ls-success/10 text-ls-success' },
+  ]
+
   return (
     <>
       <NavBar/>
-      <AnimatePresence>
-         <Box className='w-screen flex justify-center'>
-            <AlertPopup setAlertTable={setAlertTable} alertTable={alertTable} startInterval={startInterval} setStartInterval={setStartInterval}/>
-         </Box>
-         <motion.div
-            className='md:ml-[75px] md:h-screen h-[calc(100vh-80px)] md:p-4 md:px-7 flex flex-col text-white select-none p-6 overflow-y-auto custom-scrollbar'
-            key='streak'
-            initial={{ x: 0, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            exit={{ x: 0, opacity: 0 }}
-            transition={{ duration: 0.5 }}
-         >
+      <AlertPopup setAlertTable={setAlertTable} alertTable={alertTable} startInterval={startInterval} setStartInterval={setStartInterval}/>
+      <motion.main
+         className='ls-page select-none'
+         key='streak'
+         initial={{ opacity: 0 }}
+         animate={{ opacity: 1 }}
+         transition={{ duration: 0.25 }}
+      >
+        <Box className='w-full max-w-6xl mx-auto flex flex-col gap-4 md:gap-5'>
            {/* Header */}
-           <Box className='mb-4 md:mb-6'>
-            <h3 className='md:text-[2rem] text-[1.6rem] font-bold text-white'>
-               Workout Streak
-             </h3>
-             <Typography variant='body1' className='text-white/70 text-base md:text-xl'>
-               Keep grinding! 🔥
-             </Typography>
+           <Box className='mb-2'>
+             <h1 className='ls-page-title'>Workout Streak</h1>
+             <p className='ls-page-subtitle'>Keep grinding!</p>
            </Box>
 
            {/* Main Stats Grid */}
-           <Box className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-4 md:mb-6'>
-             {/* Current Streak */}
-             <motion.div 
-               className='bg-[#0E1E37] p-4 md:p-8 rounded-2xl shadow-modern group relative overflow-hidden'
-               transition={{ duration: 0.3, ease: "easeOut" }}
-             >
-               <Box className='flex items-center justify-between mb-3 md:mb-6'>
-                 <motion.div
-                   className='relative cursor-pointer'
-                   whileHover={{ 
-                     scale: 1.15,
-                     rotate: [0, -5, 5, -5, 0],
-                     transition: { duration: 0.4, ease: "easeInOut" }
-                   }}
-                 >
-                   <LocalFireDepartmentIcon 
-                     sx={{ 
-                       fontSize: { xs: 32, md: 48 }, 
-                       color: '#ff6b35',
-                       filter: 'drop-shadow(0 4px 12px rgba(255, 107, 53, 0.4))',
-                       transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)'
-                     }} 
-                   />
-                   <motion.div
-                     className='absolute inset-0 rounded-full bg-orange-500/30'
-                     initial={{ scale: 0, opacity: 0 }}
-                     whileHover={{ 
-                       scale: 2.5, 
-                       opacity: [0, 0.4, 0],
-                       transition: { duration: 0.6, ease: "easeOut" }
-                     }}
-                   />
-                 </motion.div>
-                 <Typography variant='h2' className='text-2xl md:text-4xl font-bold text-white group-hover:text-orange-200 transition-colors duration-300'>
-                   {streakData?.currentStreak ?? 0}
-                 </Typography>
+           <Box className='grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4'>
+             {stats.map(({ label, value, caption, Icon, tone }) => (
+               <Box key={label} className='ls-card p-4 md:p-5 flex flex-col'>
+                 <Box className={`grid place-items-center size-10 rounded-xl ${tone}`}>
+                   <Icon sx={{ fontSize: 22 }} />
+                 </Box>
+                 <p className='mt-4 text-[28px] md:text-[34px] leading-none font-semibold tabular-nums text-ls-ink'>{value}</p>
+                 <p className='mt-2 text-sm font-medium text-ls-ink'>{label}</p>
+                 <p className='text-[13px] text-ls-muted'>{caption}</p>
                </Box>
-               <Typography variant='body2' className='text-white/70 group-hover:text-white/90 transition-colors duration-300'>
-                 Current Streak
-               </Typography>
-               <Typography variant='caption' className='text-green-400 group-hover:text-green-300 transition-colors duration-300'>
-                 +{streakData?.thisWeek ?? 0} days this week
-               </Typography>
-             </motion.div>
-
-             {/* Longest Streak */}
-             <motion.div 
-               className='bg-[#0E1E37] p-4 md:p-8 rounded-2xl shadow-modern group relative overflow-hidden'
-               transition={{ duration: 0.3, ease: "easeOut" }}
-             >
-               <Box className='flex items-center justify-between mb-3 md:mb-6'>
-                 <motion.div
-                   className='relative cursor-pointer'
-                   whileHover={{ 
-                     scale: 1.15,
-                     rotate: [0, 8, -8, 8, 0],
-                     transition: { duration: 0.4, ease: "easeInOut" }
-                   }}
-                 >
-                   <EmojiEventsIcon 
-                     sx={{ 
-                       fontSize: { xs: 32, md: 48 }, 
-                       color: '#ffd700',
-                       filter: 'drop-shadow(0 4px 12px rgba(255, 215, 0, 0.4))',
-                       transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)'
-                     }} 
-                   />
-                   <motion.div
-                     className='absolute inset-0 rounded-full bg-yellow-500/30'
-                     initial={{ scale: 0, opacity: 0 }}
-                     whileHover={{ 
-                       scale: 2.5, 
-                       opacity: [0, 0.4, 0],
-                       transition: { duration: 0.6, ease: "easeOut" }
-                     }}
-                   />
-                 </motion.div>
-                 <Typography variant='h2' className='text-2xl md:text-4xl font-bold text-white group-hover:text-yellow-200 transition-colors duration-300'>
-                   {streakData?.longestStreak ?? 0}
-                 </Typography>
-               </Box>
-               <Typography variant='body2' className='text-white/70 group-hover:text-white/90 transition-colors duration-300'>
-                 Longest Streak
-               </Typography>
-               <Typography variant='caption' className='text-blue-400 group-hover:text-blue-300 transition-colors duration-300'>
-                 Personal Best
-               </Typography>
-             </motion.div>
-
-             {/* Total Workouts */}
-             <motion.div 
-               className='bg-[#0E1E37] p-4 md:p-8 rounded-2xl shadow-modern group relative overflow-hidden'
-               transition={{ duration: 0.3, ease: "easeOut" }}
-             >
-               <Box className='flex items-center justify-between mb-3 md:mb-6'>
-                 <motion.div
-                   className='relative cursor-pointer'
-                   whileHover={{ 
-                     scale: 1.15,
-                     rotate: [0, -10, 10, -10, 0],
-                     transition: { duration: 0.4, ease: "easeInOut" }
-                   }}
-                 >
-                   <TrendingUpIcon 
-                     sx={{ 
-                       fontSize: { xs: 32, md: 48 }, 
-                       color: '#42a5f5',
-                       filter: 'drop-shadow(0 4px 12px rgba(66, 165, 245, 0.4))',
-                       transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)'
-                     }} 
-                   />
-                   <motion.div
-                     className='absolute inset-0 rounded-full bg-blue-500/30'
-                     initial={{ scale: 0, opacity: 0 }}
-                     whileHover={{ 
-                       scale: 2.5, 
-                       opacity: [0, 0.4, 0],
-                       transition: { duration: 0.6, ease: "easeOut" }
-                     }}
-                   />
-                 </motion.div>
-                 <Typography variant='h2' className='text-2xl md:text-4xl font-bold text-white group-hover:text-blue-200 transition-colors duration-300'>
-                   {streakData?.totalWorkouts ?? 0}
-                 </Typography>
-               </Box>
-               <Typography variant='body2' className='text-white/70 group-hover:text-white/90 transition-colors duration-300'>
-                 Total Workouts
-               </Typography>
-               <Typography variant='caption' className='text-purple-400 group-hover:text-purple-300 transition-colors duration-300'>
-                 All time
-               </Typography>
-             </motion.div>
-
-             {/* This Week */}
-             <motion.div 
-               className='bg-[#0E1E37] p-4 md:p-8 rounded-2xl shadow-modern group relative overflow-hidden'
-               transition={{ duration: 0.3, ease: "easeOut" }}
-             >
-               <Box className='flex items-center justify-between mb-3 md:mb-6'>
-                 <motion.div
-                   className='relative cursor-pointer'
-                   whileHover={{ 
-                     scale: 1.15,
-                     rotate: [0, 6, -6, 6, 0],
-                     transition: { duration: 0.4, ease: "easeInOut" }
-                   }}
-                 >
-                   <CalendarTodayIcon 
-                     sx={{ 
-                       fontSize: { xs: 32, md: 48 }, 
-                       color: '#66bb6a',
-                       filter: 'drop-shadow(0 4px 12px rgba(102, 187, 106, 0.4))',
-                       transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)'
-                     }} 
-                   />
-                   <motion.div
-                     className='absolute inset-0 rounded-full bg-green-500/30'
-                     initial={{ scale: 0, opacity: 0 }}
-                     whileHover={{ 
-                       scale: 2.5, 
-                       opacity: [0, 0.4, 0],
-                       transition: { duration: 0.6, ease: "easeOut" }
-                     }}
-                   />
-                 </motion.div>
-                 <Typography variant='h2' className='text-2xl md:text-4xl font-bold text-white group-hover:text-green-200 transition-colors duration-300'>
-                   {streakData?.thisWeek ?? 0}
-                 </Typography>
-               </Box>
-               <Typography variant='body2' className='text-white/70 group-hover:text-white/90 transition-colors duration-300'>
-                 This Week
-               </Typography>
-               <Typography variant='caption' className='text-green-400 group-hover:text-green-300 transition-colors duration-300'>
-                 {streakData?.thisWeek ?? 0}/{7 - Number(restDay)} days
-               </Typography>
-             </motion.div>
+             ))}
            </Box>
 
-           {/* Select Rest Dat and Calendar */}
-           <Box className='md:flex-row md:h-full flex gap-5 flex-col'>
-            {/* Select Rest Date */}
-            <Box>
-               <Box className='2xl:py-10 md:w-[300px] w-full h-full p-5 bg-[#0E1E37] rounded-2xl shadow-modern flex-1 flex flex-col'>
-                 <h5 className='md:mx-auto text-white text-2xl font-bold mb-6'>
-                   Select Rest Day
-                 </h5>
-                 
-                 <FormControl 
-                   fullWidth 
-                   sx={{
-                     '& .MuiOutlinedInput-root': {
-                       backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                       borderRadius: '16px',
-                       border: '1px solid rgba(255, 255, 255, 0.1)',
-                       backdropFilter: 'blur(10px)',
-                       color: 'white',
-                       fontSize: { xs: '1rem', md: '1.1rem' },
-                       fontWeight: '600',
-                       padding: { md: '2px' },
-                       marginTop: '10px',
-                       transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                       '&:hover': {
-                         backgroundColor: 'rgba(255, 255, 255, 0.08)',
-                         borderColor: 'rgba(66, 165, 245, 0.3)',
-                         transform: 'translateY(-2px)',
-                         boxShadow: '0 8px 25px rgba(66, 165, 245, 0.2)',
-                       },
-                       '&.Mui-focused': {
-                         backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                         borderColor: '#42a5f5',
-                         boxShadow: '0 8px 25px rgba(66, 165, 245, 0.4)',
-                         transform: 'translateY(-2px)',
-                       },
-                       '& fieldset': {
-                         border: 'none',
-                       }
-                     },
-                     '& .MuiInputLabel-root': {
-                       color: 'rgba(255, 255, 255, 0.7)',
-                       fontSize: { xs: '1rem', md: '1.1rem' },
-                       fontWeight: '600',
-                       marginBottom: '8px',
-                       '&.Mui-focused': {
-                         color: '#42a5f5',
-                       }
-                     },
-                     '& .MuiSelect-icon': {
-                       color: 'rgba(255, 255, 255, 0.7)',
-                       fontSize: { xs: '1.5rem', md: '1.8rem' },
-                       right: '12px',
-                       transition: 'all 0.3s ease',
-                     },
-                     '&:hover .MuiSelect-icon': {
-                       color: '#42a5f5',
-                       transform: 'scale(1.1)',
-                     }
-                   }}
+           {/* Rest Day and Calendar */}
+           <Box className='flex flex-col md:flex-row gap-4 md:gap-5'>
+            {/* Rest Day */}
+            <Box component='section' className='ls-card md:w-[300px] shrink-0 p-5 flex flex-col'>
+               <h2 className='ls-section-title'>Select Rest Day</h2>
+               <p className='mt-1 text-sm leading-relaxed text-ls-muted'>
+                  Customize your rest day by selecting the number of days you want to rest in a week. The default is 2 days.
+               </p>
+
+               <FormControl fullWidth sx={{ mt: 2.5 }}>
+                 <Select
+                   id="rest-day-select"
+                   value={restDay}
+                   onChange={handleRestDayChange}
+                   inputProps={{ 'aria-label': 'Rest days per week' }}
+                   renderValue={(v) => `${v} rest ${v === '1' ? 'day' : 'days'} per week`}
+                   sx={{ '& .MuiSelect-select': { fontSize: 15, fontWeight: 500 } }}
                  >
-                   
-                   <Select
-                     labelId="rest-day-label"
-                     id="rest-day-select"
-                     value={restDay}
-                     label="Choose your rest day"
-                     onChange={handleRestDayChange}
-                     MenuProps={{
-                       PaperProps: {
-                         sx: {
-                           backgroundColor: 'rgba(30, 30, 30, 0.95)',
-                           backdropFilter: 'blur(20px)',
-                           borderRadius: '16px',
-                           border: '1px solid rgba(255, 255, 255, 0.1)',
-                           boxShadow: '0 20px 40px rgba(0, 0, 0, 0.3)',
-                           marginTop: '8px',
-                           '& .MuiMenuItem-root': {
-                             color: 'white',
-                             fontSize: { xs: '1rem', md: '1.1rem' },
-                             fontWeight: '500',
-                             padding: { xs: '8px 16px', md: '12px 20px' },
-                             borderRadius: '12px',
-                             margin: '4px 8px',
-                             transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                             '&:hover': {
-                               backgroundColor: 'rgba(66, 165, 245, 0.15)',
-                               boxShadow: '0 4px 12px rgba(66, 165, 245, 0.2)',
-                             },
-                             '&.Mui-selected': {
-                               backgroundColor: 'rgba(66, 165, 245, 0.2)',
-                               color: '#42a5f5',
-                               fontWeight: '600',
-                               '&:hover': {
-                                 backgroundColor: 'rgba(66, 165, 245, 0.25)',
-                               }
-                             }
-                           }
-                         }
-                       }
-                     }}
-                   >
-                     {restDayOptions.map((option) => (
-                       <MenuItem key={option.value} value={option.value}>
-                         {option.label}
-                       </MenuItem>
-                     ))}
-                   </Select>
-                 </FormControl>
+                   {restDayOptions.map((option) => (
+                     <MenuItem key={option.value} value={option.value}>
+                       {option.label}
+                     </MenuItem>
+                   ))}
+                 </Select>
+               </FormControl>
 
-                  <span className='text-white/70 text-sm mt-3 p-1'> 
-                     Customize your rest day by selecting the number of days you want to rest in a week.
-                      <br className='md:hidden block'/> 
-                      <span className='text-blue-400 font-semibold'> The default is 2 days. </span>
-                  </span>
+               <p className='mt-3 text-[13px] text-ls-muted'>
+                 Training target: <span className='font-medium text-ls-ink tabular-nums'>{7 - Number(restDay)} days</span> a week
+               </p>
+            </Box>
 
-                 {restDay && (
-                   <motion.div
-                     initial={{ opacity: 0, y: 20 }}
-                     animate={{ opacity: 1, y: 0 }}
-                     transition={{ duration: 0.3, ease: "easeOut" }}
-                     className='mt-6 p-4 glass-blue rounded-xl border border-blue-500/30'
-                   >
-                     <Typography variant='body2' className='text-white/80 text-center'>
-                       Your rest day is set to: <span className='text-blue-400 font-semibold capitalize'>{restDay}</span>
-                     </Typography>
-                   </motion.div>
-                 )}
+            {/* Calendar */}
+            <Box component='section' aria-label='Workout calendar' className='ls-card flex-1 min-w-0 p-3 md:p-6'>
+               <LocalizationProvider dateAdapter={AdapterDateFns}>
+                  <DateCalendar
+                  value={selectedDate}
+                  onChange={(newValue) => setSelectedDate(newValue || new Date())}
+                  onMonthChange={(newValue) => setCurrentViewDate(newValue || new Date())}
+                  sx={{
+                     width: '100%',
+                     maxWidth: 640,
+                     height: 'auto',
+                     maxHeight: 'none',
+                     mx: 'auto',
+                     '& .MuiPickersCalendarHeader-root': {
+                        px: { xs: 1.5, md: 1 },
+                        mb: { xs: 1, md: 2 },
+                     },
+                     '& .MuiPickersCalendarHeader-label': {
+                        fontSize: { xs: '1rem', md: '1.125rem' },
+                        fontWeight: 600,
+                     },
+                     '& .MuiDayCalendar-header, & .MuiDayCalendar-weekContainer': {
+                        justifyContent: 'space-between',
+                     },
+                     '& .MuiDayCalendar-slideTransition': {
+                        minHeight: { xs: 260, md: 340 },
+                     },
+                     '& .MuiDayCalendar-weekDayLabel': {
+                        width: { xs: 40, md: 56 },
+                        color: 'rgb(var(--ls-subtle))',
+                        fontSize: 12.5,
+                        fontWeight: 500,
+                     },
+                     '& .MuiPickersDay-root': {
+                        width: { xs: 40, md: 56 },
+                        height: { xs: 40, md: 52 },
+                        borderRadius: '10px',
+                        fontSize: { xs: 14, md: 15 },
+                        fontWeight: 500,
+                        position: 'relative',
+                        '&:hover': { backgroundColor: 'rgba(255, 255, 255, 0.06)' },
+                        '&.Mui-selected, &.Mui-selected:hover, &.Mui-selected:focus': {
+                           backgroundColor: 'rgb(var(--ls-accent))',
+                           color: '#fff',
+                        },
+                        '&.MuiPickersDay-today:not(.Mui-selected)': {
+                           borderColor: 'rgba(255, 255, 255, 0.24)',
+                        },
+                     },
+                  }}
+                  />
+               </LocalizationProvider>
+               <Box className='flex items-center gap-2 px-3 md:px-1 mt-2 text-[13px] text-ls-muted'>
+                  <span className='size-1.5 rounded-full bg-ls-streak' aria-hidden='true'></span>
+                  Workout logged
                </Box>
             </Box>
-            {/* Calendar */}
-               <Box className='2xl:p-10 p-5 h-full bg-[#0E1E37] rounded-2xl shadow-modern flex-1'>
-                  <LocalizationProvider dateAdapter={AdapterDateFns}>
-                     <DateCalendar
-                     value={selectedDate}
-                     onChange={(newValue) => setSelectedDate(newValue || new Date())}
-                     onMonthChange={(newValue) => setCurrentViewDate(newValue || new Date())}
-                     sx={{
-                        width: '100%',
-                        height: '100%',
-                        backgroundColor: 'transparent',
-
-                        '&.MuiDateCalendar-root': {
-                           minHeight: { xs: '300px', md: '400px' },
-                           height: 'auto',
-                           overflow: 'visible',
-                        },
-                        '& .MuiDayCalendar-container': {
-                           minHeight: { xs: '240px', md: '300px' },
-                        },
-                        '& .MuiPickersCalendarHeader-labelContainer': {
-                           marginBottom: { xs: '8px', md: '12px' },
-                        },
-                        '& .MuiPickersArrowSwitcher-root': {
-                           marginBottom: { xs: '8px', md: '12px' },
-                        },
-                        '& .MuiPickersCalendarHeader-root': {
-                           color: 'white',
-                           padding: { xs: '8px 0', md: '20px 0' },
-                           '& .MuiPickersCalendarHeader-label': {
-                           color: 'white',
-                           fontSize: { xs: '1.1rem', md: '1.5rem' },
-                           fontWeight: 'bold',
-                           marginBottom: { xs: '8px', md: '12px' },
-                           },
-                           '& .MuiIconButton-root': {
-                           color: 'white',
-                           backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                           borderRadius: '12px',
-                           padding: { xs: '6px', md: '8px' },
-                           margin: { xs: '0 2px', md: '0 12px' },
-                           transition: 'all 0.3s ease',
-                           '&:hover': {
-                              backgroundColor: 'rgba(66, 165, 245, 0.2)',
-                              transform: 'scale(1.05)',
-                              boxShadow: '0 4px 12px rgba(66, 165, 245, 0.3)'
-                           }
-                           }
-                        },
-                        '& .MuiDayCalendar-weekContainer': {
-                           '& .MuiPickersDay-root': {
-                           color: 'white',
-                           fontSize: { xs: '0.9rem', md: '1.1rem' },
-                           fontWeight: '600',
-                           position: 'relative',
-                           minHeight: { xs: '34px', md: '52px' },
-                           minWidth: { xs: '34px', md: '52px' },
-                           padding: { xs: '4px', md: '12px' },
-                           marginBottom: { xs: '3px', md: '5px' },
-                           marginRight: { xs: '3px', md: '30px' },
-                           borderRadius: { xs: '12px', md: '16px' },
-                           border: '1px solid rgba(255, 255, 255, 0.1)',
-                           background: 'rgba(255, 255, 255, 0.03)',
-                           backdropFilter: 'blur(10px)',
-                           transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                           '&:hover': {
-                              backgroundColor: 'rgba(66, 165, 245, 0.15)',
-                              borderColor: 'rgba(66, 165, 245, 0.3)',
-                              transform: 'translateY(-2px)',
-                              boxShadow: '0 8px 25px rgba(66, 165, 245, 0.2)',
-                           },
-                           '&.Mui-selected': {
-                              background: 'linear-gradient(135deg, #42a5f5 0%, #1976d2 100%)',
-                              color: 'white',
-                              borderColor: '#42a5f5',
-                              boxShadow: '0 8px 25px rgba(66, 165, 245, 0.4)',
-                              transform: 'translateY(-2px)',
-                              zIndex: 20,
-                              '&:hover': {
-                                 background: 'linear-gradient(135deg, #1976d2 0%, #1565c0 100%)',
-                                 transform: 'translateY(-3px)',
-                                 boxShadow: '0 12px 35px rgba(66, 165, 245, 0.5)'
-                              },
-                           }
-                           }
-                        },
-                        '& .MuiDayCalendar-weekDayLabel': {
-                           color: 'rgb(255, 255, 255)',
-                           fontSize: { xs: '0.8rem', md: '1rem' },
-                           fontWeight: '700',
-                           minHeight: { xs: '34px', md: '52px' },
-                           minWidth: { xs: '34px', md: '52px' },
-                           padding: { xs: '8px', md: '12px' },
-                           marginBottom: { xs: '3px', md: '20px' },
-                           marginRight: { xs: '3px', md: '30px' },
-                           borderRadius: { xs: '12px', md: '16px' },
-                           display: 'flex',
-                           alignItems: 'center',
-                           justifyContent: 'center',
-                           textTransform: 'uppercase',
-                           letterSpacing: '0.5px'
-                        },
-                        '& .workout-day': {
-                           '&::after': {
-                              content: '""',
-                              position: 'absolute',
-                              bottom: '0px',
-                              left: '70%',
-                              transform: 'translateX(-50%)',
-                              width: '8px',
-                              height: '8px',
-                              backgroundColor: '#ff6b35',
-                              borderRadius: '50%',
-                              zIndex: 10
-                           }
-                        }
-                     }}
-                     />
-                  </LocalizationProvider>
-               </Box>
            </Box>
-         </motion.div>
-      </AnimatePresence>
+        </Box>
+      </motion.main>
     </>
   )
 }

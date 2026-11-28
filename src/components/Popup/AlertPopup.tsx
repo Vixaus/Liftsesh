@@ -46,14 +46,14 @@ export default function AlertPopup({ alertTable, setAlertTable, startInterval, s
       <Box className='w-full flex justify-center'>
          <AnimatePresence>
             {alertTable && (
-               <Box className="md:w-[50%] fixed top-4 left-1/2 -translate-x-1/2 z-[200] flex justify-center w-[90%]">
+               <Box className="fixed top-4 left-1/2 -translate-x-1/2 z-[200] flex justify-center w-[calc(100%-2rem)] max-w-[440px] pointer-events-none">
                   <Stack
                      component={motion.div}
                      initial={{ opacity: 0, y: -20 }}
                      animate={{ opacity: 1, y: 0 }}
                      exit={{ opacity: 0, y: -20 }}
-                     transition={{ duration: 0.4, ease: 'easeOut' }}
-                     spacing={2}
+                     transition={{ duration: 0.2, ease: 'easeOut' }}
+                     spacing={1}
                      sx={{ width: '100%' }}
                   >
                      <AnimatePresence mode="popLayout">
@@ -69,7 +69,20 @@ export default function AlertPopup({ alertTable, setAlertTable, startInterval, s
                                  duration: 0.18
                               }}
                            >
-                              <Alert variant="filled" severity={a.alertType}>
+                              <Alert
+                                 variant="outlined"
+                                 severity={a.alertType}
+                                 role={a.alertType === 'error' ? 'alert' : 'status'}
+                                 sx={{
+                                    bgcolor: '#1c2639',
+                                    color: '#ecf0f6',
+                                    borderColor: 'rgba(255, 255, 255, 0.1)',
+                                    borderRadius: '12px',
+                                    fontSize: 14,
+                                    alignItems: 'center',
+                                    boxShadow: '0 1px 2px rgba(0,0,0,0.3), 0 16px 40px -16px rgba(0,0,0,0.7)',
+                                 }}
+                              >
                                  {a.message}
                               </Alert>
                            </motion.div>

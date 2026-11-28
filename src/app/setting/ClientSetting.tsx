@@ -8,17 +8,18 @@ import { supabase } from '@/src/supabase/client';
 // Framer Motion
 import { AnimatePresence, motion } from 'framer-motion'
 // Mui
-import { Box, Skeleton, TextField, IconButton, Tooltip } from '@mui/material'
+import { Box, Skeleton, TextField, Tooltip } from '@mui/material'
 import EditIcon from '@mui/icons-material/Edit';
 import CheckIcon from '@mui/icons-material/Check';
 import CloseIcon from '@mui/icons-material/Close';
-import TipsAndUpdatesIcon from '@mui/icons-material/TipsAndUpdates';
-import FormatListNumberedIcon from '@mui/icons-material/FormatListNumbered';
+import TipsAndUpdatesOutlinedIcon from '@mui/icons-material/TipsAndUpdatesOutlined';
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import PhotoCameraOutlinedIcon from '@mui/icons-material/PhotoCameraOutlined';
+import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
+import LightbulbOutlinedIcon from '@mui/icons-material/LightbulbOutlined';
 import RestartAltIcon from '@mui/icons-material/RestartAlt';
 import LogoutIcon from '@mui/icons-material/Logout';
-// import MonitorWeightIcon from '@mui/icons-material/MonitorWeight';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
-import SettingsSuggestIcon from '@mui/icons-material/SettingsSuggest';
 // // Component
 import ConfirmPopup from '../../components/Popup/ConfirmPopup'
 import NavBar from '../../components/Navbar/NavBar';
@@ -251,79 +252,30 @@ useEffect(()=>{
 
    useAuthListener()
 
+  const settingRow = 'flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6'
+
   if (isLoading || isLoadingUserSetting) {
     return (
       <>
         <NavBar/>
-        <AnimatePresence>
-          <motion.div
-            className='md:ml-[75px] h-[calc(100vh-110px)] px-3 py-2 text-white
-                        md:px-5 md:h-[calc(100vh-70px)] select-none'
-            key='loading'
-            initial={{ x: 0, opacity: 0, transition: { duration: 0.5 } }}
-            animate={{ x: 0, opacity: 1 }}
-            exit={{ x: 0, opacity: 0, transition: { duration: 0 } }}
-          >
-            <h1 className='md:text-[2rem] text-[1.6rem] font-bold mb-2 text-white'>Setting</h1>
-            <Box className='flex flex-col h-full w-full glass-blue rounded-2xl p-3 overflow-auto custom-scrollbar shadow-modern gap-4'>
-              {/* Profile Section */}
-              <Box className='md:h-[200px] md:justify-start flex place-items-center justify-center glass h-[150px] w-full rounded-xl p-4'>
-                <Box className='md:ml-[50px] relative'>
-                  <Skeleton variant='circular' sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', width: {xs: 110, md: 150}, height: {xs: 110, md: 150} }} />
-                </Box>
-                <Box className='md:ml-10 md:gap-3 flex flex-col ml-7 gap-2'>
-                  <Skeleton variant='text' width={130} height={50} sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)' }} />
-                  <Skeleton variant='text' width={100} height={30} sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)' }} />
-                </Box>
-              </Box>
-
-              {/* Account Management Section */}
-              <Box className='w-full flex flex-col glass p-4 rounded-xl'>
-                <Skeleton variant='text' width={180} height={40} sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', marginBottom: '16px' }} />
-                <Box className='grid grid-cols-1 md:grid-cols-3 gap-3'>
-                  <Skeleton variant='rectangular' height={50} sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', borderRadius: '8px' }} />
-                  <Skeleton variant='rectangular' height={50} sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', borderRadius: '8px' }} />
-                  <Skeleton variant='rectangular' height={50} sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', borderRadius: '8px' }} />
-                </Box>
-              </Box>
-
-              {/* Preferences Section */}
-              <Box className='w-full flex flex-col glass p-4 rounded-xl'>
-                <Skeleton variant='text' width={120} height={40} sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', marginBottom: '16px' }} />
-                <Box className='flex items-center gap-3 p-4 rounded-xl bg-white/5 border border-white/10'>
-                  <Skeleton variant='circular' width={32} height={32} sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)' }} />
-                  <Box className='flex-1'>
-                    <Skeleton variant='text' width={150} height={24} sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', marginBottom: '8px' }} />
-                    <Skeleton variant='rectangular' width={200} height={40} sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', borderRadius: '8px' }} />
-                  </Box>
-                </Box>
-              </Box>
-
-              {/* Goal Section */}
-              <Box className='w-full flex flex-col glass p-4 rounded-xl'>
-                <Skeleton variant='text' width={80} height={40} sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', marginBottom: '16px' }} />
-                <Box className='flex items-center gap-3 p-4 rounded-xl bg-white/5 border border-white/10'>
-                  <Skeleton variant='circular' width={32} height={32} sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)' }} />
-                  <Box className='flex-1'>
-                    <Skeleton variant='text' width={100} height={20} sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', marginBottom: '8px' }} />
-                    <Skeleton variant='text' width={120} height={28} sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)' }} />
-                  </Box>
-                  <Skeleton variant='circular' width={32} height={32} sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)' }} />
-                </Box>
-              </Box>
-
-              {/* Support Section */}
-              <Box className='w-full flex flex-col glass p-4 rounded-xl'>
-                <Skeleton variant='text' width={160} height={40} sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', marginBottom: '16px' }} />
-                <Box className='flex flex-col md:flex-row gap-3'>
-                  <Skeleton variant='rectangular' sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', borderRadius: '8px', width: { md: 200, xs: 150 }, height: { md: 40, xs: 30 } }} />
-                  <Skeleton variant='rectangular' sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', borderRadius: '8px', width: { md: 200, xs: 150 }, height: { md: 40, xs: 30 } }} />
-                  <Skeleton variant='rectangular' sx={{ bgcolor: 'rgba(255, 255, 255, 0.1)', borderRadius: '8px', width: { md: 200, xs: 150 }, height: { md: 40, xs: 30 } }} />
-                </Box>
+        <Box className='ls-page' aria-busy='true'>
+          <Box className='w-full max-w-3xl mx-auto flex flex-col gap-4'>
+            <h1 className='ls-page-title mb-2'>Setting</h1>
+            <Box className='ls-card p-5 flex items-center gap-5'>
+              <Skeleton variant='circular' sx={{ width: {xs: 72, md: 88}, height: {xs: 72, md: 88} }} />
+              <Box className='flex flex-col gap-2'>
+                <Skeleton variant='text' width={160} height={32} />
+                <Skeleton variant='rounded' width={120} height={32} />
               </Box>
             </Box>
-          </motion.div>
-        </AnimatePresence>
+            {[0, 1, 2, 3].map((i) => (
+              <Box key={i} className='ls-card p-5 flex flex-col gap-3'>
+                <Skeleton variant='text' width={140} height={28} />
+                <Skeleton variant='rounded' height={44} />
+              </Box>
+            ))}
+          </Box>
+        </Box>
       </>
     )
   }
@@ -332,335 +284,203 @@ useEffect(()=>{
       <>
          <NavBar/>
          <AlertPopup setAlertTable={setAlertTable} alertTable={alertTable} startInterval={startInterval} setStartInterval={setStartInterval}/>
-         <AnimatePresence>
-         <motion.div
-            className='md:ml-[75px] h-[calc(100vh-110px)] px-3 py-2 text-white
-                        md:px-5 md:h-[calc(100vh-70px)] select-none'
+         <motion.main
+            className='ls-page'
             key='page'
-            initial={{ x: 0, opacity: 0 , transition: { duration: 0 }}}
-            animate={{ x: 0, opacity: 1 }}
-            exit={{ x: 0, opacity: 0, transition: { duration: 0.5 } }}
-         > 
-            <h1 className='md:text-[2rem] text-[1.6rem] font-bold mb-2 text-white'>Setting</h1>
-            <Box className='flex flex-col h-full w-full glass-blue rounded-2xl p-3 overflow-auto custom-scrollbar shadow-modern '>
-               <Box className={`md:h-[200px] md:justify-start flex place-items-center justify-center glass h-[150px] w-full ${moreDetail? "rounded-t-xl" : "rounded-xl"} py-4`}>
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.2 }}
+         >
+            <Box className='w-full max-w-3xl mx-auto flex flex-col gap-4'>
+               <h1 className='ls-page-title mb-2'>Setting</h1>
 
-                  <Box className='md:ml-[50px] relative'>
-                     <Box className='rounded-full bg-gradient-to-r from-blue-400 to-cyan-400 p-1 shadow-lg'>
-                     <Image
-                        width='150' 
-                        height='150' 
-                        className='md:size-[150px] size-[100px] rounded-full z-10 object-cover shadow-modern' 
-                        src={imageUrl} 
-                        alt="pfp"
-                     />
-                     </Box>
-                     
-                     <Box component='label' htmlFor='uploadPfp' className='md:right-2 absolute bottom-0 right-1 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-[50%] p-[4px] z-20 cursor-pointer hover-scale-105 transition-all duration-200 shadow-lg'>
-                        <EditIcon sx={{ color: 'white', fontSize: {xs: 20, md: 24} }}/>
-                     </Box>
-
-                     <Box 
-                        component='input'
-                        id='uploadPfp'
-                        type='file' 
-                        accept='image/*' 
-                        onChange={(e) => {
-                              const file = e.target.files?.[0]
-                              if (file) handleUploadPfp(file)
-                           }}
-                           className="hidden"
+               {/* Profile */}
+               <Box component='section' className='ls-card p-4 md:p-5'>
+                  <Box className='flex items-center gap-4 md:gap-5'>
+                     <Box className='relative shrink-0'>
+                        <Image
+                           width='88'
+                           height='88'
+                           className='size-[72px] md:size-[88px] rounded-full object-cover ring-1 ring-white/10'
+                           src={imageUrl}
+                           alt="Profile picture"
+                        />
+                        <Box component='label' htmlFor='uploadPfp' title='Change profile picture'
+                           className='absolute -bottom-0.5 -right-0.5 grid place-items-center size-8 rounded-full bg-ls-raised border-2 border-ls-surface text-ls-ink cursor-pointer transition-colors hover:bg-ls-accent'>
+                           <PhotoCameraOutlinedIcon sx={{ fontSize: 16 }}/>
+                           <span className='sr-only'>Change profile picture</span>
+                        </Box>
+                        <Box
+                           component='input'
+                           id='uploadPfp'
+                           type='file'
+                           accept='image/*'
+                           onChange={(e) => {
+                                 const file = e.target.files?.[0]
+                                 if (file) handleUploadPfp(file)
+                              }}
+                           className="sr-only"
                         />
                      </Box>
-                     <Box className='md:ml-10 md:gap-3 flex flex-col ml-7 gap-2'>
-                        <h2 className={`md:text-3xl ${oldUsername.length >= 12 ? 'text-lg' : 'text-xl'} font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent`}>{oldUsername}</h2>
-                        <button 
-                           onClick={() => setMoreDetail(!moreDetail)} 
-                           className='group flex items-center gap-2 px-3 py-2 w-[130px] rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 transition-all duration-200 backdrop-blur-sm'
-                        >
-                           <span className='text-sm font-medium text-white/80 group-hover:text-white transition-colors'>
-                              {moreDetail ? 'Hide details' : 'View profile'}
-                           </span>
-                           <motion.div
-                              className='flex items-center justify-center w-5 h-5 rounded-full bg-blue-500/20 group-hover:bg-blue-500/30 transition-colors'
-                              animate={{ rotate: moreDetail ? 180 : 0 }}
-                              transition={{ duration: 0.2, ease: "easeInOut" }}
-                           >
-                              <KeyboardArrowDownIcon sx={{ fontSize: 16, color: 'white' }} />
-                           </motion.div>
-                        </button>
+                     <Box className='flex-1 min-w-0'>
+                        <h2 className='text-lg md:text-xl font-semibold tracking-tight text-ls-ink truncate'>{oldUsername}</h2>
+                        <p className='text-sm text-ls-muted truncate'>{currentUserEmail}</p>
                      </Box>
+                     <button
+                        type='button'
+                        onClick={() => setMoreDetail(!moreDetail)}
+                        aria-expanded={moreDetail}
+                        className='ls-btn-secondary h-9 px-3 text-sm'
+                     >
+                        <span className='max-sm:hidden'>{moreDetail ? 'Hide details' : 'View profile'}</span>
+                        <KeyboardArrowDownIcon sx={{ fontSize: 18 }} className='transition-transform duration-200' style={{ transform: moreDetail ? 'rotate(180deg)' : 'none' }} />
+                     </button>
                   </Box>
-               
-               <AnimatePresence>
-               {moreDetail && (
-                  <motion.div
-                     className='w-full'
-                     key='detailDropDown'
-                     initial={{ height: 0, opacity: 0 }}
-                     animate={{ height: 'auto', opacity: 1 }}
-                     exit={{ height: 0, opacity: 0 }}
-                     transition={{ duration: 0.15, ease: "easeInOut" }}
-                  >
-                     <Box className='glass w-full rounded-b-xl px-4 py-4 flex flex-col gap-4 border-t border-white/10'>
-                        <Box className='flex items-center gap-2 mb-2'>
-                           <Box className='w-1 h-6 bg-gradient-to-b from-blue-400 to-cyan-400 rounded-full'></Box>
-                           <h3 className='text-lg font-semibold text-white'>Profile Information</h3>
-                        </Box>
-                        
-                        <ProfileDetail 
-                           editUsername={editUsername} 
-                           oldUsername={oldUsername} 
-                           userEmail={currentUserEmail} 
-                           joinDate={format(createdAt, 'd MMMM yyyy')}
-                           setNewUsername={setNewUsername} 
-                           handleEditUser={handleEditUser} 
-                           setEditUsername={setEditUsername}
-                        />
-                     </Box>
-                  </motion.div>
-               )}
-               </AnimatePresence>
-               
-               {/* Setting Menu */}
-               <Box className='flex flex-col w-full gap-4 mt-4'>
-                                    
-                  {/* Account Settings */}
-                  <SettingCard title='Account Management' color='from-red-400 to-red-500'>
-                     <Box className='grid grid-cols-1 md:grid-cols-3 gap-3'>
-                        <button onClick={() => handleRemoveAllRoutine()} className='group flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-gradient-to-br from-red-500/10 to-red-600/10 hover:from-red-500/20 hover:to-red-600/20 border border-red-500/20 hover:border-red-500/40 transition-all duration-200 backdrop-blur-sm'>
-                           <FormatListNumberedIcon sx={{ fontSize: 20, color: '#ef4444' }} />
-                           <span className='text-sm font-medium text-white/90 group-hover:text-white transition-colors'>
-                              Remove All Routine
-                           </span>
-                        </button>
-                        <button onClick={() => handleResetStreak()} className='group flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-gradient-to-br from-yellow-500/10 to-yellow-600/10 hover:from-yellow-500/20 hover:to-yellow-600/20 border border-yellow-500/20 hover:border-yellow-500/40 transition-all duration-200 backdrop-blur-sm'>
-                           <RestartAltIcon sx={{ fontSize: 20, color: '#f59e0b' }} />
-                           <span className='text-sm font-medium text-white/90 group-hover:text-white transition-colors'>
-                              Reset Streak
-                           </span>
-                        </button>
-                        <button onClick={() => handleLogout()} className='group flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-gradient-to-br from-green-500/10 to-green-600/10 hover:from-green-500/20 hover:to-green-600/20 border border-green-500/20 hover:border-green-500/40 transition-all duration-200 backdrop-blur-sm'>
-                           <LogoutIcon sx={{ fontSize: 20, color: '#10b981' }} />
-                           <span className='text-sm font-medium text-white/90 group-hover:text-white transition-colors'>
-                              Sign Out
-                           </span>
-                        </button>
-                     </Box>
-                  </SettingCard>
 
-                  {/* Preferences */}
-                  <SettingCard title='Preferences' color='from-blue-400 to-cyan-400'>
-                     <motion.div 
-                        className='group relative'
+                  <AnimatePresence initial={false}>
+                  {moreDetail && (
+                     <motion.div
+                        key='detailDropDown'
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                        className='overflow-hidden'
                      >
-                        <Box className='flex flex-col gap-3 p-4 rounded-xl bg-white/5 border border-white/10 hover:border-white/20 transition-all duration-200'>
-                           <Box className='flex gap-3 flex-1'>
-                              <Box className='w-8 h-8 rounded-full bg-gradient-to-r from-blue-400 to-cyan-400 flex items-center justify-center'>
-                                 <span className='text-white font-bold text-sm'>U</span>
-                              </Box>
-                              <Box className='flex-1'>
-                                 <h3 className='text-base font-bold text-white mb-1'>Unit Measurement</h3>
-                              </Box>
-                           </Box>
-                           
-                           <Box className='flex items-center gap-2'>
-                              <MuiSelect 
-                                 onChange={handleUpdateUnitMeasurement} 
-                                 value={userSetting?.unit_measure || 'kg'}
-                                 menuProps={[
-                                    {value: 'kg', label: 'Kilograms (kg)'}, 
-                                    {value: 'lbs', label: 'Pounds (lbs)'}
-                                 ]} 
-                              />
-                           </Box>
+                        <Box className='mt-4 border-t border-white/[0.06]'>
+                           <ProfileDetail
+                              editUsername={editUsername}
+                              oldUsername={oldUsername}
+                              userEmail={currentUserEmail}
+                              joinDate={format(createdAt, 'd MMMM yyyy')}
+                              setNewUsername={setNewUsername}
+                              handleEditUser={handleEditUser}
+                              setEditUsername={setEditUsername}
+                           />
                         </Box>
                      </motion.div>
-                  </SettingCard>
-
-                  {/* Goal */}
-                  <SettingCard title='Goal' color='from-green-400 to-green-500'>
-                     <motion.div 
-                        className='group relative'
-                     >
-                        <Box className='flex items-center gap-3 p-4 rounded-xl bg-white/5 border border-white/10 hover:border-white/20 transition-all duration-200'>
-                           <Box className='flex items-center gap-3 flex-1'>
-                              <Box className='w-8 h-8 rounded-full bg-gradient-to-r from-green-400 to-green-500 flex items-center justify-center'>
-                                 <span className='text-white font-bold text-sm'>G</span>
-                              </Box>
-                              <Box className='flex-1'>
-                                 <h3 className='text-sm font-medium text-white/70 mb-1'>Goal Weight</h3>
-                                 <AnimatePresence mode="wait">
-                                    {editGoalWeight ? (
-                                       <Box>
-                                          <TextField
-                                             type='number'
-                                             value={tempGoalWeight === 0 ? '' : tempGoalWeight}
-                                             onChange={(e) => setTempGoalWeight(e.target.value === '' ? 0 : Number(e.target.value))}
-                                             placeholder="Enter goal weight"
-                                             variant="outlined"
-                                             size="small"
-                                             autoFocus
-                                             slotProps={{
-                                                htmlInput: {
-                                                   style: { 
-                                                      color: 'white',
-                                                      fontSize: '16px',
-                                                      fontWeight: '500'
-                                                   }
-                                                }
-                                             }}
-                                             sx={{
-                                                width: '100%',
-                                                '& .MuiOutlinedInput-root': {
-                                                   backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                                                   borderColor: 'rgba(34, 197, 94, 0.3)',
-                                                   '&:hover': {
-                                                      borderColor: 'rgba(34, 197, 94, 0.5)',
-                                                   },
-                                                   '&.Mui-focused': {
-                                                      borderColor: '#22c55e',
-                                                      backgroundColor: 'rgba(34, 197, 94, 0.1)',
-                                                   },
-                                                   '& fieldset': {
-                                                      borderColor: 'rgba(34, 197, 94, 0.3)',
-                                                   },
-                                                   '&:hover fieldset': {
-                                                      borderColor: 'rgba(34, 197, 94, 0.5)',
-                                                   },
-                                                   '&.Mui-focused fieldset': {
-                                                      borderColor: '#22c55e',
-                                                   },
-                                                },
-                                                '& .MuiInputLabel-root': {
-                                                   color: 'rgba(255, 255, 255, 0.7)',
-                                                   '&.Mui-focused': {
-                                                      color: '#22c55e',
-                                                   },
-                                                },
-                                                '& input[type=number]': {
-                                                   MozAppearance: 'textfield',
-                                                },
-                                                '& input[type=number]::-webkit-outer-spin-button': {
-                                                   WebkitAppearance: 'none',
-                                                   margin: 0,
-                                                },
-                                                '& input[type=number]::-webkit-inner-spin-button': {
-                                                   WebkitAppearance: 'none',
-                                                   margin: 0,
-                                                },
-                                             }}
-                                          />
-                                       </Box>
-                                    ) : (
-                                       <Box>
-                                          <span className='text-lg font-semibold text-white'>
-                                             {goalWeight > 0 ? `${goalWeight} ${userSetting?.unit_measure}` : 'Not set'}
-                                          </span>
-                                       </Box>
-                                    )}
-                                 </AnimatePresence>
-                              </Box>
-                           </Box>
-                           
-                           <Box className='flex items-center gap-2'>
-                                 {editGoalWeight ? (
-                                    <Box>
-                                       <Tooltip title="Save goal weight">
-                                          <IconButton
-                                             onClick={handleSaveGoalWeight}
-                                             size="small"
-                                             className='bg-green-500/20 hover:bg-green-500/30 border border-green-500/30 hover:border-green-500/50'
-                                             sx={{ 
-                                                color: '#10b981',
-                                                '&:hover': { 
-                                                   backgroundColor: 'rgba(16, 185, 129, 0.2)',
-                                                   transform: 'scale(1.05)'
-                                                }
-                                             }}
-                                          >
-                                             <CheckIcon sx={{ fontSize: 18 }} />
-                                          </IconButton>
-                                       </Tooltip>
-                                       <Tooltip title="Cancel">
-                                          <IconButton
-                                             onClick={handleCancelGoalWeight}
-                                             size="small"
-                                             className='bg-red-500/20 hover:bg-red-500/30 border border-red-500/30 hover:border-red-500/50'
-                                             sx={{ 
-                                                color: '#ef4444',
-                                                '&:hover': { 
-                                                   backgroundColor: 'rgba(239, 68, 68, 0.2)',
-                                                   transform: 'scale(1.05)'
-                                                }
-                                             }}
-                                          >
-                                             <CloseIcon sx={{ fontSize: 18 }} />
-                                          </IconButton>
-                                       </Tooltip>
-                                    </Box>
-                                 ) : (
-                                    <motion.div
-                                       key="edit-button"
-                                       initial={{ opacity: 0, x: 10 }}
-                                       animate={{ opacity: 1, x: 0 }}
-                                       exit={{ opacity: 0, x: 10 }}
-                                       transition={{ duration: 0.2 }}
-                                    >
-                                       <Tooltip title="Edit goal weight">
-                                          <IconButton
-                                             onClick={() => {
-                                                setTempGoalWeight(goalWeight)
-                                                setEditGoalWeight(true)
-                                             }}
-                                             size="small"
-                                             className='bg-green-500/20 hover:bg-green-500/30 border border-green-500/30 hover:border-green-500/50 transition-all duration-200'
-                                             sx={{ 
-                                                color: '#22c55e',
-                                                '&:hover': { 
-                                                   backgroundColor: 'rgba(34, 197, 94, 0.2)',
-                                                   transform: 'scale(1.05)'
-                                                }
-                                             }}
-                                          >
-                                             <EditIcon sx={{ fontSize: 18 }} />
-                                          </IconButton>
-                                       </Tooltip>
-                                    </motion.div>
-                                 )}
-                           </Box>
-                        </Box>
-                     </motion.div>
-                  </SettingCard>
-
-                  {/* Support */}
-                  <SettingCard title='Support & Help' color='from-cyan-400 to-blue-400'>
-                     <Box className='flex flex-col md:flex-row gap-3'>
-                        <button onClick={() => setVisibleUpdateLog(true)} className='group flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-gradient-to-br from-blue-500/10 to-cyan-500/10 hover:from-blue-500/20 hover:to-cyan-500/20 border border-blue-500/20 hover:border-blue-500/40 transition-all duration-200 backdrop-blur-sm'>
-                           <TipsAndUpdatesIcon sx={{ fontSize: 20, color: '#06b6d4' }} />
-                           <span className='text-sm font-medium text-white/90 group-hover:text-white transition-colors'>
-                              What&apos;s New
-                           </span>
-                        </button>
-                        <button id='feedback' onClick={(e) => handleSendEmail(e)} className='group flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-gradient-to-br from-purple-500/10 to-purple-600/10 hover:from-purple-500/20 hover:to-purple-600/20 border border-purple-500/20 hover:border-purple-500/40 transition-all duration-200 backdrop-blur-sm'>
-                           <SettingsSuggestIcon sx={{ fontSize: 20, color: '#8b5cf6' }} />
-                           <span className='text-sm font-medium text-white/90 group-hover:text-white transition-colors'>
-                              Feedback
-                           </span>
-                        </button>
-                        <button id='request' onClick={(e) => handleSendEmail(e)} className='group flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-gradient-to-br from-orange-500/10 to-orange-600/10 hover:from-orange-500/20 hover:to-orange-600/20 border border-orange-500/20 hover:border-orange-500/40 transition-all duration-200 backdrop-blur-sm'>
-                           <SettingsSuggestIcon sx={{ fontSize: 20, color: '#f97316' }} />
-                           <span className='text-sm font-medium text-white/90 group-hover:text-white transition-colors'>
-                              Request Feature
-                           </span>
-                        </button>
-                     </Box>
-                  </SettingCard>
-               
+                  )}
+                  </AnimatePresence>
                </Box>
+
+               {/* Preferences */}
+               <SettingCard title='Preferences'>
+                  <Box className={settingRow}>
+                     <Box className='flex-1'>
+                        <h3 className='text-[15px] font-medium text-ls-ink'>Unit Measurement</h3>
+                        <p className='text-sm text-ls-muted'>Used for bodyweight and every lift you log.</p>
+                     </Box>
+                     <MuiSelect
+                        onChange={handleUpdateUnitMeasurement}
+                        value={userSetting?.unit_measure || 'kg'}
+                        menuProps={[
+                           {value: 'kg', label: 'Kilograms (kg)'},
+                           {value: 'lbs', label: 'Pounds (lbs)'}
+                        ]}
+                     />
+                  </Box>
+               </SettingCard>
+
+               {/* Goal */}
+               <SettingCard title='Goal'>
+                  <Box className='flex items-center gap-4'>
+                     <Box className='flex-1 min-w-0'>
+                        <h3 className='text-[15px] font-medium text-ls-ink'>Goal Weight</h3>
+                        {editGoalWeight ? (
+                           <TextField
+                              type='number'
+                              value={tempGoalWeight === 0 ? '' : tempGoalWeight}
+                              onChange={(e) => setTempGoalWeight(e.target.value === '' ? 0 : Number(e.target.value))}
+                              onKeyDown={(e) => { if (e.key === 'Enter') handleSaveGoalWeight(); if (e.key === 'Escape') handleCancelGoalWeight() }}
+                              placeholder="Enter goal weight"
+                              variant="outlined"
+                              size="small"
+                              autoFocus
+                              slotProps={{
+                                 htmlInput: { 'aria-label': 'Goal weight', inputMode: 'decimal' },
+                                 input: { endAdornment: <span className='text-sm text-ls-subtle'>{userSetting?.unit_measure}</span> },
+                              }}
+                              sx={{
+                                 mt: 0.75,
+                                 width: '100%',
+                                 maxWidth: 220,
+                                 '& input': { fontSize: 15, py: '7px' },
+                                 '& input[type=number]': { MozAppearance: 'textfield' },
+                                 '& input[type=number]::-webkit-outer-spin-button, & input[type=number]::-webkit-inner-spin-button': { WebkitAppearance: 'none', margin: 0 },
+                              }}
+                           />
+                        ) : (
+                           <p className='text-sm text-ls-muted tabular-nums'>
+                              {goalWeight > 0 ? `${goalWeight} ${userSetting?.unit_measure}` : 'Not set'}
+                           </p>
+                        )}
+                     </Box>
+
+                     {editGoalWeight ? (
+                        <Box className='flex items-center gap-1'>
+                           <Tooltip title="Save goal weight">
+                              <button type='button' aria-label='Save goal weight' onClick={handleSaveGoalWeight} className='ls-icon-btn text-ls-success hover:text-ls-success hover:bg-ls-success/10'>
+                                 <CheckIcon sx={{ fontSize: 20 }} />
+                              </button>
+                           </Tooltip>
+                           <Tooltip title="Cancel">
+                              <button type='button' aria-label='Cancel' onClick={handleCancelGoalWeight} className='ls-icon-btn'>
+                                 <CloseIcon sx={{ fontSize: 20 }} />
+                              </button>
+                           </Tooltip>
+                        </Box>
+                     ) : (
+                        <button type='button'
+                           onClick={() => {
+                              setTempGoalWeight(goalWeight)
+                              setEditGoalWeight(true)
+                           }}
+                           className='ls-btn-secondary h-9 px-3 text-sm'
+                        >
+                           <EditIcon sx={{ fontSize: 16 }} />
+                           Edit
+                        </button>
+                     )}
+                  </Box>
+               </SettingCard>
+
+               {/* Support */}
+               <SettingCard title='Support & Help'>
+                  <Box className='grid grid-cols-1 sm:grid-cols-3 gap-2'>
+                     <button type='button' onClick={() => setVisibleUpdateLog(true)} className='ls-btn-secondary justify-start sm:justify-center'>
+                        <TipsAndUpdatesOutlinedIcon sx={{ fontSize: 19 }} className='text-ls-muted' />
+                        What&apos;s New
+                     </button>
+                     <button type='button' id='feedback' onClick={(e) => handleSendEmail(e)} className='ls-btn-secondary justify-start sm:justify-center'>
+                        <ChatBubbleOutlineIcon sx={{ fontSize: 18 }} className='text-ls-muted' />
+                        Feedback
+                     </button>
+                     <button type='button' id='request' onClick={(e) => handleSendEmail(e)} className='ls-btn-secondary justify-start sm:justify-center'>
+                        <LightbulbOutlinedIcon sx={{ fontSize: 19 }} className='text-ls-muted' />
+                        Request Feature
+                     </button>
+                  </Box>
+               </SettingCard>
+
+               {/* Account */}
+               <SettingCard title='Account Management'>
+                  <Box className='grid grid-cols-1 sm:grid-cols-3 gap-2'>
+                     <button type='button' onClick={() => handleLogout()} className='ls-btn-secondary justify-start sm:justify-center'>
+                        <LogoutIcon sx={{ fontSize: 19 }} className='text-ls-muted' />
+                        Sign Out
+                     </button>
+                     <button type='button' onClick={() => handleResetStreak()} className='ls-btn-danger justify-start sm:justify-center'>
+                        <RestartAltIcon sx={{ fontSize: 19 }} />
+                        Reset Streak
+                     </button>
+                     <button type='button' onClick={() => handleRemoveAllRoutine()} className='ls-btn-danger justify-start sm:justify-center'>
+                        <DeleteOutlineIcon sx={{ fontSize: 19 }} />
+                        Remove All Routine
+                     </button>
+                  </Box>
+               </SettingCard>
             </Box>
-         </motion.div>
-         </AnimatePresence>
+         </motion.main>
 
          {visibleConfirm &&
             <ConfirmPopup title={confirmTitle} message={confirmMessage} onConfirm={() => handleRemoveAllRoutine()} onClose={() => setVisibleConfirm(false)} buttonTitle={confirmButtonTitle}
@@ -670,7 +490,7 @@ useEffect(()=>{
             <UpdateLog onClose={() => setVisibleUpdateLog(false)} />
          }
          {visibleSendEmail &&
-            <SendEmail onClose={() => setVisibleSendEmail(false)} subject={emailSubject} email={currentUserEmail || ''} 
+            <SendEmail onClose={() => setVisibleSendEmail(false)} subject={emailSubject} email={currentUserEmail || ''}
             setAlertTable={setAlertTable} setStartInterval={setStartInterval} />
          }
       </>

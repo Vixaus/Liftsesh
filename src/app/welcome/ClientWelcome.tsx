@@ -3,7 +3,7 @@
 // React
 import { useState } from 'react'
 // Mui
-import { Box, Button, TextField, RadioGroup, FormControlLabel, Radio, FormControl } from '@mui/material'
+import { Box, TextField, RadioGroup, FormControlLabel, Radio, FormControl } from '@mui/material'
 // Framer motion
 import { motion, AnimatePresence } from 'framer-motion'
 // Icons
@@ -46,6 +46,8 @@ const Page = ({ user_id, email }: { user_id: any, email: any }) => {
     { value: '5', label: '5' },
   ]
 
+  const optionRow = 'w-full rounded-xl border border-white/10 bg-white/[0.03] pr-3 py-1 text-ls-ink transition-colors hover:bg-white/[0.06] has-[:checked]:border-ls-accent-ink/60 has-[:checked]:bg-ls-accent/10'
+
   const validateUser = () => {
       return formData.name.length >= 3 && formData.name.length <= 15 && !formData.name.includes(' ')
    }
@@ -56,7 +58,7 @@ const Page = ({ user_id, email }: { user_id: any, email: any }) => {
       subtitle: "Let's get to know you better",
       content: (
         <div className='space-y-4'>
-          <p className='text-white/80 text-md max-w-md'>
+          <p className='text-ls-muted text-[15px] leading-relaxed max-w-md'>
             We&apos;ll ask you a few quick questions to personalize your fitness journey
           </p>
         </div>
@@ -71,30 +73,13 @@ const Page = ({ user_id, email }: { user_id: any, email: any }) => {
             error={formData.name.length > 0 && !validateUser()}
             helperText={formData.name.length > 0 && !validateUser() ? 'Name must be between 3 and 15 characters and cannot contain spaces' : ''}
             fullWidth
+            autoFocus
             placeholder="Enter your name"
+            slotProps={{ htmlInput: { 'aria-label': 'Name' } }}
             value={formData.name}
             onChange={(e) => setFormData({...formData, name: e.target.value})}
             variant="outlined"
-            sx={{
-              '& .MuiOutlinedInput-root': {
-                backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                borderRadius: '12px',
-                '& fieldset': {
-                  borderColor: 'rgba(255, 255, 255, 0.3)',
-                },
-                '&:hover fieldset': {
-                  borderColor: 'rgba(255, 255, 255, 0.5)',
-                },
-                '&.Mui-focused fieldset': {
-                  borderColor: '#3b82f6',
-                },
-                '& input': {
-                  color: 'white',
-                  fontSize: '16px',
-                  padding: '12px 16px'
-                }
-              }
-            }}
+            sx={{ '& input': { fontSize: 16, padding: '12px 16px' } }}
           />
         </div>
       )
@@ -108,15 +93,16 @@ const Page = ({ user_id, email }: { user_id: any, email: any }) => {
             <RadioGroup
               value={formData.rest_day}
               onChange={(e) => setFormData({...formData, rest_day: e.target.value})}
-              className='space-y-1'
+              className='!grid grid-cols-1 gap-2'
             >
                {restDayOptions.map((option, index) => (
                 <FormControlLabel
                   key={index}
                   value={option.value} 
-                  control={<Radio sx={{ color: 'rgba(255, 255, 255, 0.7)', '&.Mui-checked': { color: '#3b82f6' } }} />} 
+                  control={<Radio size='small' sx={{ color: 'rgb(var(--ls-subtle))', '&.Mui-checked': { color: 'rgb(var(--ls-accent-ink))' } }} />} 
                   label={option.label} 
-                  className='text-white hover:bg-white/10 rounded-lg p-2 transition-colors'
+                  sx={{ m: 0 }}
+                  className={optionRow}
                 />
                ))}
             </RadioGroup>
@@ -130,7 +116,7 @@ const Page = ({ user_id, email }: { user_id: any, email: any }) => {
         <div className='space-y-4'>
           <TextField
             type="number"
-            slotProps={{ htmlInput: { min: 0, max: 1000, step: 0.1 } }}
+            slotProps={{ htmlInput: { min: 0, max: 1000, step: 0.1, inputMode: 'decimal', 'aria-label': 'Goal weight' }, input: { endAdornment: <span className='text-sm text-ls-subtle'>{formData.unit_measure}</span> } }}
             placeholder="Enter your goal weight"
             value={formData.goal_weight}
             onChange={(e) => {
@@ -141,36 +127,10 @@ const Page = ({ user_id, email }: { user_id: any, email: any }) => {
             }}
             variant="outlined"
             sx={{
-               width: '100%',
-              '& .MuiOutlinedInput-root': {
-                backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                borderRadius: '12px',
-                '& fieldset': {
-                  borderColor: 'rgba(255, 255, 255, 0.3)',
-                },
-                '&:hover fieldset': {
-                  borderColor: 'rgba(255, 255, 255, 0.5)',
-                },
-                '&.Mui-focused fieldset': {
-                  borderColor: '#3b82f6',
-                },
-                '& input': {
-                  color: 'white',
-                  fontSize: '16px',
-                  padding: '12px 16px'
-                },
-                '& input[type=number]': {
-                  MozAppearance: 'textfield',
-                },
-                '& input[type=number]::-webkit-outer-spin-button': {
-                  WebkitAppearance: 'none',
-                  margin: 0,
-                },
-                '& input[type=number]::-webkit-inner-spin-button': {
-                  WebkitAppearance: 'none',
-                  margin: 0,
-                },
-              }
+              width: '100%',
+              '& input': { fontSize: 16, padding: '12px 16px' },
+              '& input[type=number]': { MozAppearance: 'textfield' },
+              '& input[type=number]::-webkit-outer-spin-button, & input[type=number]::-webkit-inner-spin-button': { WebkitAppearance: 'none', margin: 0 },
             }}
           />
         </div>
@@ -185,19 +145,21 @@ const Page = ({ user_id, email }: { user_id: any, email: any }) => {
             <RadioGroup
               value={formData.unit_measure}
               onChange={(e) => setFormData({...formData, unit_measure: e.target.value})}
-              className='space-y-3'
+              className='!grid grid-cols-1 gap-2'
             >
               <FormControlLabel 
                 value="kg" 
-                control={<Radio sx={{ color: 'rgba(255, 255, 255, 0.7)', '&.Mui-checked': { color: '#3b82f6' } }} />} 
+                control={<Radio size='small' sx={{ color: 'rgb(var(--ls-subtle))', '&.Mui-checked': { color: 'rgb(var(--ls-accent-ink))' } }} />} 
                 label="Kilograms (kg)" 
-                className='text-white hover:bg-white/10 rounded-lg p-2 transition-colors'
+                sx={{ m: 0 }}
+                  className={optionRow}
               />
               <FormControlLabel 
                 value="lbs" 
-                control={<Radio sx={{ color: 'rgba(255, 255, 255, 0.7)', '&.Mui-checked': { color: '#3b82f6' } }} />} 
+                control={<Radio size='small' sx={{ color: 'rgb(var(--ls-subtle))', '&.Mui-checked': { color: 'rgb(var(--ls-accent-ink))' } }} />} 
                 label="Pounds (lbs)" 
-                className='text-white hover:bg-white/10 rounded-lg p-2 transition-colors'
+                sx={{ m: 0 }}
+                  className={optionRow}
               />
             </RadioGroup>
           </FormControl>
@@ -259,23 +221,23 @@ const Page = ({ user_id, email }: { user_id: any, email: any }) => {
   return (
    <>
    <AlertPopup setAlertTable={setAlertTable} alertTable={alertTable} startInterval={startInterval} setStartInterval={setStartInterval}/>
-    <div className='w-screen h-screen bg-[#111827] flex items-center justify-center p-4'>
+    <main className='min-h-dvh flex items-center justify-center p-4'>
       <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.3 }}
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
         className='w-full max-w-md'
       >
-        <Box className='bg-[#0E1E37] rounded-2xl p-8 shadow-modern border border-white/10'>
+        <Box className='ls-card p-6 md:p-8 shadow-modern'>
           {/* Progress Bar */}
           <div className='mb-8'>
             <div className='flex justify-between items-center mb-2'>
-              <span className='text-white/60 text-sm'>Step {currentStep + 1} of {steps.length}</span>
-              <span className='text-white/60 text-sm'>{Math.round(((currentStep + 1) / steps.length) * 100)}%</span>
+              <span className='text-ls-muted text-[13px]'>Step {currentStep + 1} of {steps.length}</span>
+              <span className='text-ls-muted text-[13px] tabular-nums'>{Math.round(((currentStep + 1) / steps.length) * 100)}%</span>
             </div>
-            <div className='w-full bg-white/10 rounded-full h-2'>
+            <div className='w-full bg-white/[0.08] rounded-full h-1.5'>
               <motion.div
-                className='bg-gradient-to-r from-blue-500 to-blue-700 h-2 rounded-full'
+                className='bg-ls-accent-ink h-1.5 rounded-full'
                 initial={{ width: 0 }}
                 animate={{ width: `${((currentStep + 1) / steps.length) * 100}%` }}
                 transition={{ duration: 0.3 }}
@@ -287,83 +249,38 @@ const Page = ({ user_id, email }: { user_id: any, email: any }) => {
           <AnimatePresence mode="wait">
             <motion.div
               key={currentStep}
-              initial={{ opacity: 0, x: 20 }}
+              initial={{ opacity: 0, x: 12 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -20 }}
+              exit={{ opacity: 0, x: -12 }}
               transition={{ duration: 0.2 }}
             >
-              <h1 className='text-2xl font-bold text-white mb-2'>{steps[currentStep].title}</h1>
-              <p className='text-white/70 mb-6'>{steps[currentStep].subtitle}</p>
+              <h1 className='text-2xl font-semibold tracking-tight text-ls-ink mb-1.5 text-balance'>{steps[currentStep].title}</h1>
+              <p className='text-ls-muted mb-6'>{steps[currentStep].subtitle}</p>
               {steps[currentStep].content}
             </motion.div>
           </AnimatePresence>
 
           {/* Navigation */}
-          <div className='flex justify-between mt-8'>
-            <Button
-              onClick={handleBack}
-              disabled={currentStep === 0}
-              sx={{
-                color: 'rgba(255, 255, 255, 0.7)',
-                textTransform: 'none',
-                fontSize: '16px',
-                '&:disabled': {
-                  color: 'rgba(255, 255, 255, 0.3)'
-                }
-              }}
-            >
+          <div className='flex items-center justify-between mt-8'>
+            <button type='button' onClick={handleBack} disabled={currentStep === 0} className='ls-btn h-10 px-3 -ml-3 text-ls-muted hover:text-ls-ink disabled:opacity-0'>
               Back
-            </Button>
+            </button>
             
             {currentStep === steps.length - 1 ? (
-              <Button
-                onClick={handleFinish}
-                disabled={isStepValid()}
-                variant="contained"
-                endIcon={<ArrowForwardIcon />}
-                sx={{
-                  background: 'linear-gradient(45deg, #3b82f6 30%, #1d4ed8 90%)',
-                  borderRadius: '12px',
-                  px: 3,
-                  py: 1,
-                  textTransform: 'none',
-                  fontSize: '16px',
-                  fontWeight: '600',
-                  '&:disabled': {
-                    background: 'rgba(255, 255, 255, 0.1)',
-                    color: 'rgba(255, 255, 255, 0.3)'
-                  }
-                }}
-              >
+              <button type='button' onClick={handleFinish} disabled={isStepValid()} className='ls-btn-primary'>
                 Get Started
-              </Button>
+                <ArrowForwardIcon sx={{ fontSize: 18 }} />
+              </button>
             ) : (
-              <Button
-                onClick={handleNext}
-                disabled={!isStepValid()}
-                variant="contained"
-                endIcon={<ArrowForwardIcon />}
-                sx={{
-                  background: 'linear-gradient(45deg, #3b82f6 30%, #1d4ed8 90%)',
-                  borderRadius: '12px',
-                  px: 3,
-                  py: 1,
-                  textTransform: 'none',
-                  fontSize: '16px',
-                  fontWeight: '600',
-                  '&:disabled': {
-                    background: 'rgba(255, 255, 255, 0.1)',
-                    color: 'rgba(255, 255, 255, 0.3)'
-                  }
-                }}
-              >
+              <button type='button' onClick={handleNext} disabled={!isStepValid()} className='ls-btn-primary'>
                 Next
-              </Button>
+                <ArrowForwardIcon sx={{ fontSize: 18 }} />
+              </button>
             )}
           </div>
         </Box>
       </motion.div>
-    </div>
+    </main>
    </>
   )
 }

@@ -2,7 +2,7 @@
 import React, { useState } from 'react'
 // Mui
 import { Box } from '@mui/material'
-import CloseIcon from '@mui/icons-material/Close';
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import EditIcon from '@mui/icons-material/Edit';
 import TextField from '@mui/material/TextField';
 import CheckIcon from '@mui/icons-material/Check';
@@ -27,7 +27,7 @@ const ExerciseHistory = ({ removeList,  upDateList, exercise_id, rep, weight, da
   const [openEdit, setOpenEdit] = useState<boolean>(false)
   const [newRep, setNewRep] = useState<any>(rep)
   const [newWeight, setNewWeight] = useState<any>(weight)
-  const [newNote, setNewNote] = useState<any>("")
+  const [newNote, setNewNote] = useState<any>(note ?? "")
 
   const handleEdit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -35,133 +35,79 @@ const ExerciseHistory = ({ removeList,  upDateList, exercise_id, rep, weight, da
     upDateList(exercise_id, newRep, newWeight, newNote)
   }
 
+  const compactField = {
+    ...muiTextArea,
+    '& input': { paddingBlock: '6px', paddingInline: '10px', textAlign: 'center' },
+    '& input[type=number]': { MozAppearance: 'textfield' },
+    '& input[type=number]::-webkit-outer-spin-button, & input[type=number]::-webkit-inner-spin-button': { WebkitAppearance: 'none', margin: 0 },
+  }
+
   return (
     <>
       {date? (
-        <h4 className='md:text-xl ml-1 mb-2 text-white font-semibold'>{date}</h4>
+        <h3 className='mt-3 mb-2 px-1 text-sm font-semibold text-ls-muted'>{date}</h3>
       ) : null}
-      <Box className={`md:text-xl md:px-5 md:py-3 flex place-items-center glass-dark rounded-t-lg py-2 px-3 shadow-modern`}>
-          <span className='text-white'>{time}</span>
-          <Box component='form' onSubmit={(e) => handleEdit(e)} className='md:gap-10 flex flex-1 flex-row-reverse place-items-center font-bold'>
-              <Box className='flex gap-2'>
-                {openEdit? (
-                  <button type='submit' className={`bg-gradient-to-r from-green-500 to-green-600 size-[30px] rounded-lg flex place-items-center justify-center hover-scale-110 shadow-modern transition-all duration-200`}>
-                  <CheckIcon sx={{color:'white'}}/>
-                </button>
-                ):(
-                  <Box onClick={() => {setOpenEdit(true)}} className={`bg-gradient-to-r from-yellow-500 to-yellow-600 size-[30px] rounded-lg flex place-items-center justify-center cursor-pointer hover-scale-110 shadow-modern transition-all duration-200`}>
-                  <EditIcon sx={{color:'white'}}/>
-                </Box>
-                )  
-                }
-                <Box onClick={() => removeList(exercise_id)} className={`bg-gradient-to-r from-red-500 to-red-600 size-[30px] rounded-lg flex place-items-center justify-center cursor-pointer hover-scale-110 shadow-modern transition-all duration-200`}>
-                  <CloseIcon sx={{color:'white'}}/>
-                </Box>
-              </Box>
-            {openEdit ? (
-              <Box className='flex gap-2 mr-2'>
+      <Box component='form' onSubmit={(e) => handleEdit(e)} className='ls-row mb-2 px-3 py-2.5 md:px-4'>
+        <Box className='flex items-center gap-3 md:gap-6'>
+          <span className='w-11 shrink-0 text-sm tabular-nums text-ls-subtle'>{time}</span>
 
-                <TextField
-                  id='editRep'
-                  onChange={(e) => setNewRep(e.target.value)}
-                  placeholder='0'
-                  slotProps={{
-                    htmlInput:{
-                      type:'number',
-                      step: "any",
-                      defaultValue: newRep,
-                      min: 0,
-                      max: 9999
-                    }
-                  }}
-                  sx={{
-                    width:{
-                      xs: '60px',
-                      md: '200px'
-                    },
-                    '& input': {
-                    padding: '4px',
-                    textAlign: 'center', 
-                    },
-                    ...muiTextArea
-                  }}
-                />
-                
-                <TextField
-                  id='editWeight'
-                  onChange={(e) => setNewWeight(e.target.value)}
-                  placeholder='0'
-                  slotProps={{
-                    htmlInput:{
-                      type:'number',
-                      step: "any",
-                      defaultValue: newWeight,
-                      min: 0,
-                      max: 9999
-                    }
-                  }}
-                  sx={{
-                    width:{
-                      xs: '60px',
-                      md: '200px'
-                    },
-                    '& input': {
-                    padding: '4px',
-                    textAlign: 'center', 
-                    },
-                    ...muiTextArea
-                  }}
-                />
-                
-              </Box>
+          {openEdit ? (
+            <Box className='flex flex-1 items-center gap-2'>
+              <TextField
+                id='editWeight'
+                aria-label={`Weight (${unit_measure})`}
+                onChange={(e) => setNewWeight(e.target.value)}
+                placeholder='0'
+                slotProps={{ htmlInput:{ type:'number', inputMode: 'decimal', step: "any", defaultValue: newWeight, min: 0, max: 9999 } }}
+                sx={{ width: { xs: '72px', md: '110px' }, ...compactField }}
+              />
+              <span className='text-sm text-ls-subtle'>{unit_measure}</span>
+              <TextField
+                id='editRep'
+                aria-label='Reps'
+                onChange={(e) => setNewRep(e.target.value)}
+                placeholder='0'
+                slotProps={{ htmlInput:{ type:'number', inputMode: 'numeric', step: "any", defaultValue: newRep, min: 0, max: 9999 } }}
+                sx={{ width: { xs: '64px', md: '96px' }, ...compactField }}
+              />
+              <span className='text-sm text-ls-subtle'>reps</span>
+            </Box>
+          ) : (
+            <Box className='flex flex-1 items-baseline gap-4 md:gap-8 tabular-nums'>
+              <span className='text-[15px] md:text-base font-semibold text-ls-ink'>{weight} <span className='text-sm font-normal text-ls-subtle'>{unit_measure}</span></span>
+              <span className='text-[15px] md:text-base font-semibold text-ls-ink'>{rep} <span className='text-sm font-normal text-ls-subtle'>reps</span></span>
+            </Box>
+          )}
+
+          <Box className='flex items-center gap-1 -mr-1'>
+            {openEdit? (
+              <button type='submit' aria-label='Save set' className='ls-icon-btn text-ls-success hover:text-ls-success hover:bg-ls-success/10'>
+                <CheckIcon sx={{ fontSize: 20 }}/>
+              </button>
             ):(
-              <>
-              <Box className='flex gap-1'>
-                <span className='text-white'>{weight}</span>
-                <span className='mr-3 text-white/70'>{unit_measure}</span>
-              </Box>
-              <Box className='flex gap-1'>
-                <span className='text-white'>{rep}</span>
-                <span className='mr-2 text-white/70'>rep</span>
-              </Box>
-              </>
+              <button type='button' aria-label='Edit set' onClick={() => {setOpenEdit(true)}} className='ls-icon-btn'>
+                <EditIcon sx={{ fontSize: 18 }}/>
+              </button>
             )}
+            <button type='button' aria-label='Delete set' onClick={() => removeList(exercise_id)} className='ls-icon-btn-danger'>
+              <DeleteOutlineIcon sx={{ fontSize: 20 }}/>
+            </button>
           </Box>
-      </Box>
-      <Box className={`glass-dark rounded-b-lg flex flex-row-reverse border-b border-white/10`}>
-      {openEdit? (
-        <TextField
-          id='editNote'
-          onChange={(e) => setNewNote(e.target.value)}
-          placeholder='Edit note'
-          slotProps={{
-            htmlInput:{
-              type:'string',
-              defaultValue: note,
-              min: 0,
-              max: 9999
-            }
-          }}
-          sx={{
-            marginRight: {
-              xs:'14px',
-              md: '20px'
-            },
-            margin: '10px',
-            width:{
-              xs: '205px',
-              md: '525px'
-            },
-            '& input': {
-            padding: '4px',
-            textAlign: 'center', 
-            },
-            ...muiTextArea
-          }}
-        />
-        ):(
-          <p className='md:mr-5 mr-3 text-white/70'>{note ? `${note}` : "-" }</p>
-        )}
+        </Box>
+
+        {openEdit ? (
+          <TextField
+            id='editNote'
+            aria-label='Note'
+            fullWidth
+            onChange={(e) => setNewNote(e.target.value)}
+            placeholder='Add a note'
+            slotProps={{ htmlInput:{ type:'text', defaultValue: note } }}
+            sx={{ mt: 1.5, ...muiTextArea, '& input': { paddingBlock: '8px' } }}
+          />
+        ) : note ? (
+          <p className='mt-1 pl-14 md:pl-[68px] text-sm text-ls-muted break-words'>{note}</p>
+        ) : null}
       </Box>
     </>
   )

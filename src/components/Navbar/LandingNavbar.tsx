@@ -7,142 +7,94 @@ import Link from 'next/link';
 // Framer Motion
 import { motion, AnimatePresence } from 'framer-motion'
 // Mui
-import { Box } from '@mui/material'
 import MenuIcon from '@mui/icons-material/Menu';
-import { grey } from '@mui/material/colors';
-import Button from '@mui/material/Button'
-import { hoverMui } from '../../lib/hoverMui';
+import CloseIcon from '@mui/icons-material/Close';
 
 interface check{
    isScrolling?: boolean
    home?: boolean
 }
 
+const links = [
+   { href: '#about', label: 'About Us' },
+   { href: '#features', label: 'Features' },
+   { href: '#HowItWorks', label: 'How It Works' },
+]
+
+const ease = [0.22, 1, 0.36, 1] as const
+
 const Page = ( { isScrolling, home }: check) => {
 
   const [menu, setMenu] = useState<boolean>(false)
-
-  const handleMenu = (e: any) => {
-    e.preventDefault()
-    setMenu(!menu)
-  }
+  const solid = isScrolling || menu
 
   return (
-    <>
-    <AnimatePresence>
-      <motion.div 
-         key='navbar'
-         initial={{ opacity: 0, y: -50 }}
-         animate={{ opacity: 1, y: 0 }}
-         exit={{ opacity: 0, y: -50 }}
-         transition={{ duration: 0.5, ease: "easeOut" }}
+    <motion.header
+      className='fixed inset-x-0 top-0 z-50 px-3 sm:px-5 select-none pointer-events-none'
+      initial={{ opacity: 0, y: -16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, ease }}
+    >
+      {/* Floating bar: wide and clear at the top, condenses into a frosted pill once you scroll */}
+      <div
+        className={`pointer-events-auto mx-auto overflow-hidden rounded-2xl border
+                    transition-[max-width,margin,background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]
+                    ${solid
+                      ? 'mt-3 max-w-[920px] bg-[#0b1120]/70 backdrop-blur-xl border-white/10 shadow-[0_1px_0_rgba(255,255,255,0.06)_inset,0_16px_40px_-16px_rgba(0,0,0,0.7)]'
+                      : 'mt-4 max-w-6xl bg-transparent border-transparent shadow-none'}`}
       >
-      <Box component='nav' className={`lg:block hidden fixed top-0 left-0 right-0 z-50 p-5 transition-all duration-500 ${isScrolling? '2xl:px-96 lg:px-40' : '2xl:px-32 lg:px-10'} select-none`} >
-         <Box className={`h-16 flex text-white rounded-xl ${isScrolling? 'bg-slate-900/80 border-white/10 border-2' : 'bg-transparent backdrop-blur-sm '}`}>
-         <Box className={`w-full flex place-items-center`}>
-               <Link href='/' className='ml-[50px] text-2xl font-bold cursor-pointer hover:text-white/80 w-[120px] my-auto bg-transparent'>
-                  <Image width={120} height={100} src="/images/logo.webp" alt="logo image" style={{ width: 'auto', height: 'auto' }} unoptimized />
-               </Link>
-               {home && (
-                  <Box component='ul' className='mr-[50px] flex-1 flex flex-row-reverse gap-5 place-items-center'>
-                     <li>
-                        <Link href='/login'>
-                              <Button 
-                                 variant="contained"
-                                 type="submit"
-                                 sx={{
-                                    fontSize: '12px',
-                                    width: '120px',
-                                    backgroundColor: 'white',
-                                    color: 'black',
-                                    borderRadius: '0.5rem',
-                                    py: '0.4rem',
-                                    ...hoverMui(grey[400], grey[500]),
-                                    '&:hover': {
-                                       transform: 'translateY(-2px)',
-                                       boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
-                                    }
-                                 }}
-                                 >
-                                    Get Started
-                              </Button>
-                        </Link>
-                        </li>
-                     <li>
-                        <Link href='#HowItWorks' className='landing-navbar-btn'>
-                           How It Works
-                        </Link>
-                     </li>
-                     <li>
-                        <a href='#features' className='landing-navbar-btn'>
-                              Features
-                        </a>
-                     </li>
-                     <li>
-                        <a href='#about' className='landing-navbar-btn'>
-                           About Us
-                        </a>
-                     </li>
-                  </Box>
-               )}
-            </Box>
-         </Box>
-      </Box>
+        <nav aria-label='Main' className={`flex items-center justify-between gap-6 transition-[height,padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]
+                                           ${solid ? 'h-14 pl-5 pr-2' : 'h-16 pl-2 pr-0 md:pl-8 md:pr-8'}`}>
+           <Link href='/' className='flex items-center shrink-0'>
+              <Image width={140} height={40} src="/images/logo.webp" alt="Liftsesh" className='h-[30px] md:h-[32px] w-auto' unoptimized priority />
+           </Link>
 
-      <Box component='nav' className={`max-lg:block hidden fixed top-0 left-0 right-0 z-50 p-5 transition-all duration-300 select-none`} >
-         <Box className={`relative h-14 flex text-white place-items-center rounded-lg
-            ${isScrolling || menu? 'bg-slate-900 border-white/10 border-[1px] ' : 'bg-transparent backdrop-blur-sm '} ${menu? 'rounded-b-none' : ''}`}>
-            <Box className='mx-[20px] w-full flex place-items-center gap-5'>
-               <Link href='/' className='flex text-xl font-bold w-[100px] my-auto'>
-                  <Image width={20} height={20} src="/images/logo.webp" alt="logo image" style={{ width: 'auto', height: 'auto' }} unoptimized />
-               </Link>
-               {home && (
-                  <button onClick={(e) => handleMenu(e)} className='flex flex-1 flex-row-reverse w-full'>
-                  <MenuIcon sx={{
-                     fontSize: 28,
-                     '&:hover, .group:hover &, &:focus, .group:focus': {
-                        color: grey[400],
-                     },
-                     '&:active, .group:active &, &:focus': {
-                        color: grey[500]
-                     },
-                  }}/>
-               </button>
-               )}
-            </Box>
-               <AnimatePresence>
-               {menu && (
-                  <motion.div 
-                     className='absolute w-full top-[54px] left-0 right-0'
-                     layout
-                     key='navbar'
-                     initial={{ y: -20, opacity: 0, height: 'auto' }}
-                     animate={{ y: 0, opacity: 1 }}
-                     exit={{ y: -20, opacity: 0, height: 'auto'  }}
-                     transition={{ duration: 0.2, ease: "easeOut" }}
-                  >
-                     <Box component='ul' className={`flex flex-col rounded-b-xl`}>
-                        <li className='p-3 border-t-[1px] border-b-[1px] border-white/20 bg-slate-900'>
-                           <a href='#about' className='hover-white-text '>About us</a>
-                        </li>
-                        <li className='p-3 border-b-[1px] border-white/20 bg-slate-900'>
-                           <a href='#features' className='hover-white-text'>Features</a>
-                        </li>
-                        <li className='p-3 border-b-[1px] border-white/20 bg-slate-900'>
-                           <a href='#HowItWorks' className='hover-white-text'>How It Works</a>
-                        </li>
-                        <li className={`p-3 border-b-[1px] border-white/20 bg-slate-900 ${menu? 'rounded-b-xl' : ''}`}>
-                           <Link href='/login' className='hover-white-text'>Get Started</Link>
-                        </li>
-                     </Box>
-                  </motion.div>
-               )}
-               </AnimatePresence>
-         </Box>
-      </Box>
-      </motion.div>
-      </AnimatePresence>
-    </>
+           {home && (
+              <>
+                 <ul className='hidden lg:flex items-center gap-1'>
+                    {links.map((l) => (
+                       <li key={l.href}><a href={l.href} className='landing-navbar-btn'>{l.label}</a></li>
+                    ))}
+                    <li className='ml-2'>
+                       <Link href='/login' className='ls-btn h-10 px-5 text-sm rounded-xl bg-white text-[#0b1120] hover:bg-white/85'>
+                          Get Started
+                       </Link>
+                    </li>
+                 </ul>
+
+                 <button type='button' onClick={() => setMenu(!menu)} aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu}
+                    className='lg:hidden ls-icon-btn size-10 text-white'>
+                    {menu ? <CloseIcon /> : <MenuIcon />}
+                 </button>
+              </>
+           )}
+        </nav>
+
+        <AnimatePresence initial={false}>
+           {home && menu && (
+              <motion.div
+                 className='lg:hidden'
+                 key='mobile-menu'
+                 initial={{ height: 0, opacity: 0 }}
+                 animate={{ height: 'auto', opacity: 1 }}
+                 exit={{ height: 0, opacity: 0 }}
+                 transition={{ duration: 0.25, ease }}
+              >
+                 <ul className='flex flex-col border-t border-white/[0.08] px-5 pt-2 pb-4'>
+                    {links.map((l) => (
+                       <li key={l.href}>
+                          <a href={l.href} onClick={() => setMenu(false)} className='flex h-12 items-center text-[15px] text-white/70 hover:text-white transition-colors'>{l.label}</a>
+                       </li>
+                    ))}
+                    <li className='pt-2'>
+                       <Link href='/login' className='ls-btn-primary w-full'>Get Started</Link>
+                    </li>
+                 </ul>
+              </motion.div>
+           )}
+        </AnimatePresence>
+      </div>
+    </motion.header>
   )
 }
 

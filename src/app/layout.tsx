@@ -22,11 +22,11 @@ export const metadata = {
    openGraph: {
       title: 'Liftsesh – Free Workout Tracker',
       description: 'Liftsesh is a free online workout tracker and fitness app to log workouts, track progress, and reach your fitness goals. Analyze stats and see results — all for free.',
-      url: `https://www.liftsesh.com`,
+      url: `https://liftsesh.fit`,
       siteName: 'Liftsesh',
       images: [
          {
-            url: `https://www.liftsesh.com/images/og.jpg`,
+            url: `https://liftsesh.fit/images/og.jpg`,
             width: 1200,
             height: 630,
             alt: 'Liftsesh Logo',
@@ -38,7 +38,7 @@ export const metadata = {
       title: 'Liftsesh – Free Workout Tracker',
       description: 'Liftsesh is a free online workout tracker and fitness app to log workouts, track progress, and reach your fitness goals. Analyze stats and see results — all for free.',
       images: [
-         { url: `https://www.liftsesh.com/images/og.jpg` },
+         { url: `https://liftsesh.fit/images/og.jpg` },
       ],
    },
    robots: {
@@ -58,9 +58,9 @@ export const metadata = {
       apple: [
         { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
       ],
-    },    
+    },
  };
- 
+
 export const viewport: Viewport = { themeColor: '#111827' }
 
 export default function RootLayout({children}: {children: React.ReactNode}) {
@@ -70,14 +70,14 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
       "@type": "WebSite",
       "name": "Liftsesh",
       "alternateName": ["Liftsesh Workout Tracker"],
-      "url": "https://www.liftsesh.com/",
+      "url": "https://liftsesh.fit/",
     }
 
-    
+
   return (
     <html lang="en" className={`${roboto.variable} scroll-smooth`}>
       <head>
-         <link rel="preconnect" href="https://mcresoxmqsbkfzytxjtg.supabase.co" />
+         <link rel="preconnect" href="https://rieexdmbyrdjmqeemmgt.supabase.co" />
          <link rel="dns-prefetch" href="https://static.vecteezy.com" />
          <script
             type="application/ld+json"
@@ -86,7 +86,7 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
       </head>
       <body className='min-h-dvh bg-[#111827]'>
          <Providers>
-            {children}
+          {children}
          </Providers>
          <Analytics />
          <SpeedInsights />

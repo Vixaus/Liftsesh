@@ -5,9 +5,9 @@ import { useState } from 'react';
 // Mui
 import { Box } from '@mui/material'
 import EditIcon from '@mui/icons-material/Edit';
-import CloseIcon from '@mui/icons-material/Close';
-import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
-import TrendingUpIcon from '@mui/icons-material/TrendingUp';
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import ChevronRightIcon from '@mui/icons-material/ChevronRight';
+import ShowChartIcon from '@mui/icons-material/ShowChart';
 // Components
 import Exercise from './Popup/Exercise'
 import ManageExercise from './Popup/ManageExercise'
@@ -93,91 +93,42 @@ const WorkoutList = ({handleRemove = () => null, exercise_id = 0, remove_key = 0
 
   return (
     <>
-        <Box onClick={handleManage} className='flex flex-col gap-10 border-b border-white/40 py-3 place-items-center cursor-pointer hover-scale-101 transition-all duration-200'>
-            <Box className='md:gap-4 md:h-[70px] w-full h-[50px] flex gap-2 place-items-center ml-7 mr-7 glass-dark p-5 rounded-xl shadow-modern'>
-                    <h2 className='md:text-lg text-base font-semibold truncate max-w-full text-white'>{title}</h2>
-                <Box className='md:gap-3 w-full flex flex-1 flex-row-reverse place-items-center gap-2'>
-                    {page !== 0? (
-                        <>
-                        <Box className='-rotate-90'>
-                            <KeyboardArrowDownIcon 
-                                sx={{
-                                    color:'white', 
-                                    opacity: 0.8,
-                                    fontSize: {
-                                        xs: 24,
-                                        md: 30
-                                    }
-                                }}
-                            />
-                        </Box>
-
-                        <button onClick={(e) => {
-                                handleRemove(remove_key);
-                                e.stopPropagation();
-                            }}
-                            className={`bg-gradient-to-r from-red-500 to-red-600 icon-bg hover-scale-110 shadow-modern transition-all duration-200`}>
-                            <CloseIcon 
-                              sx={{
-                                 color:'white', 
-                                 opacity: 0.8,
-                                 fontSize: {
-                                    xs: 22,
-                                    md: 26
-                                 }
-                              }}
-                           />
+        <Box
+            {...(page !== 0 && {
+                role: 'button',
+                tabIndex: 0,
+                onClick: handleManage,
+                onKeyDown: (e: React.KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleManage() } },
+            })}
+            className={`group ls-row flex items-center gap-2 min-h-[56px] md:min-h-[60px] pl-4 pr-2
+                        ${page !== 0 ? 'cursor-pointer transition-colors duration-150 hover:bg-ls-raised hover:border-white/[0.1]' : ''}`}
+        >
+            <h3 className='flex-1 min-w-0 truncate text-[15px] md:text-base font-medium text-ls-ink'>{title}</h3>
+            {page !== 0? (
+                <Box className='flex items-center gap-0.5'>
+                    {page === 2 && (
+                        <button type='button' aria-label={`Progress chart for ${title}`} title='Progress chart'
+                            onClick={(e) => { setVisChart(true); e.stopPropagation(); }}
+                            className='ls-icon-btn'>
+                            <ShowChartIcon sx={{ fontSize: 20 }}/>
                         </button>
-
-                       <button onClick={(e) => {
-                                handleEdit();
-                                e.stopPropagation();
-                            }} 
-                            className={`bg-gradient-to-r from-green-500 to-green-600 icon-bg hover-scale-110 shadow-modern transition-all duration-200`}>
-
-                            <EditIcon 
-                              sx={{
-                                 color:'white', 
-                                 opacity: 0.8,
-                                 fontSize: {
-                                    xs: 22,
-                                    md: 26
-                                 }
-                              }}/>
-                        </button>
-
-                        {page === 2? (
-                           <button onClick={(e) => {
-                              setVisChart(true)
-                              e.stopPropagation();
-                           }} 
-                              className={`bg-gradient-to-r from-yellow-500 to-yellow-600 icon-bg hover-scale-110 shadow-modern transition-all duration-200`}>
-
-                              <TrendingUpIcon 
-                                 sx={{
-                                    color:'white', 
-                                    opacity: 0.8,
-                                    fontSize: {
-                                       xs: 22,
-                                       md: 26
-                                    }
-                                 }}
-                              />
-                           </button>
-                        ):(
-                           null
-                        )}
-
-                        </>
-                    ):(
-                        <Box className='flex gap-2 text-white/70'>
-                            <span className='font-normal'>{time}</span>
-                        </Box>
                     )}
+                    <button type='button' aria-label={`Rename ${title}`} title='Rename'
+                        onClick={(e) => { handleEdit(); e.stopPropagation(); }}
+                        className='ls-icon-btn'>
+                        <EditIcon sx={{ fontSize: 18 }}/>
+                    </button>
+                    <button type='button' aria-label={`Delete ${title}`} title='Delete'
+                        onClick={(e) => { handleRemove(remove_key); e.stopPropagation(); }}
+                        className='ls-icon-btn-danger'>
+                        <DeleteOutlineIcon sx={{ fontSize: 20 }}/>
+                    </button>
+                    <ChevronRightIcon sx={{ fontSize: 22 }} className='ml-1 text-ls-subtle transition-transform duration-150 group-hover:translate-x-0.5'/>
                 </Box>
-            </Box>
+            ):(
+                time ? <span className='pr-2 text-sm text-ls-muted'>{time}</span> : null
+            )}
         </Box>
-
         {page === 1 && visPage1 ? (
             <Exercise routine_id={remove_key}  routineName={title} vis={visPage1} onClose={() => setPage1(false)}/>
         ): page === 2 && visPage2 ? (
